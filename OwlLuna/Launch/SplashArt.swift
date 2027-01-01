@@ -14,22 +14,15 @@ struct SplashPalette: Sendable {
     let moon = Color(hex: 0xF4DE3C)
     let moonLight = Color(hex: 0xFBF07A)
     let tomato = Color(hex: 0xC9452F)
-    let owl = SplashOwlPalette()
+    let pencilShade = Color(hex: 0xA5341F)
+    let pencilWood = Color(hex: 0xF0CFA0)
+    /// The logo's own colours, and the line it is written on.
+    let logo = Color(hex: 0xF2B824)
+    let mark = Color(hex: 0x101B45)
+    let markLine = Color(hex: 0xCF9710)
 
     static let light = SplashPalette(ground: .paper, outline: Color(hex: 0x1B2230))
     static let dark = SplashPalette(ground: .paper, outline: Color(hex: 0xECE6DA))
-}
-
-/// The splash has an owl of its own, outlined in ink and writing on a pad. The logo's is in `OwlLunaArt`.
-struct SplashOwlPalette: Sendable {
-    let body = OwlLunaRGBA(hex: 0x8C5A32), bodyDark = OwlLunaRGBA(hex: 0x6E4424)
-    let face = OwlLunaRGBA(hex: 0xE9B48A), belly = OwlLunaRGBA(hex: 0xF4C69E)
-    let iris = OwlLunaRGBA(hex: 0xF7C73A), irisRing = OwlLunaRGBA(hex: 0xE8891E), pupil = OwlLunaRGBA(hex: 0x2B1A12)
-    let beak = OwlLunaRGBA(hex: 0xF07019), feet = OwlLunaRGBA(hex: 0xF0922A)
-    let pad = OwlLunaRGBA(hex: 0xF6F0DC)
-    let pencil = OwlLunaRGBA(hex: 0xF2A531), pencilShade = OwlLunaRGBA(hex: 0xD4821C)
-    let pencilWood = OwlLunaRGBA(hex: 0xE8C08A), pencilTip = OwlLunaRGBA(hex: 0x4A4A4A)
-    let ferrule = OwlLunaRGBA(hex: 0xC9CCD2), eraser = OwlLunaRGBA(hex: 0xF2A4B2)
 }
 
 extension GraphicsContext {

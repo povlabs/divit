@@ -38,7 +38,7 @@ final class AppIconTests: XCTestCase {
     }
 
     func testTheAboutMarkIsTheLogoByDayAndAtNight() throws {
-        for (scheme, palette) in [(ColorScheme.light, OwlLunaPalette.icon(.cobalt, .light)), (.dark, .night)] {
+        for (scheme, palette) in [(ColorScheme.light, OwlLunaPalette.icon(.mustard, .light)), (.dark, .night)] {
             let mark = ImageRenderer(content: OwlLunaMark().frame(width: 1024, height: 1024).environment(\.colorScheme, scheme))
             XCTAssertLessThan(try furthestPixel(of: XCTUnwrap(mark.cgImage), from: palette, inset: 20), 40, "\(scheme)")
         }
@@ -63,9 +63,9 @@ final class AppIconTests: XCTestCase {
     }
 
     func testChoiceFollowsTheAlternateIconName() {
-        XCTAssertEqual(AppIconChoice(iconName: nil), .cobalt)
+        XCTAssertEqual(AppIconChoice(iconName: nil), .mustard)
         XCTAssertEqual(AppIconChoice(iconName: "AppIcon-Moss"), .moss)
-        XCTAssertEqual(AppIconChoice(iconName: "AppIcon-Unknown"), .cobalt)
+        XCTAssertEqual(AppIconChoice(iconName: "AppIcon-Unknown"), .mustard)
         for choice in AppIconChoice.allCases {
             XCTAssertEqual(AppIconChoice(iconName: choice.iconName), choice)
         }

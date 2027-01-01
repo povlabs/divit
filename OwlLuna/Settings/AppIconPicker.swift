@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// The Home Screen icons, drawn by Scripts/AppIcon. Cobalt is the primary icon; the rest are alternates.
+/// The Home Screen icons, drawn by Scripts/AppIcon. Mustard is the primary icon; the rest are alternates.
 enum AppIconChoice: String, CaseIterable, Identifiable {
-    case cobalt, tomato, moss, oxblood, mustard, print
+    case mustard, cobalt, tomato, moss, oxblood, print
 
     var id: String { rawValue }
 
-    var iconName: String? { self == .cobalt ? nil : "AppIcon-\(rawValue.capitalized)" }
+    var iconName: String? { self == .mustard ? nil : "AppIcon-\(rawValue.capitalized)" }
 
     var previewName: String { "IconPreview-\(rawValue.capitalized)" }
 
@@ -22,11 +22,11 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     }
 
     var accessibilityName: String {
-        self == .print ? String(localized: "Print icon") : String(localized: "\(displayName) sky icon")
+        self == .print ? String(localized: "Print icon") : String(localized: "\(displayName) icon")
     }
 
     init(iconName: String?) {
-        self = Self.allCases.first { $0.iconName == iconName } ?? .cobalt
+        self = Self.allCases.first { $0.iconName == iconName } ?? .mustard
     }
 }
 

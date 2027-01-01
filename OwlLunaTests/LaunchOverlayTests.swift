@@ -129,7 +129,6 @@ final class BentoSplashTests: XCTestCase {
             var placed: [CGRect] = []
             for tile in BentoTile.allCases {
                 let frame = board.frame(tile), pose = board.pose(tile, at: SplashClock(time: BentoSplash.rest))
-                XCTAssertEqual(tile.sceneClock(SplashClock(time: 9000)).leaving, nil, "\(tile) is not drawn as leaving before the hand-over")
                 XCTAssertEqual(pose.offset, .zero, "\(tile) in \(size)")
                 XCTAssertEqual(pose.degrees, 0, accuracy: 0.001, "\(tile) in \(size)")
                 XCTAssertEqual(pose.scale, 1, accuracy: 0.001, "\(tile) in \(size)")

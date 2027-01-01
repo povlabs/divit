@@ -34,15 +34,6 @@ func downscale(_ image: CGImage, to size: Int, opaque: Bool = false) -> CGImage 
     return ctx.makeImage()!
 }
 
-/// The dark Home Screen puts dark icons on a near-black gradient.
-func onDarkBackdrop(_ image: CGImage) -> CGImage {
-    let ctx = bitmap(image.width, image.height)
-    let gradient = CGGradient(colorsSpace: sRGB, colors: [gray(0.2), gray(0.07)] as CFArray, locations: [0, 1])!
-    ctx.drawLinearGradient(gradient, start: CGPoint(x: 0, y: CGFloat(image.height)), end: .zero, options: [])
-    ctx.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-    return ctx.makeImage()!
-}
-
 /// An approximation of the tinted Home Screen: luminance becomes the tint, over a dark wash of it.
 func tinted(_ image: CGImage, tint: (CGFloat, CGFloat, CGFloat)) -> CGImage {
     let ctx = bitmap(image.width, image.height)
@@ -118,7 +109,7 @@ func sheet(_ icons: [OwlLunaTheme: [OwlLunaAppearance: CGImage]]) -> CGImage {
         ctx.restoreGState()
     }
 
-    text("OwlLuna · app icon", size: 40, bold: true, color: ink, at: CGPoint(x: margin, y: height - margin - 40), in: ctx)
+    text("Divit · app icon", size: 40, bold: true, color: ink, at: CGPoint(x: margin, y: height - margin - 40), in: ctx)
     let columns = ["Light", "Dark", "Tinted"]
     for (index, title) in columns.enumerated() {
         text(title.uppercased(), size: 17, color: secondary,
@@ -132,7 +123,7 @@ func sheet(_ icons: [OwlLunaTheme: [OwlLunaAppearance: CGImage]]) -> CGImage {
         text(theme.name, size: 30, bold: true, color: ink, at: CGPoint(x: margin, y: height - top - large / 2 - 10), in: ctx)
         guard let set = icons[theme] else { continue }
         place(set[.light]!, size: large, x: margin + nameWidth, top: top)
-        place(onDarkBackdrop(set[.dark]!), size: large, x: margin + nameWidth + large + gap, top: top)
+        place(set[.dark]!, size: large, x: margin + nameWidth + large + gap, top: top)
         place(tinted(set[.tinted]!, tint: (0.93, 0.72, 0.36)), size: large, x: margin + nameWidth + (large + gap) * 2, top: top)
         var x = margin + nameWidth + (large + gap) * 3
         for size in small {
@@ -170,7 +161,7 @@ for theme in OwlLunaTheme.allCases {
     let preview = "IconPreview-\(theme.name)"
     let previews = folder(catalog.appending(path: "\(preview).imageset"))
     write(downscale(rendered[theme]![.light]!, to: 180, opaque: true), to: previews.appending(path: "\(preview).png"))
-    write(downscale(onDarkBackdrop(rendered[theme]![.dark]!), to: 180, opaque: true), to: previews.appending(path: "\(preview)-Dark.png"))
+    write(downscale(rendered[theme]![.dark]!, to: 180, opaque: true), to: previews.appending(path: "\(preview)-Dark.png"))
     writeJSON(["images": [["filename": "\(preview).png", "idiom": "universal"],
                           ["appearances": [["appearance": "luminosity", "value": "dark"]], "filename": "\(preview)-Dark.png", "idiom": "universal"]],
                "info": info], to: previews.appending(path: "Contents.json"))

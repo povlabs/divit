@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The tiles of the splash, in the order they are drawn: a later tile passes over an earlier one as it lands.
 enum BentoTile: CaseIterable, Sendable {
-    case ticker, volume, note, cards, moon, owl, word
+    case ticker, volume, note, cards, moon, mark, word
 }
 
 /// The words printed on the tiles, in capitals and in the reader's language. The wordmark is not one of them.
@@ -22,7 +22,6 @@ enum BentoWords {
 /// What a tile needs to draw itself at one moment.
 struct BentoScene {
     let time: Double
-    let exit: Double
     let palette: SplashPalette
     /// A hundredth of the window's shorter side.
     let unit: CGFloat
@@ -118,7 +117,7 @@ struct BentoBoard {
 
         func slot(_ tile: BentoTile) -> Slot {
             switch (self, tile) {
-            case (.landscape, .owl): Slot(rows: 0..<7, columns: 0..<5, enter: CGVector(dx: -1.25, dy: 0), tilt: -5, leave: CGVector(dx: -1.32, dy: 0))
+            case (.landscape, .mark): Slot(rows: 0..<7, columns: 0..<5, enter: CGVector(dx: -1.25, dy: 0), tilt: -5, leave: CGVector(dx: -1.32, dy: 0))
             case (.landscape, .note): Slot(rows: 0..<5, columns: 5..<9, enter: CGVector(dx: 0, dy: -1.3), tilt: 4, leave: CGVector(dx: 0, dy: -1.36))
             case (.landscape, .moon): Slot(rows: 0..<2, columns: 9..<12, enter: CGVector(dx: 0, dy: -1.7), tilt: -8, leave: CGVector(dx: 0, dy: -1.76))
             case (.landscape, .cards): Slot(rows: 2..<5, columns: 9..<12, enter: CGVector(dx: 1.35, dy: 0), tilt: 7, leave: CGVector(dx: 1.4, dy: 0))
@@ -126,7 +125,7 @@ struct BentoBoard {
             case (.landscape, .ticker): Slot(rows: 5..<7, columns: 7..<12, enter: CGVector(dx: 1.25, dy: 0), tilt: 2, leave: CGVector(dx: 1.32, dy: 0))
             case (.landscape, .word): Slot(rows: 7..<12, columns: 0..<12, enter: CGVector(dx: 0, dy: 1.35), tilt: 1.5, leave: CGVector(dx: 0, dy: 1.42))
 
-            case (.tall, .owl): Slot(rows: 0..<6, columns: 0..<12, enter: CGVector(dx: -1.15, dy: 0), tilt: -3, leave: CGVector(dx: -1.19, dy: 0))
+            case (.tall, .mark): Slot(rows: 0..<6, columns: 0..<12, enter: CGVector(dx: -1.15, dy: 0), tilt: -3, leave: CGVector(dx: -1.19, dy: 0))
             case (.tall, .note): Slot(rows: 6..<10, columns: 0..<6, enter: CGVector(dx: -1.25, dy: 0), tilt: 4, leave: CGVector(dx: -1.32, dy: 0))
             case (.tall, .moon): Slot(rows: 6..<8, columns: 6..<12, enter: CGVector(dx: 1.25, dy: 0), tilt: -6, leave: CGVector(dx: 1.32, dy: 0))
             case (.tall, .volume): Slot(rows: 8..<10, columns: 6..<8)
@@ -134,7 +133,7 @@ struct BentoBoard {
             case (.tall, .ticker): Slot(rows: 10..<11, columns: 0..<12, enter: CGVector(dx: 1.15, dy: 0), tilt: 1, leave: CGVector(dx: 1.19, dy: 0))
             case (.tall, .word): Slot(rows: 11..<14, columns: 0..<12, enter: CGVector(dx: 0, dy: 1.4), tilt: 1.5, leave: CGVector(dx: 0, dy: 1.48))
 
-            case (.wide, .owl): Slot(rows: 0..<12, columns: 0..<3, enter: CGVector(dx: -1.3, dy: 0), tilt: -5, leave: CGVector(dx: -1.38, dy: 0))
+            case (.wide, .mark): Slot(rows: 0..<12, columns: 0..<3, enter: CGVector(dx: -1.3, dy: 0), tilt: -5, leave: CGVector(dx: -1.38, dy: 0))
             case (.wide, .note): Slot(rows: 0..<6, columns: 3..<6, enter: CGVector(dx: 0, dy: -1.3), tilt: 4, leave: CGVector(dx: 0, dy: -1.36))
             case (.wide, .moon): Slot(rows: 0..<3, columns: 6..<9, enter: CGVector(dx: 0, dy: -1.7), tilt: -8, leave: CGVector(dx: 0, dy: -1.76))
             case (.wide, .cards): Slot(rows: 0..<3, columns: 9..<12, enter: CGVector(dx: 1.35, dy: 0), tilt: 7, leave: CGVector(dx: 1.4, dy: 0))
@@ -153,7 +152,7 @@ extension BentoTile {
             SplashBeat(delay: delay, duration: 900, curve: .spring(damping: damping, settle: 6.6))
         }
         return switch self {
-        case .owl: landing(30, 0.62)
+        case .mark: landing(30, 0.62)
         case .word: landing(90, 0.64)
         case .note: landing(150, 0.6)
         case .ticker: landing(210, 0.62)
@@ -170,7 +169,7 @@ extension BentoTile {
         }
         return switch self {
         case .word: peel(30, 320)
-        case .owl: peel(56, 320)
+        case .mark: peel(56, 320)
         case .note: peel(82, 300)
         case .ticker: peel(108, 290)
         case .cards: peel(134, 280)
@@ -185,18 +184,18 @@ extension BentoTile {
         return came <= 0 || gone >= (self == .volume ? 1 : min(came, 1))
     }
 
-    /// The clock a tile's scene is drawn from: stopped once the scene is finished, and leaving only for the owl, which watches the others go.
-    func sceneClock(_ clock: SplashClock) -> SplashClock {
+    /// The clock a tile's scene is drawn from: stopped once the scene is finished, which for the tiles with a loop is never.
+    func sceneTime(_ clock: SplashClock) -> Double {
         switch self {
-        case .note, .volume, .word: SplashClock(time: min(clock.time, BentoSplash.rest))
-        case .ticker, .cards, .moon: SplashClock(time: clock.time)
-        case .owl: clock
+        case .note, .volume, .word, .mark: min(clock.time, BentoSplash.rest)
+        case .ticker, .cards, .moon: clock.time
         }
     }
 
     func fill(_ palette: SplashPalette) -> Color {
         switch self {
-        case .owl, .cards: palette.moon
+        case .mark: palette.logo
+        case .cards: palette.moon
         case .note, .volume: palette.board
         case .moon, .word: palette.ink
         case .ticker: palette.tomato
@@ -210,7 +209,7 @@ extension BentoTile {
         case .note: BentoNoteTile.draw(context, size: size, scene: scene)
         case .cards: BentoCardsTile.draw(context, size: size, scene: scene)
         case .moon: BentoMoonTile.draw(context, size: size, scene: scene)
-        case .owl: BentoOwlTile.draw(context, size: size, scene: scene)
+        case .mark: BentoMarkTile.draw(context, size: size, scene: scene)
         case .word: BentoWordTile.draw(context, size: size, scene: scene)
         }
     }
@@ -218,7 +217,7 @@ extension BentoTile {
 
 /// The launch splash: seven tiles spring into a grid over the paper, each plays its own small scene, and they peel off the library.
 struct BentoSplash: View {
-    /// The tiles have landed, and the page, the volume and the wordmark are finished.
+    /// The tiles have landed, and the page, the volume, the mark and the wordmark are finished.
     nonisolated static let rest = 1700.0
     /// Every scene has played and only the loops run on: the moment Reduce Motion shows as a still.
     nonisolated static let still = 2160.0
@@ -269,8 +268,7 @@ private struct BentoTileView: View {
     var body: some View {
         let frame = board.frame(tile)
         let pose = board.pose(tile, at: clock)
-        let moment = tile.sceneClock(clock)
-        let scene = BentoScene(time: moment.time, exit: moment.exit, palette: palette, unit: board.unit)
+        let scene = BentoScene(time: tile.sceneTime(clock), palette: palette, unit: board.unit)
         ZStack {
             if clock.leaving != nil {
                 Rectangle().fill(palette.ground).padding(board.plateReach(frame))

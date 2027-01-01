@@ -9,7 +9,7 @@ struct OwlLunaMark: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        let palette: OwlLunaPalette = colorScheme == .dark ? .night : .icon(.cobalt, .light)
+        let palette: OwlLunaPalette = colorScheme == .dark ? .night : .icon(.mustard, .light)
         Canvas { context, size in
             context.withCGContext { cg in
                 cg.translateBy(x: 0, y: size.height)

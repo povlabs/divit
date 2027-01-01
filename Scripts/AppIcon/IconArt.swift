@@ -2,12 +2,12 @@ import CoreGraphics
 
 extension OwlLunaTheme {
     var name: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
-    var setName: String { self == .cobalt ? "AppIcon" : "AppIcon-\(name)" }
+    var setName: String { self == .mustard ? "AppIcon" : "AppIcon-\(name)" }
 }
 
-/// The light icon is opaque with its ground; dark and tinted are the logo alone, over the system's own backdrop.
+/// Light and dark are opaque with their ground; tinted is the logo alone, over the system's own backdrop.
 func icon(_ theme: OwlLunaTheme, _ appearance: OwlLunaAppearance, size: Int = 1024) -> CGImage {
-    let ctx = bitmap(size, size, opaque: appearance == .light)
+    let ctx = bitmap(size, size, opaque: appearance != .tinted)
     OwlLunaArt.draw(in: ctx, size: CGFloat(size), palette: .icon(theme, appearance))
     return ctx.makeImage()!
 }

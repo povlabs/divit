@@ -141,27 +141,27 @@ At night the cover boards dim about 10% and labels stay light; paper and ink nev
 
 ## App icon
 
-A brown owl in round black glasses on a red pencil, in front of a full moon. Flat shapes, no outlines, glow or shadow: the system adds its own light. `Shared/OwlLunaArt.swift` draws it without UIKit or AppKit, so the icons, the Settings previews and the About mark share one source. The splash has an owl of its own, writing on a pad (Launch, below).
+A handwritten "d" in one round stroke. Flat shapes, no outlines, glow or shadow: the system adds its own light. `Shared/OwlLunaArt.swift` draws it without UIKit or AppKit, so the icons, the Settings previews, the About mark and the splash share one source.
 
-- Six skies in Settings › App Icon: Cobalt (the primary, `#2747B8`), Tomato, Moss, Oxblood, Mustard and Print. Each has its own moon and pencil; the owl never changes. The alternates are in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`, checked by `AppIconTests`. The picker uses `IconPreview-*` tiles.
-- Light has the sky and no alpha. Dark is the same art on transparent with a paler lead. Tinted is grey, each grey picked by hand, because the system tints by brightness and a true grey loses the pencil.
+- Six colours in Settings › App Icon: Mustard (the primary, `#F2B824` with a navy `#101B45` d), Cobalt, Tomato, Moss, Oxblood and Print. The alternates are in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`, checked by `AppIconTests`. The picker uses `IconPreview-*` tiles.
+- Light and Dark have a ground and no alpha; Dark is a pale d on a deep ground of the same colour. Tinted is a pale d on transparent, the same for all six, because the system tints by brightness.
 - The sets are PNGs, not Icon Composer files. Those look the same on the Home Screen and would add about 30 MB to the app, because Xcode also stores every look of each icon as a full-size picture.
 - To redraw: `swiftc -O Scripts/AppIcon/*.swift Shared/OwlLunaArt.swift -o .build/make-icon && .build/make-icon OwlLuna/Assets.xcassets .build`. It rewrites every icon set and the previews, which are committed and come out the same each time, and puts a sheet of every icon in `.build/icon-sheet.png`.
-- `OwlLunaMark` (`Design/OwlLunaMark.swift`) is the icon as a SwiftUI tile for Settings › About, drawn by `OwlLunaArt`. Cobalt by day, midnight blue `#1A2F7A` at night.
+- `OwlLunaMark` (`Design/OwlLunaMark.swift`) is the icon as a SwiftUI tile for Settings › About, drawn by `OwlLunaArt`: the primary icon, Light by day and Dark at night.
 
 ## Launch
 
 `BentoSplash` (`Launch/BentoSplash.swift`) fills the window with seven flat, ink-outlined tiles on Paper, on a twelve-column grid under the status bar:
 
-- the owl on its perch with a pad and pencil, on moon yellow `#F4DE3C`
+- the logo's d and the pencil that writes it, on the logo's yellow `#F2B824`
 - a ruled note page, on Board
 - a crescent moon, on ink
-- three index cards under a STUDY stamp, on yellow
+- three index cards under a STUDY stamp, on moon yellow `#F4DE3C`
 - VOL. 01, on Board
 - a ticker of WRITE, SKETCH and STUDY, on Tomato
 - the wordmark on an ink slab, all in paper.
 
-A landscape window has twelve rows, a portrait one fourteen with the owl across the top, and one twice as wide as tall stands the owl down its left side. At night only the Paper under the tiles and their outline (cream) change.
+A landscape window has twelve rows, a portrait one fourteen with the d across the top, and one twice as wide as tall stands the d down its left side. At night only the Paper under the tiles and their outline (cream) change.
 
 The labels, ticker and stamp words are localised capitals (`BentoWords`); the wordmark and 01 are not. A word with a letter Archivo lacks falls back to its English, and a long stamp word is set smaller rather than squeezed past a quarter. The checklist is hand-printed by `NoteHand` (`Launch/BentoNoteTile.swift`), A to Z with the common accents, each letter leaning nine degrees.
 
@@ -170,11 +170,11 @@ The labels, ticker and stamp words are localised capitals (`BentoWords`); the wo
 Every value is a pure function of one millisecond clock (`SplashClock`, `SplashBeat`, `SplashTrack` in `Launch/SplashTimeline.swift`). Each tile draws itself in a `Canvas`, only when its own moment changes. SwiftUI animates nothing.
 
 - From 30 ms the tiles spring in from their nearest edges, 55 to 60 ms apart, tilted, overshooting and locking (0.9 s, damping 0.56 to 0.64). VOL. 01 is stuck on last, at 0.56 s.
-- The owl: the perch draws and the pale disc pops (0.33 s), it hops up (0.47 s), swings its pencil down (0.8 s), writes a line (1.04 to 1.56 s), then looks up and tilts its head.
+- The d: its line draws (0.33 s), the pencil comes in (0.42 s), writes the letter in one stroke (0.66 to 1.44 s) and lifts off.
 - The wordmark's letters rise out of a clipped line 55 ms apart from 0.59 s, over a rule growing from the left. The digits of 01 rise the same way.
 - The page rules itself, the checklist is printed, two words are ticked in red, a star and moon phases are drawn and the third word highlighted (0.84 to 1.7 s).
 - The moon rises and rocks, its stars pop, the cards fan up and the stamp lands (1.34 s).
-- By 1.7 s the scenes have played, except the owl's head, which settles by 2.16 s. Then only loops run: ticker, moon, twinkling stars, the stamp's wobble, a blink every 2.6 s.
+- By 1.7 s the scenes have played, except the last stars, which pop by 1.85 s. Then only loops run: ticker, moon, twinkling stars, the stamp's wobble.
 
 ### Hand-over
 
