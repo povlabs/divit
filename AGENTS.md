@@ -15,16 +15,9 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the edit
 ## Checks
 
 - Builds and tests run on GitHub Actions (`.github/workflows/ci.yml`).
-- **Agents must not build or test the app on a person's Mac.** Do not run `xcodebuild`, `swift build`, `swift test` or a simulator there, unless that person asks for it in the current chat. Read the code with care instead, and let GitHub run the tests.
+- Do not build or test locally unless you are asked to. Read the code with care, and let GitHub run the tests.
 - The only local check is the secret scan in `.cirak.toml`.
 - CI treats warnings as errors.
-
-## Rules
-
-- Everything is named Divit. `OwlLuna` stays only in the credit, in `LICENSE-OwlLuna`, and where the app opens OwlLuna's files. A fix taken from upstream needs its paths and names changed from `OwlLuna` to `Divit`.
-- Divit's own work is all rights reserved (`LICENSE`). OwlLuna's parts stay MIT. Never change `LICENSE-OwlLuna`, and ship its text with the app.
-- The repo is public. Never commit keys, tokens or signing files. Personal signing settings go in `Config/Signing.local.xcconfig`, which Git ignores.
-- Never push to `upstream`.
 
 ## Code and tests
 
