@@ -29,8 +29,6 @@
 			</array>
 		</dict>
 	</array>
-	<key>CFBundleName</key>
-	<string>Divit</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
