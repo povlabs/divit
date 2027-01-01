@@ -9,7 +9,6 @@ Divit is a handwritten notes app for iPad, and it also runs on iPhone and Mac. I
 - `Shared/`: code the app and the widgets share.
 - `OwlLunaTests/`, `OwlLunaUITests/`: unit tests and UI tests.
 - `Config/`: signing, Info.plist files and entitlements.
-- `website/`: the site inherited from OwlLuna. Issue #9 decides its future.
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the editor or storage works, [docs/DESIGN.md](docs/DESIGN.md) before you change the look, and [CONTRIBUTING.md](CONTRIBUTING.md) for code and test style.
 
