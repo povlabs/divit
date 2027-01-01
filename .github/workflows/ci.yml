@@ -18,6 +18,8 @@ on:
       - 'Scripts/**'
       - 'LICENSE*'
   pull_request:
+    # Work collected on a shared branch is tested once, in that branch's own pull request into main.
+    branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
