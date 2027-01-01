@@ -2,7 +2,7 @@
 
 A handwritten notes app for iPad and Apple Pencil. iPhone and Mac are off for now ([#21](https://github.com/povlabs/divit/issues/21)).
 
-Divit is a fork of [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan. Code from there says `OwlLuna` where ours says `Divit`, in folder, file and type names.
+Divit is a fork of [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan. See [Credits](#credits).
 
 ## Build
 
@@ -48,6 +48,12 @@ Shared/           Code shared by the app and the widgets
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the editor, storage and sync work.
 - [docs/DESIGN.md](docs/DESIGN.md): the visual system.
 - [docs/DEVICE-CHECKS.md](docs/DEVICE-CHECKS.md): checks to do by hand on a real device.
+
+## Credits
+
+Divit is built on [OwlLuna](https://github.com/owaisazmal/OwlLuna), a free and open source notes app by [Owais Khan](https://github.com/owaisazmal). Most of the code here started there. Thank you, Owais.
+
+OwlLuna is under the MIT License. Its copyright notice and license text are in [LICENSE-OwlLuna](LICENSE-OwlLuna), and in the app under Settings › Acknowledgements.
 
 ## License
 
