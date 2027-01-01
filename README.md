@@ -1,12 +1,12 @@
 # Divit
 
-A handwritten notes app for iPad and Apple Pencil. It also runs on iPhone and Mac.
+A handwritten notes app for iPad and Apple Pencil. iPhone and Mac are off for now ([#21](https://github.com/povlabs/divit/issues/21)).
 
 Divit is a fork of [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan. Folders, targets and types in the code still say OwlLuna, so fixes from there are easy to bring in.
 
 ## Build
 
-You need Xcode 27 or later. The app runs on iPadOS 18, iOS 18 and macOS 26 or later.
+You need Xcode 27 or later. The app runs on iPadOS 18 or later.
 
 1. Copy the signing settings, which Git ignores:
 
@@ -23,7 +23,7 @@ Only the Apple Pencil draws at first. **⋯ › Draw With › Pencil and Finger*
 
 GitHub builds and tests every pull request into `main` that changes the app. One that changes only docs skips both. Add the label `skip-app-tests` for a rename or a wording change: it is built, but not tested. If the run has already started, run it again after adding the label.
 
-The full suite, with the UI tests, the iPhone and the accessibility audits, runs every Saturday, or by hand from the CI workflow.
+The full suite, with the UI tests and the accessibility audits, runs every Saturday, or by hand from the CI workflow.
 
 ## Architecture
 

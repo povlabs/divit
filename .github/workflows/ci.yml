@@ -197,7 +197,7 @@ jobs:
             ${{ runner.temp }}/*.xcresult
 
   release:
-    name: Release builds
+    name: Release build
     needs: changes
     if: ${{ needs.changes.outputs.app == 'true' }}
     runs-on: xcode-27
@@ -205,7 +205,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build for iPad and iPhone
+      - name: Build for iPad
         run: |
           set -o pipefail
           xcodebuild -version
@@ -220,30 +220,12 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/release-ios.log" \
             | xcbeautify --renderer github-actions
 
-      # The Mac version is the same app built with Mac Catalyst; this catches code that only breaks there. It is compiled
-      # for both kinds of Mac, and optimising it, which the build above has done for this code, takes twice as long.
-      - name: Build for the Mac
-        if: ${{ !cancelled() }}
-        run: |
-          set -o pipefail
-          xcodebuild build \
-            -project OwlLuna.xcodeproj \
-            -scheme OwlLuna \
-            -configuration Release \
-            -destination 'generic/platform=macOS,variant=Mac Catalyst' \
-            CODE_SIGNING_ALLOWED=NO \
-            SWIFT_OPTIMIZATION_LEVEL=-Onone \
-            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
-            GCC_TREAT_WARNINGS_AS_ERRORS=YES \
-            2>&1 | tee "$RUNNER_TEMP/release-mac.log" \
-            | xcbeautify --renderer github-actions
-
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: release-build-logs
+          name: release-build-log
           retention-days: 14
-          path: ${{ runner.temp }}/release-*.log
+          path: ${{ runner.temp }}/release-ios.log
 
   # The one check `main` requires. It always reports, whatever was skipped.
   result:
@@ -267,7 +249,7 @@ jobs:
           need 'What changed' "$CHANGES"
           if [ "$APP" != false ]; then
             need 'Build for testing' "$BUILD"
-            need 'Release builds' "$RELEASE"
+            need 'Release build' "$RELEASE"
           fi
           if [ "$TESTS" != false ]; then need 'Tests' "$TEST"; fi
           [ "$ok" = true ]
@@ -322,20 +304,6 @@ jobs:
               -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditDarkIncreaseContrast
             allowance: 2700
             appearance: dark
-          - part: iphone
-            device: iphone
-            runs: |
-              -only-testing:OwlLunaTests
-              -only-testing:OwlLunaUITests/SliceUITests/testVerticalSlice
-            allowance: 600
-            appearance: light
-          - part: duo
-            device: duo
-            runs: |
-              -only-testing:OwlLunaTests
-              -phone-only:OwlLunaUITests
-            allowance: 600
-            appearance: light
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

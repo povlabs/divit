@@ -13,4 +13,5 @@ What changed in Divit. For everything before it, see [OwlLuna's changelog](https
 
 ### Removed
 
+- Divit is for iPad only for now. The iPhone and Mac versions are off.
 - The links to OwlLuna's website, source code and App Store page, and the question for an App Store rating.

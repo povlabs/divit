@@ -1,6 +1,6 @@
 # Divit
 
-Divit is a handwritten notes app for iPad, and it also runs on iPhone and Mac. It is based on [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan (MIT), and internal names still say OwlLuna.
+Divit is a handwritten notes app for iPad. iPhone and Mac are off for now ([#21](https://github.com/povlabs/divit/issues/21)): keep their code, but don't build new work for them. It is based on [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan (MIT), and internal names still say OwlLuna.
 
 ## Parts
 
