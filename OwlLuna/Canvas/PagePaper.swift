@@ -60,7 +60,7 @@ final class PagePaperView: UIView {
     /// Its own few threads, so a heavy PDF page never holds up loading ink.
     private static let queue: OperationQueue = {
         let queue = OperationQueue()
-        queue.name = "com.owais.OwlLuna.paper"
+        queue.name = "com.povlabs.Divit.paper"
         queue.qualityOfService = .userInitiated
         queue.maxConcurrentOperationCount = max(2, ProcessInfo.processInfo.activeProcessorCount / 2)
         return queue

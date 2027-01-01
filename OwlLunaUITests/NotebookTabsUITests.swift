@@ -284,7 +284,7 @@ final class NotebookTabsUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         let app = launch(["-resetStorage", "-seedLibrary", "4"]), window = app.windows.firstMatch
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let buttons = system.element("window-controls:com.owais.OwlLuna"), green = system.buttons["Zoom-button"].firstMatch
+        let buttons = system.element("window-controls:com.povlabs.Divit"), green = system.buttons["Zoom-button"].firstMatch
         // iPadOS remembers a window's size, for the tests after this one too.
         func fillScreen() {
             guard buttons.waitForExistence(timeout: 3) else { return }

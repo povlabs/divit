@@ -5,18 +5,20 @@ import UniformTypeIdentifiers
 import os
 
 extension UTType {
-    static let owlLunaBackup = UTType(exportedAs: "com.owais.owlluna.backup")
-    static let owlLunaNotebooks = UTType(exportedAs: "com.owais.owlluna.notebooks")
+    static let owlLunaBackup = UTType(exportedAs: "com.povlabs.divit.backup")
+    static let owlLunaNotebooks = UTType(exportedAs: "com.povlabs.divit.notebooks")
     static let legacyBackup = UTType(importedAs: "com.owais.swiftscribe.backup")
+    static let owlLunaOriginalBackup = UTType(importedAs: "com.owais.owlluna.backup")
+    static let owlLunaOriginalNotebooks = UTType(importedAs: "com.owais.owlluna.notebooks")
 }
 
 /// The whole library as one file: every notebook package, the folders, the smart shelves, the writing history and
 /// your own stickers and paper, in an Apple Archive. Thumbnails are left out; they are made again when needed.
 enum LibraryBackup {
-    static let fileExtension = "owllunabackup"
+    static let fileExtension = "divitbackup"
     /// Files providers can report a backup as generic data, including after it was saved by this app.
     /// Let it be selected; restore checks the archive and backup.json before adding anything to the library.
-    static let importContentTypes: [UTType] = [.owlLunaBackup, .legacyBackup, .appleArchive, .data]
+    static let importContentTypes: [UTType] = [.owlLunaBackup, .owlLunaOriginalBackup, .legacyBackup, .appleArchive, .data]
     static let infoFile = "backup.json"
     static let currentVersion = 1
     /// What backup.json calls a file that holds chosen notebooks and nothing else of the library.
@@ -493,8 +495,8 @@ private final class NotebookTally: Sendable {
     /// Called for every entry, and several times for a large file. Reports go out under the lock, so they arrive in order.
     func passes(_ path: FilePath) {
         var parts = path.components.makeIterator()
-        guard parts.next()?.string == "Library", let package = parts.next(),
-              package.extension == StorageRoot.packageExtension || package.extension == StorageRoot.legacyPackageExtension else { return }
+        guard parts.next()?.string == "Library", let package = parts.next(), let kind = package.extension,
+              kind == StorageRoot.packageExtension || StorageRoot.legacyPackageExtensions.contains(kind) else { return }
         let name = package.string
         state.withLock { state in
             guard state.last != name else { return }

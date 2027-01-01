@@ -10,7 +10,7 @@ Divit is a handwritten notes app for iPad, and it also runs on iPhone and Mac. I
 - `OwlLunaTests/`, `OwlLunaUITests/`: unit tests and UI tests.
 - `Config/`: signing, Info.plist files and entitlements.
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the editor or storage works, [docs/DESIGN.md](docs/DESIGN.md) before you change the look, and [CONTRIBUTING.md](CONTRIBUTING.md) for code and test style.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the editor or storage works, and [docs/DESIGN.md](docs/DESIGN.md) before you change the look.
 
 ## Checks
 
@@ -25,6 +25,15 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the edit
 - Divit's own work is all rights reserved (`LICENSE`). OwlLuna's parts stay MIT. Never change `LICENSE-OwlLuna`, and ship its text with the app.
 - The repo is public. Never commit keys, tokens or signing files. Personal signing settings go in `Config/Signing.local.xcconfig`, which Git ignores.
 - Never push to `upstream`.
+
+## Code and tests
+
+- Swift and SwiftUI, with UIKit where PencilKit needs it (`Canvas/`). Apple frameworks only.
+- Match the code around you: small types, clear names, few comments.
+- Xcode's folders are synchronised, so a new file only has to be in the right folder.
+- The app collects nothing. No analytics, tracking, ads, or network calls that send what people write.
+- GitHub's Macs are slow. In tests, wait for what you need (`waitUntil`, `waitForExistence`, `wait(for:until:)`), not for a fixed time. Press a button after typing with `tapWhenStill()`. Hold a drag for two seconds before a drop.
+- A rename or a wording change needs no new tests. Give its pull request the label `skip-app-tests`.
 
 ## Records
 

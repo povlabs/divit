@@ -69,7 +69,7 @@ final class NotebookFileTests: XCTestCase {
         try Data([9, 9]).write(to: store.root.stickers.appending(path: "mine.png"))
 
         let file = try await file(of: [notes.id, loose.id], in: store)
-        XCTAssertEqual(file.lastPathComponent, "2 Notebooks.owllunanotebook")
+        XCTAssertEqual(file.lastPathComponent, "2 Notebooks.divitnotebook")
         XCTAssertEqual(try FileHandle(forReadingFrom: file).read(upToCount: 4), Data("pbz4".utf8), "written as a backup is")
         XCTAssertTrue(NotebookFile.isOne(file))
 
@@ -103,7 +103,7 @@ final class NotebookFileTests: XCTestCase {
         let notes = try await makeNotebook("Mechanics", in: store, folder: science)
         store.setFavorite(true, for: [try XCTUnwrap(store.record(notes.id))])
         let file = try await file(of: [notes.id], in: store)
-        XCTAssertEqual(file.lastPathComponent, "Mechanics.owllunanotebook")
+        XCTAssertEqual(file.lastPathComponent, "Mechanics.divitnotebook")
 
         let fresh = try makeStore()
         let inbox = try XCTUnwrap(fresh.createFolder(name: "Inbox", cloth: .moss))
@@ -263,9 +263,9 @@ final class NotebookFileTests: XCTestCase {
     func testAFileBringsNotebooksAndNothingElseItWasMadeToHold() async throws {
         let store = try makeStore(defaults: ownSettings())
         let notes = try await makeNotebook("Mechanics", in: store)
-        let made = try LibraryBackup.create(root: store.root, journal: notes.id, only: [notes.id], named: "Mechanics.owllunanotebook")
+        let made = try LibraryBackup.create(root: store.root, journal: notes.id, only: [notes.id], named: "Mechanics.divitnotebook")
         addTeardownBlock { try? FileManager.default.removeItem(at: made.deletingLastPathComponent()) }
-        let crafted = made.deletingLastPathComponent().appending(path: "Crafted.owllunanotebook")
+        let crafted = made.deletingLastPathComponent().appending(path: "Crafted.divitnotebook")
 
         // The file again, with a sticker added that no file of notebooks holds.
         let source = try XCTUnwrap(ArchiveByteStream.fileStream(path: FilePath(made.path(percentEncoded: false)), mode: .readOnly, options: [],
@@ -357,7 +357,7 @@ final class NotebookFileTests: XCTestCase {
         let notes = try await makeNotebook("Mechanics", in: store)
         let file = try await file(of: [notes.id], in: store)
         let folder = file.deletingLastPathComponent()
-        let other = folder.appending(path: "Holiday.owllunanotebook"), cut = folder.appending(path: "Cut.owllunanotebook")
+        let other = folder.appending(path: "Holiday.divitnotebook"), cut = folder.appending(path: "Cut.divitnotebook")
         try Data("not an archive at all".utf8).write(to: other)
         let whole = try Data(contentsOf: file)
         try whole.prefix(whole.count / 2).write(to: cut)
@@ -419,7 +419,7 @@ final class NotebookFileTests: XCTestCase {
         XCTAssertTrue(job.isSeveral)
         await waitUntil { job.state != .running }
         guard case .finished(let files) = job.state else { return XCTFail("\(job.state)") }
-        XCTAssertEqual(files.map(\.lastPathComponent), ["Mechanics.owllunanotebook"])
+        XCTAssertEqual(files.map(\.lastPathComponent), ["Mechanics.divitnotebook"])
         let fresh = try makeStore()
         let summary = try await fresh.importNotebooks(from: try XCTUnwrap(files.first), shelf: nil)
         XCTAssertEqual(summary.arrived, [notes.id], "the locked notebook's pages never left")
@@ -434,17 +434,18 @@ final class NotebookFileTests: XCTestCase {
         XCTAssertEqual(unlocked.notebookCount, 2)
         await waitUntil { unlocked.state != .running }
         guard case .finished(let both) = unlocked.state else { return XCTFail("\(unlocked.state)") }
-        XCTAssertEqual(both.map(\.lastPathComponent), ["2 Notebooks.owllunanotebook"])
+        XCTAssertEqual(both.map(\.lastPathComponent), ["2 Notebooks.divitnotebook"])
         unlocked.close()
     }
 
     func testAFileIsNamedAndToldApartFromOtherFiles() throws {
-        XCTAssertEqual(NotebookFile.fileName(titles: ["Cell: Biology/1"]), "Cell- Biology-1.owllunanotebook")
-        XCTAssertEqual(NotebookFile.fileName(titles: [""]), "Untitled.owllunanotebook")
-        XCTAssertEqual(NotebookFile.fileName(titles: ["A", "B", "C"]), "3 Notebooks.owllunanotebook")
+        XCTAssertEqual(NotebookFile.fileName(titles: ["Cell: Biology/1"]), "Cell- Biology-1.divitnotebook")
+        XCTAssertEqual(NotebookFile.fileName(titles: [""]), "Untitled.divitnotebook")
+        XCTAssertEqual(NotebookFile.fileName(titles: ["A", "B", "C"]), "3 Notebooks.divitnotebook")
         XCTAssertTrue(NotebookFile.isOne(URL(filePath: "/tmp/Notes.OwlLunaNotebook")))
         XCTAssertFalse(NotebookFile.isOne(URL(filePath: "/tmp/Notes.pdf")))
-        XCTAssertFalse(NotebookFile.isOne(try XCTUnwrap(URL(string: "owlluna://open"))))
+        XCTAssertFalse(NotebookFile.isOne(try XCTUnwrap(URL(string: "divit://open"))))
+        XCTAssertTrue(NotebookFile.isBackup(URL(filePath: "/tmp/Divit Backup.divitbackup")))
         XCTAssertTrue(NotebookFile.isBackup(URL(filePath: "/tmp/OwlLuna Backup.owllunabackup")))
         XCTAssertEqual(UTType(filenameExtension: NotebookFile.fileExtension), .owlLunaNotebooks)
         let unknown = try XCTUnwrap(UTType(filenameExtension: "unregistered-owlluna-notebooks", conformingTo: .data))

@@ -1,6 +1,6 @@
 # Device checks
 
-These are the checks the simulator can't do. Unless a check says it has passed, it has only run in the simulator or in tests. Work through a section, then report the results in a [GitHub issue](https://github.com/owaisazmal/OwlLuna/issues) with what it asks you to keep.
+These are the checks the simulator can't do. Unless a check says it has passed, it has only run in the simulator or in tests. Work through a section, then report the results in a [GitHub issue](https://github.com/povlabs/divit/issues) with what it asks you to keep.
 
 You need:
 
@@ -15,11 +15,11 @@ Names are spelt as the app spells them. In the editor, ⋯ is More, + is Add, th
 
 ## Before you start
 
-TestFlight is a Release build: no launch arguments, no profiling, and Console hides IDs and errors as `<private>`. Run from Xcode (Debug) for launch arguments and full logs in Xcode's console, after setting up signing ([README › Build from source](../README.md#build-from-source)). Product › Profile builds Release into Instruments. Use one build per section.
+TestFlight is a Release build: no launch arguments, no profiling, and Console hides IDs and errors as `<private>`. Run from Xcode (Debug) for launch arguments and full logs in Xcode's console, after setting up signing ([README › Build](../README.md#build)). Product › Profile builds Release into Instruments. Use one build per section.
 
 Evidence:
 
-- Console: pick the iPad, Start, and search `subsystem:com.owais.OwlLuna category:<name>` with the category a check names. The app only logs errors, plus two sync notices. For iCloud itself, also stream `bird` and `cloudd`.
+- Console: pick the iPad, Start, and search `subsystem:com.povlabs.Divit category:<name>` with the category a check names. The app only logs errors, plus two sync notices. For iCloud itself, also stream `bird` and `cloudd`.
 - Instruments: os_signpost shows Launch, Open to first ink, Save, Thumbnail, OCR page, Export and Cover render.
 - sysdiagnose: hold both volume buttons and the top button for a second. Ten minutes later it is in Settings › Privacy & Security › Analytics & Improvements › Analytics Data, beside `OwlLuna-…` crash logs and `JetsamEvent-…` memory kills. For sync, install Apple's iCloud logging profile first (developer.apple.com/bug-reporting/profiles-and-logs).
 - Xcode builds only: Window › Devices and Simulators › Divit › ⋯ › Download Container. `AppData/Library/Application Support/` holds `sync-state.json`, `expired-trash.json`, `Library/`, `Arriving/` and `Deleting/`.
@@ -411,7 +411,7 @@ Use a readable PDF, a locked one and a broken one (a text file renamed `.pdf`), 
 3. In Split View with Files, drag a PDF onto the shelf of a folder, then two at once onto All notebooks, then one into Recently deleted. Do the same from the Files sidebar's Recents.
 4. Drag a PDF from Files onto Divit's icon in the Dock, with the app closed, then with it open on a notebook.
 5. Share the locked PDF, type a wrong password, then the right one. Share the broken one.
-6. After each, look at the file in Files and at Xcode's Download Container: `Documents/Inbox` and `tmp/com.owais.OwlLuna-Inbox` must be empty.
+6. After each, look at the file in Files and at Xcode's Download Container: `Documents/Inbox` and `tmp/com.povlabs.Divit-Inbox` must be empty.
 7. Import a textbook that has a table of contents. Tap the page ribbon, then Contents. Fold and unfold chapters, tap one, and open Contents again from a page deep in a chapter. Try it on an iPhone too.
 
 Expect: Divit is offered where PDFs are shared. A shared PDF, or one dropped on the icon, brings a card under the bar naming the file: New Notebook first and checked, then the four notebooks opened last with their covers and page counts, and Another Notebook… when there are more. New Notebook makes a notebook named after the file, in the folder on show. A notebook chosen gets the pages after its last page, in the order the PDFs came, and the slip's Open goes to the first new page; the notebook on show in the editor goes straight there. Tapping away imports nothing. With no notebooks there is no card. A drop on a shelf takes it everywhere but Recently deleted, saying where it is going, and makes notebooks as before. Every way in has the same progress and notices as Import PDF. Dropped on the icon with the app closed, the splash goes at once and the card shows. The original is never changed or moved, and nothing stays in either inbox. Contents is a tab only for a PDF that came with some. It opens with the chapter you are in unfolded and marked, a tap goes to that page, and on an iPhone the tabs sit under the bar.

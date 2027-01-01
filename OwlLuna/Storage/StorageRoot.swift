@@ -48,8 +48,10 @@ struct StorageRoot: Sendable, Hashable {
         try data().write(to: file, options: .atomic)
     }
 
-    static let packageExtension = "owlluna"
+    static let packageExtension = "divit"
     static let legacyPackageExtension = "scribe"
+    /// What OwlLuna and its older builds named a package. A library restored from one of their backups holds these.
+    static let legacyPackageExtensions: Set<String> = ["owlluna", legacyPackageExtension]
 
     /// A random name for this device's library. Left out of backups, so an iPad restored from one names itself afresh.
     var deviceID: String {
@@ -90,14 +92,14 @@ struct StorageRoot: Sendable, Hashable {
         }
     }
 
-    /// Renames the `<uuid>.scribe` packages an older build wrote, and returns their IDs. One that already has a
+    /// Renames the `<uuid>.owlluna` and `<uuid>.scribe` packages OwlLuna wrote, and returns their IDs. One that already has a
     /// successor is left as it is; so is anything that isn't named by a UUID.
     @discardableResult
     func adoptLegacyPackages() -> [UUID] {
         let fileManager = FileManager.default
         let contents = (try? fileManager.contentsOfDirectory(at: library, includingPropertiesForKeys: nil)) ?? []
         return contents.compactMap { url in
-            guard url.pathExtension == Self.legacyPackageExtension, let id = UUID(uuidString: url.deletingPathExtension().lastPathComponent),
+            guard Self.legacyPackageExtensions.contains(url.pathExtension), let id = UUID(uuidString: url.deletingPathExtension().lastPathComponent),
                   !fileManager.fileExists(atPath: package(id).path(percentEncoded: false)) else { return nil }
             do {
                 try fileManager.moveItem(at: url, to: package(id))

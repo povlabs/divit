@@ -4,16 +4,19 @@ import UniformTypeIdentifiers
 /// Chosen notebooks as one file, each whole: a backup that holds only them. It comes in the way a backup is
 /// restored, so nothing in the library is replaced, and a version that only knows backups can restore it.
 enum NotebookFile {
-    static let fileExtension = "owllunanotebook"
+    static let fileExtension = "divitnotebook"
+    /// OwlLuna's own name for the same kind of file, which still opens.
+    private static let originalExtension = "owllunanotebook"
     /// Files providers can report one as generic data, as they do a backup; what is chosen is checked before anything comes in.
-    static let importContentTypes: [UTType] = [.owlLunaNotebooks, .appleArchive, .data]
-    private static let backupExtensions: Set<String> = [LibraryBackup.fileExtension, "scribebackup"]
+    static let importContentTypes: [UTType] = [.owlLunaNotebooks, .owlLunaOriginalNotebooks, .appleArchive, .data]
+    private static let backupExtensions: Set<String> = [LibraryBackup.fileExtension, "owllunabackup", "scribebackup"]
 
     /// Whether a URL the app was opened with is a file of notebooks to bring in.
     static func isOne(_ url: URL) -> Bool {
         guard url.isFileURL else { return false }
-        if url.pathExtension.lowercased() == fileExtension { return true }
-        return (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType?.conforms(to: .owlLunaNotebooks)) == true
+        if [fileExtension, originalExtension].contains(url.pathExtension.lowercased()) { return true }
+        guard let type = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType else { return false }
+        return type.conforms(to: .owlLunaNotebooks) || type.conforms(to: .owlLunaOriginalNotebooks)
     }
 
     static func isBackup(_ url: URL) -> Bool { backupExtensions.contains(url.pathExtension.lowercased()) }

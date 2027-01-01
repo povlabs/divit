@@ -374,7 +374,7 @@ final class EditorModesUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["notebook.Physics II 3"].waitForExistence(timeout: 30))
 
-        XCUIDevice.shared.system.open(URL(string: "owlluna://quicknote")!)
+        XCUIDevice.shared.system.open(URL(string: "divit://quicknote")!)
         let title = app.buttons["editor.title"]
         XCTAssertTrue(title.waitForExistence(timeout: 20), "a quick note opens straight into the editor")
         XCTAssertTrue(title.label.hasPrefix("Note "), title.label)
@@ -383,7 +383,7 @@ final class EditorModesUITests: XCTestCase {
         drag(on: canvas, y: 0.3)
         XCTAssertEqual(strokeCount(canvas), 1)
 
-        XCUIDevice.shared.system.open(URL(string: "owlluna://today")!)
+        XCUIDevice.shared.system.open(URL(string: "divit://today")!)
         let journal = NSPredicate(format: "label BEGINSWITH %@", "Journal")
         wait(for: title, until: journal, timeout: 30)
         XCTAssertEqual(app.buttons.matching(identifier: "editor.title").count, 1, "the note's editor has closed, not moved beside the journal")
@@ -398,7 +398,7 @@ final class EditorModesUITests: XCTestCase {
         goTo.typeText("1")
         app.buttons["navigator.go"].firstMatch.tapWhenStill()
         wait(for: ribbon, until: NSPredicate(format: "label == %@", "Page 1 of 4"), timeout: 10)
-        XCUIDevice.shared.system.open(URL(string: "owlluna://today")!)
+        XCUIDevice.shared.system.open(URL(string: "divit://today")!)
         wait(for: ribbon, until: NSPredicate(format: "label == %@", "Page 4 of 4"), timeout: 10, "asking again turns back to today's page and adds nothing")
 
         app.buttons["editor.back"].tap()

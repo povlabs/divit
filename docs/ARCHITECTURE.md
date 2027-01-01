@@ -1,6 +1,6 @@
 # OwlLuna architecture
 
-How the app is built and why. The README says what each feature does, [DESIGN.md](DESIGN.md) covers the visual system and [DEVICE-CHECKS.md](DEVICE-CHECKS.md) lists what still needs a real iPad.
+How the app is built and why. [DESIGN.md](DESIGN.md) covers the visual system and [DEVICE-CHECKS.md](DEVICE-CHECKS.md) lists what still needs a real iPad.
 
 ## Editor: one canvas per page, in a UIKit page stack
 
@@ -256,7 +256,7 @@ With Even Colour on, every picture of a page made outside the canvas draws highl
 
 ## Widgets and shortcuts
 
-Widget links (`owlluna://today`, `quicknote`, `continue`, `notebook/<id>`) and App Intents (`AppActions.swift`) become an `AppAction`, which the front window's `LibraryRootView` carries out after asking an open editor to save and close (`owlLunaCloseEditor`). Control Center intents live in `Shared/` so both targets build them, and only leave the request in the App Group's defaults (`ControlRelay`) for the app to pick up.
+Widget links (`divit://today`, `quicknote`, `continue`, `notebook/<id>`) and App Intents (`AppActions.swift`) become an `AppAction`, which the front window's `LibraryRootView` carries out after asking an open editor to save and close (`owlLunaCloseEditor`). Control Center intents live in `Shared/` so both targets build them, and only leave the request in the App Group's defaults (`ControlRelay`) for the app to pick up.
 
 `SpotlightIndexer` sends only notebooks that changed, going by a stamp file in the caches folder; if iPadOS clears that file, the whole Spotlight domain is rebuilt. An update cancelled for a later one stops and leaves the rest to it, as a cover made for a cancelled task can come back empty. `WidgetBridge` writes a `WidgetSnapshot` into the App Group container. UI-test libraries (`-storageRoot`) never reach either.
 
@@ -322,7 +322,7 @@ Saves are debounced by 1.2 s but always start within 5 s of the first unsaved ed
 
 ## Storage v2
 
-Each notebook is a package at `Application Support/Library/<uuid>.owlluna/`. Older builds named them `<uuid>.scribe`, and `StorageRoot.adoptLegacyPackages` renames those at launch and on restore. Sync doesn't adopt them, since a `.scribe` in the container could never match `cloud.package(id)`.
+Each notebook is a package at `Application Support/Library/<uuid>.divit/`. OwlLuna named them `<uuid>.owlluna`, and its older builds `<uuid>.scribe`, and `StorageRoot.adoptLegacyPackages` renames those at launch and on restore. Sync doesn't adopt them, since a `.scribe` in the container could never match `cloud.package(id)`.
 
 ```
 manifest.json                 schemaVersion, title, cover, defaults, pages, recordings, library state
@@ -363,7 +363,7 @@ SwiftData holds the index (`LibraryIndexSchemaV6`): notebook records, folders, a
 
 ### Backup and restore
 
-`LibraryBackup.create` writes `Library/`, `Stickers/` and `Papers/` into an LZ4-compressed Apple Archive (`.owllunabackup`; backups made up to 1.0 build 9 used LZFSE and restore the same way) with a small `backup.json`, leaving out `thumbs/`. A restore only adds. A notebook the library lacks moves in under its own ID, an identical one is left alone apart from merging its flashcards, and one that differs moves in as "Title (from backup)" under a new ID, so nothing is ever replaced. Unpacking skips absolute paths, `..` and symbolic links. A backup from a newer version is refused, not half-read. Both report each notebook as they reach it (`LibraryBackup.Progress`: writing and checking, or unpacking, adding and reading), which Settings shows as ticks once there are several.
+`LibraryBackup.create` writes `Library/`, `Stickers/` and `Papers/` into an LZ4-compressed Apple Archive (`.divitbackup`; backups made up to 1.0 build 9 used LZFSE and restore the same way) with a small `backup.json`, leaving out `thumbs/`. A restore only adds. A notebook the library lacks moves in under its own ID, an identical one is left alone apart from merging its flashcards, and one that differs moves in as "Title (from backup)" under a new ID, so nothing is ever replaced. Unpacking skips absolute paths, `..` and symbolic links. A backup from a newer version is refused, not half-read. Both report each notebook as they reach it (`LibraryBackup.Progress`: writing and checking, or unpacking, adding and reading), which Settings shows as ticks once there are several.
 
 ### iCloud sync
 
@@ -431,7 +431,7 @@ A thumbnail's name doesn't say whether the page's pictures and voice notes were 
 
 Paper templates draw only the rules that reach the clip (`TemplateRules`), so a tile at 5× strokes its own few lines. Diagonal rules are laid in short pieces on a fixed grid, because Core Graphics rasterises a long diagonal slightly differently depending on where the clip starts. `PaperParityTests` keeps tiles, thumbnails and export pixel-identical.
 
-Every cache is bounded: LRUs of 6 PDF documents, 12 page images and 120 thumbnails, 80 MB of covers in memory and 150 MB on disk, and 24 clean pages of loaded ink (unsaved pages are never evicted). Memory warnings empty every `LRUCache`, and the editor drops its pooled canvases. Signposts use `OSSignposter` under `com.owais.OwlLuna`.
+Every cache is bounded: LRUs of 6 PDF documents, 12 page images and 120 thumbnails, 80 MB of covers in memory and 150 MB on disk, and 24 clean pages of loaded ink (unsaved pages are never evicted). Memory warnings empty every `LRUCache`, and the editor drops its pooled canvases. Signposts use `OSSignposter` under `com.povlabs.Divit`.
 
 ## v1 and v2, before and after
 

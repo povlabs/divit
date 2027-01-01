@@ -64,7 +64,7 @@ final class ShownNameTests: XCTestCase {
         }
         let names = try kinds("UTExportedTypeDeclarations", "UTTypeDescription") + kinds("UTImportedTypeDeclarations", "UTTypeDescription")
             + kinds("CFBundleDocumentTypes", "CFBundleTypeName").filter { $0 != "PDF document" }
-        XCTAssertEqual(names.count, 9)
+        XCTAssertEqual(names.count, 12)
         for code in languages {
             for name in names {
                 let text = try language(code, in: .main).localizedString(forKey: name, value: nil, table: "InfoPlist")

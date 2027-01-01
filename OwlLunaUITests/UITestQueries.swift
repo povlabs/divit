@@ -94,8 +94,7 @@ extension XCTestCase {
 @MainActor
 final class XCUIApplication: XCUIAutomation.XCUIApplication {
     override func launch() {
-        // The benchmarks keep the copy, to compare with their earlier runs.
-        if !BenchReport.isOn { launchEnvironment["OS_ACTIVITY_DT_MODE"] = "NO" }
+        launchEnvironment["OS_ACTIVITY_DT_MODE"] = "NO"
         super.launch()
     }
 }

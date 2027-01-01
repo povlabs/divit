@@ -128,7 +128,7 @@ final class ExportFolderTests: XCTestCase {
         }
         let leftovers = [
             try folder("export-\(UUID().uuidString)", files: ["Biology.pdf"]),
-            try folder("backup-\(UUID().uuidString)", files: ["OwlLuna Backup.owllunabackup", "info/backup.json"]),
+            try folder("backup-\(UUID().uuidString)", files: ["Divit Backup.divitbackup", "info/backup.json"]),
             try folder(UUID().uuidString, files: ["Biology 1.png", "Biology 2.PNG"]),
             try folder(UUID().uuidString, files: ["Chemistry.mp4"]),
             try folder(UUID().uuidString),
@@ -140,7 +140,7 @@ final class ExportFolderTests: XCTestCase {
             try folder("backup-\(UUID().uuidString)-copy", files: ["a.pdf"]),
             try folder(UUID().uuidString, files: ["Biology.pdf", "manifest.json"]),
             try folder(UUID().uuidString, files: ["notes/Biology.pdf"]),
-            try folder("com.owais.OwlLuna-Inbox", files: ["Lecture.pdf"]),
+            try folder("com.povlabs.Divit-Inbox", files: ["Lecture.pdf"]),
         ]
         let loose = tmp.appending(path: "export-\(UUID().uuidString)")
         try Data([1]).write(to: loose)

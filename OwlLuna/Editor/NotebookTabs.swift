@@ -9,7 +9,7 @@ extension Notification.Name {
 }
 
 extension UTType {
-    static let tabReference = UTType(exportedAs: "com.owais.owlluna.tab-reference")
+    static let tabReference = UTType(exportedAs: "com.povlabs.divit.tab-reference")
 }
 
 /// A tab being dragged along its bar.

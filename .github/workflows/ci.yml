@@ -2,41 +2,24 @@
 name: CI
 
 on:
+  pull_request:
+    # Work collected on a shared branch is tested once, in that branch's own pull request into main.
+    branches: [main]
   push:
     branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
-      - '.github/workflows/release.yml'
-      - '.github/scripts/release-notes.py'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/dependabot.yml'
-      - '.github/workflows/lint.yml'
-      - '.github/actionlint.yaml'
       - 'Scripts/**'
       - 'LICENSE*'
-  pull_request:
-    # Work collected on a shared branch is tested once, in that branch's own pull request into main.
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - '.github/workflows/release.yml'
-      - '.github/scripts/release-notes.py'
-      - '.github/ISSUE_TEMPLATE/**'
       - '.github/dependabot.yml'
-      - '.github/workflows/lint.yml'
       - '.github/actionlint.yaml'
-      - 'Scripts/**'
-      - 'LICENSE*'
+      - '.github/workflows/lint.yml'
+      - '.github/workflows/secrets.yml'
   schedule:
-    - cron: '30 11 * * *'
+    # The whole suite, once a week: it takes hours.
+    - cron: '30 2 * * 6'
   workflow_dispatch:
-    inputs:
-      ui-suite:
-        description: Run the nightly's tests too
-        type: boolean
-        default: true
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
@@ -46,15 +29,53 @@ permissions:
   contents: read
 
 env:
-  # The Xcode the app is built and archived with; the image's default is 27.1. release.yml uses the same.
+  # The Xcode the app is built with; the image's default is 27.1.
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
+  # Decides what this run needs. Anything unclear runs everything.
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      app: ${{ steps.look.outputs.app }}
+      tests: ${{ steps.look.outputs.tests }}
+    steps:
+      - name: Look at the changed files and the label
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          app=true
+          tests=true
+          if [ -n "$PR" ]; then
+            pull="repos/$GITHUB_REPOSITORY/pulls/$PR"
+            # GitHub lists at most 3000 files; a longer list is not whole, so it counts as app code.
+            if count=$(gh api "$pull" --jq .changed_files) && [ "$count" -gt 0 ] && [ "$count" -lt 3000 ] \
+              && files=$(gh api --paginate "$pull/files?per_page=100" --jq '.[] | .filename, (.previous_filename // empty)') \
+              && [ -n "$files" ]; then
+              plain='(\.md$|^docs/|^LICENSE|^Scripts/|^\.kalfa/|^\.cirak\.toml$|^\.gitignore$|^\.github/(dependabot\.yml|actionlint\.yaml|workflows/(lint|secrets)\.yml)$)'
+              grep -qvE "$plain" <<< "$files" || app=false
+            fi
+            # Read now, not from the event, so a re-run sees a label added since.
+            if labels=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '.[].name') && grep -qx skip-app-tests <<< "$labels"; then
+              tests=false
+            fi
+          fi
+          [ "$app" = true ] || tests=false
+          echo "app=$app" >> "$GITHUB_OUTPUT"
+          echo "tests=$tests" >> "$GITHUB_OUTPUT"
+          echo "App builds: $app. App tests: $tests." >> "$GITHUB_STEP_SUMMARY"
+
   build:
     name: Build for testing
-    # A night whose jobs already passed on this commit builds nothing.
-    needs: nightly-check
-    if: ${{ !cancelled() && needs.nightly-check.outputs.nightly != 'false' }}
+    needs: changes
+    if: ${{ needs.changes.outputs.app == 'true' }}
     # Xcode 27 preview image. There is no macos-27 label yet (November 2026); switch once it is generally available.
     runs-on: xcode-27
     timeout-minutes: 45
@@ -105,9 +126,8 @@ jobs:
 
   test:
     name: Tests (${{ matrix.name }})
-    needs: build
-    # A nightly's commit already ran these when it was pushed.
-    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name != 'schedule' }}
+    needs: [changes, build]
+    if: ${{ needs.changes.outputs.tests == 'true' }}
     runs-on: xcode-27
     timeout-minutes: 55
     env:
@@ -124,14 +144,7 @@ jobs:
           - name: iPad 2
             device: ipad
             units: 2/2
-          - name: iPhone 1
-            device: iphone
-            units: 1/2
-            smoke: true
-          - name: iPhone 2
-            device: iphone
-            units: 2/2
-    steps: &test-steps
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Before the simulator boots: its first boot keeps the runner busy, and the download and unpacking then take minutes.
@@ -183,29 +196,10 @@ jobs:
             ${{ runner.temp }}/*.log
             ${{ runner.temp }}/*.xcresult
 
-  # Once the build is done, a push has six macOS jobs left and GitHub runs five at a time. This is the shortest, so it waits.
-  # Its unit tests run in the nightly: on a push they found only timing failures that the iPhone's didn't.
-  test-duo:
-    name: Tests (${{ matrix.name }})
-    needs: [build, release]
-    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name != 'schedule' }}
-    runs-on: xcode-27
-    timeout-minutes: 55
-    env:
-      NSUnbufferedIO: 'YES'
-    strategy:
-      matrix:
-        include:
-          - name: iPhone Duo
-            device: duo
-            units: ''
-            smoke: true
-    steps: *test-steps
-
   release:
     name: Release builds
-    # A nightly's commit was already built in Release when it was pushed.
-    if: github.event_name != 'schedule'
+    needs: changes
+    if: ${{ needs.changes.outputs.app == 'true' }}
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
@@ -251,46 +245,37 @@ jobs:
           retention-days: 14
           path: ${{ runner.temp }}/release-*.log
 
-  nightly-check:
-    name: Nightly check
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.ui-suite)
+  # The one check `main` requires. It always reports, whatever was skipped.
+  result:
+    name: CI result
+    if: always()
+    needs: [changes, build, test, release]
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      actions: read
-    outputs:
-      nightly: ${{ steps.check.outputs.nightly }}
     steps:
-      # A nightly skips its jobs when they passed on this commit in the last week; any API error runs them.
-      - name: Check the last nightly on this commit
-        id: check
+      - name: Check that what was needed passed
         env:
-          GH_TOKEN: ${{ github.token }}
+          CHANGES: ${{ needs.changes.result }}
+          APP: ${{ needs.changes.outputs.app }}
+          TESTS: ${{ needs.changes.outputs.tests }}
+          BUILD: ${{ needs.build.result }}
+          RELEASE: ${{ needs.release.result }}
+          TEST: ${{ needs.test.result }}
         run: |
-          run=true
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            get() { curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/$1"; }
-            since=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
-            ids=$(get "workflows/ci.yml/runs?event=schedule&status=completed&head_sha=$GITHUB_SHA&per_page=20" \
-              | jq -r --arg since "$since" '.workflow_runs[] | select(.created_at >= $since) | .id') || ids=
-            for id in $ids; do
-              nightly=$(get "runs/$id/jobs?filter=latest&per_page=100" | jq -r '
-                [.jobs[] | select(.name | startswith("Nightly (")) | .conclusion]
-                | if all(. == "skipped") then "skipped" elif all(. == "success") then "passed" else "failed" end') || break
-              [ "$nightly" = skipped ] && continue
-              if [ "$nightly" = passed ]; then
-                run=false
-                echo "::notice title=Nightly skipped::Its jobs passed on ${GITHUB_SHA:0:7} in run $id. Run the workflow by hand to repeat them."
-              fi
-              break
-            done
+          ok=true
+          need() { [ "$2" = success ] || { echo "::error::$1: $2"; ok=false; }; }
+          need 'What changed' "$CHANGES"
+          if [ "$APP" != false ]; then
+            need 'Build for testing' "$BUILD"
+            need 'Release builds' "$RELEASE"
           fi
-          echo "nightly=$run" >> "$GITHUB_OUTPUT"
+          if [ "$TESTS" != false ]; then need 'Tests' "$TEST"; fi
+          [ "$ok" = true ]
 
-  nightly:
-    name: Nightly (${{ matrix.part }})
-    needs: [build, nightly-check]
-    if: ${{ !cancelled() && needs.build.result == 'success' && needs.nightly-check.outputs.nightly == 'true' }}
+  weekly:
+    name: Weekly (${{ matrix.part }})
+    needs: build
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: xcode-27
     timeout-minutes: 180
     env:
@@ -337,6 +322,13 @@ jobs:
               -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditDarkIncreaseContrast
             allowance: 2700
             appearance: dark
+          - part: iphone
+            device: iphone
+            runs: |
+              -only-testing:OwlLunaTests
+              -only-testing:OwlLunaUITests/SliceUITests/testVerticalSlice
+            allowance: 600
+            appearance: light
           - part: duo
             device: duo
             runs: |
@@ -378,7 +370,7 @@ jobs:
           while IFS= read -r selection; do
             [ -n "$selection" ] || continue
             number=$((number + 1))
-            python3 .github/scripts/run-tests.py "Nightly-$number" --beautify ${SHARD:+--shard "$SHARD"} --select "$selection" -- \
+            python3 .github/scripts/run-tests.py "Weekly-$number" --beautify ${SHARD:+--shard "$SHARD"} --select "$selection" -- \
               -retry-tests-on-failure -test-iterations 2 \
               -test-timeouts-enabled YES -default-test-execution-time-allowance "$ALLOWANCE" < /dev/null || failed=1
           done <<< "$RUNS"
@@ -392,7 +384,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: nightly-${{ matrix.part }}-results
+          name: weekly-${{ matrix.part }}-results
           retention-days: 14
           path: |
             ${{ runner.temp }}/*.log
@@ -408,7 +400,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         with:
-          name: nightly-${{ matrix.part }}-first-failures
+          name: weekly-${{ matrix.part }}-first-failures
           retention-days: 14
           path: ${{ runner.temp }}/first-failures
           if-no-files-found: ignore

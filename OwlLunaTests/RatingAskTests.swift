@@ -27,7 +27,7 @@ final class RatingAskTests: XCTestCase {
 
     func testItWaitsForThreeDaysOfUse() throws {
         let defaults = try ownSettings()
-        XCTAssertTrue(RatingAsk.isAllowed, "only UI tests keep it off")
+        XCTAssertEqual(RatingAsk.isAllowed, RatingAsk.appStoreID != nil, "nothing to rate before the app is on the App Store")
         XCTAssertFalse(closed(on: day(0), defaults))
         XCTAssertFalse(closed(on: day(0, hour: 18), defaults), "the same day counts once")
         XCTAssertFalse(closed(on: day(1), defaults))
@@ -41,13 +41,6 @@ final class RatingAskTests: XCTestCase {
         XCTAssertFalse(closed(on: day(200), defaults), "this version asked already")
         XCTAssertFalse(closed(on: day(2 + RatingAsk.daysBetweenAsks - 1), version: "1.1", defaults), "too soon after the last time")
         XCTAssertTrue(closed(on: day(2 + RatingAsk.daysBetweenAsks), version: "1.1", defaults))
-    }
-
-    func testSettingsOpensTheReviewSheetOfThisApp() throws {
-        let parts = try XCTUnwrap(URLComponents(url: RatingAsk.writeReviewURL, resolvingAgainstBaseURL: false))
-        XCTAssertEqual(parts.host, "apps.apple.com")
-        XCTAssertEqual(parts.path, "/app/id6821751487")
-        XCTAssertEqual(parts.queryItems, [URLQueryItem(name: "action", value: "write-review")])
     }
 
     func testDueButNotAskedStaysDue() throws {

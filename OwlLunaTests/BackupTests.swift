@@ -115,7 +115,7 @@ final class BackupTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: made.deletingLastPathComponent()) }
         XCTAssertTrue(made.lastPathComponent.hasPrefix("Divit Backup "), made.lastPathComponent)
 
-        let old = made.deletingLastPathComponent().appending(path: "OwlLuna Backup 2026-12-20 0900.\(LibraryBackup.fileExtension)")
+        let old = made.deletingLastPathComponent().appending(path: "OwlLuna Backup 2026-12-20 0900.owllunabackup")
         try FileManager.default.copyItem(at: made, to: old)
         let fresh = try makeStore()
         let summary = try await fresh.restoreBackup(from: old)
@@ -415,7 +415,7 @@ final class BackupTests: XCTestCase {
         let store = try makeStore()
         let notes = try await makeNotebook("Mechanics", in: store)
         let package = store.root.package(notes.id)
-        try FileManager.default.moveItem(at: package, to: package.deletingPathExtension().appendingPathExtension(StorageRoot.legacyPackageExtension))
+        try FileManager.default.moveItem(at: package, to: package.deletingPathExtension().appendingPathExtension("owlluna"))
         let backup = try LibraryBackup.create(root: store.root)
         addTeardownBlock { try? FileManager.default.removeItem(at: backup.deletingLastPathComponent()) }
 
@@ -424,7 +424,7 @@ final class BackupTests: XCTestCase {
         XCTAssertEqual(summary.added, 1)
         XCTAssertEqual(summary.copies + summary.unchanged + summary.unreadable, 0)
         XCTAssertEqual(fresh.root.packageIDs(), [notes.id])
-        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: fresh.root.library.path(percentEncoded: false)).filter { $0.hasSuffix(".\(StorageRoot.legacyPackageExtension)") }, [],
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: fresh.root.library.path(percentEncoded: false)).filter { $0.hasSuffix(".owlluna") }, [],
                        "nothing keeps the old name")
         XCTAssertEqual(fresh.record(notes.id)?.title, "Mechanics")
         let restored = NotebookPackage(root: fresh.root, id: notes.id)

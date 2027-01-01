@@ -19,7 +19,7 @@ struct OwlLunaWidgetBundle: WidgetBundle {
 /// A button for Control Center, the Lock Screen or the Action button: a new note, ready to write.
 struct QuickNoteControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.owais.OwlLuna.control.quicknote") {
+        StaticControlConfiguration(kind: "com.povlabs.Divit.control.quicknote") {
             ControlWidgetButton(action: QuickNoteControlIntent()) {
                 Label("Quick Note", systemImage: "square.and.pencil")
             }
@@ -31,7 +31,7 @@ struct QuickNoteControl: ControlWidget {
 
 struct TodayPageControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.owais.OwlLuna.control.today") {
+        StaticControlConfiguration(kind: "com.povlabs.Divit.control.today") {
             ControlWidgetButton(action: TodayPageControlIntent()) {
                 Label("Today's Page", systemImage: "calendar")
             }
@@ -137,7 +137,7 @@ struct QuickNoteView: View {
                 PromptTile(title: "Quick Note", caption: "A new note, ready to write.", iconFont: .title)
             }
         }
-        .widgetURL(URL(string: "owlluna://quicknote"))
+        .widgetURL(URL(string: "divit://quicknote"))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Quick Note"))
     }
@@ -152,10 +152,10 @@ struct ContinueWritingView: View {
             Group {
                 if family == .systemMedium { medium(notebook) } else { small(notebook) }
             }
-            .widgetURL(URL(string: "owlluna://notebook/\(notebook.id.uuidString)"))
+            .widgetURL(URL(string: "divit://notebook/\(notebook.id.uuidString)"))
         } else {
             PromptTile(title: "Start a notebook", caption: "Tap to write a quick note.", iconFont: .title2)
-                .widgetURL(URL(string: "owlluna://quicknote"))
+                .widgetURL(URL(string: "divit://quicknote"))
         }
     }
 
@@ -215,7 +215,7 @@ struct WritingWeekView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
         }
-        .widgetURL(URL(string: "owlluna://continue"))
+        .widgetURL(URL(string: "divit://continue"))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("This week: \(pages) pages on \(written) days"))
     }
@@ -253,7 +253,7 @@ struct TodayPageView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
         }
-        .widgetURL(URL(string: "owlluna://today"))
+        .widgetURL(URL(string: "divit://today"))
     }
 }
 

@@ -156,7 +156,7 @@ final class TabsAcrossWindowsUITests: XCTestCase {
         expectTitle("Physics II 3", in: app)
 
         // On its own a notebook makes way for a link's, but not for one another window is writing in.
-        XCUIDevice.shared.system.open(URL(string: "owlluna://today")!)
+        XCUIDevice.shared.system.open(URL(string: "divit://today")!)
         expectWindow("2", in: app, "the window that has the notebook open comes forward")
         expectTitle("Journal", in: app)
         wait(for: app.buttons["editor.ribbon"], until: NSPredicate(format: "label == 'Page 4 of 4'"), timeout: 10)
@@ -176,7 +176,7 @@ final class TabsAcrossWindowsUITests: XCTestCase {
         expectTitle("Recipes 4", in: app)
 
         // With tabs open a link shows its notebook in a tab, unless another window is writing in it.
-        XCUIDevice.shared.system.open(URL(string: "owlluna://today")!)
+        XCUIDevice.shared.system.open(URL(string: "divit://today")!)
         expectWindow("2", in: app, "the window that has the notebook open comes forward")
         expectTitle("Journal", in: app)
         XCTAssertFalse(app.buttons["tabs.add"].exists)

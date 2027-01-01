@@ -28,15 +28,15 @@ final class AppActionTests: XCTestCase {
 
     func testLinksBecomeActions() throws {
         let id = UUID()
-        XCTAssertEqual(AppAction(url: URL(string: "owlluna://today")!), .today)
-        XCTAssertEqual(AppAction(url: URL(string: "owlluna://quicknote")!), .quickNote)
-        XCTAssertEqual(AppAction(url: URL(string: "owlluna://continue")!), .continueWriting)
-        XCTAssertEqual(AppAction(url: URL(string: "owlluna://notebook/\(id.uuidString)")!), .open(id))
+        XCTAssertEqual(AppAction(url: URL(string: "divit://today")!), .today)
+        XCTAssertEqual(AppAction(url: URL(string: "divit://quicknote")!), .quickNote)
+        XCTAssertEqual(AppAction(url: URL(string: "divit://continue")!), .continueWriting)
+        XCTAssertEqual(AppAction(url: URL(string: "divit://notebook/\(id.uuidString)")!), .open(id))
         let page = UUID()
         XCTAssertEqual(AppAction(url: try XCTUnwrap(AppAction.url(forNotebook: id, page: page))), .open(id, page: page), "a link in an exported PDF comes back to its page")
         XCTAssertEqual(AppAction(url: try XCTUnwrap(AppAction.url(forNotebook: id))), .open(id))
-        XCTAssertNil(AppAction(url: URL(string: "owlluna://notebook/not-an-id")!))
-        XCTAssertNil(AppAction(url: URL(string: "owlluna://delete-everything")!))
+        XCTAssertNil(AppAction(url: URL(string: "divit://notebook/not-an-id")!))
+        XCTAssertNil(AppAction(url: URL(string: "divit://delete-everything")!))
         XCTAssertNil(AppAction(url: URL(string: "https://today")!))
     }
 

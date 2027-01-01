@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 extension UTType {
-    static let folderReference = UTType(exportedAs: "com.owais.owlluna.folder-reference")
+    static let folderReference = UTType(exportedAs: "com.povlabs.divit.folder-reference")
 }
 
 extension NSItemProvider {

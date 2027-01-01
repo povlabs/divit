@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 import CoreTransferable
 
 extension UTType {
-    static let notebookReference = UTType(exportedAs: "com.owais.owlluna.notebook-reference")
+    static let notebookReference = UTType(exportedAs: "com.povlabs.divit.notebook-reference")
 }
 
 /// What a dragged notebook carries: its identity, typed so it can't be pasted into another app as text.

@@ -87,7 +87,7 @@ final class SyncUITests: XCTestCase {
         attach(second, "sync-account-question")
 
         // A link opens a note in front of the library while the question is up, which takes the question down.
-        XCUIDevice.shared.system.open(URL(string: "owlluna://quicknote")!)
+        XCUIDevice.shared.system.open(URL(string: "divit://quicknote")!)
         let back = second.buttons["editor.back"]
         XCTAssertTrue(back.waitForExistence(timeout: 20))
         XCTAssertFalse(allow.exists)

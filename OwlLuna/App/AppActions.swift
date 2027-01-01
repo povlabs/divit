@@ -7,7 +7,7 @@ enum AppAction: Equatable, Sendable {
     case today, quickNote, continueWriting
     case open(UUID, page: UUID? = nil)
 
-    static let scheme = "owlluna"
+    static let scheme = "divit"
 
     /// The address that opens a notebook, at one of its pages if given. Links in exported PDFs use it.
     static func url(forNotebook id: UUID, page: UUID? = nil) -> URL? {
@@ -102,7 +102,7 @@ struct NotebookQuery: EntityStringQuery {
         records.filter { !$0.isLocked && (string.map($0.title.localizedCaseInsensitiveContains) ?? true) }
     }
 
-    /// The names Siri learns for "Open ‹notebook› in OwlLuna".
+    /// The names Siri learns for "Open ‹notebook› in Divit".
     @MainActor
     static func suggested(_ library: LibraryStore) -> [NotebookEntity] {
         offered(recent(library)).prefix(24).map(NotebookEntity.init)
@@ -130,7 +130,7 @@ struct NotebookQuery: EntityStringQuery {
     }
 }
 
-/// Tells Siri the names "Open ‹notebook› in OwlLuna" can take: once the library is ready, then after a run of index
+/// Tells Siri the names "Open ‹notebook› in Divit" can take: once the library is ready, then after a run of index
 /// saves that changes them. UI-test libraries never reach Siri.
 @MainActor
 final class ShortcutParameters {
