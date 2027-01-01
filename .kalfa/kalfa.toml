@@ -1,0 +1,16 @@
+[records]
+
+[[records.kinds]]
+name = "decisions"
+path = ".kalfa/decisions/"
+prompt = "One hard-to-reverse, surprising choice with a real trade-off per file. Write one with the adr skill."
+
+[[records.kinds]]
+name = "glossary"
+path = ".kalfa/glossary/"
+prompt = "The project's domain words, in the domain-modeling skill's glossary format."
+
+[[records.kinds]]
+name = "patterns"
+path = ".kalfa/patterns/"
+prompt = "How the code is shaped now, one doc per pattern, each pointing at the code that holds it."

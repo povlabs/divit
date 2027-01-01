@@ -1,11 +1,11 @@
 # Contributing to OwlLuna
 
-Thanks for helping. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+Divit does not take outside contributions. This guide is for members of the project. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Workflow
 
 1. For anything bigger than a small fix, open an issue first so we can agree on the approach.
-2. Fork the repo and branch from `main`.
+2. Branch from `main` in this repo.
 3. Keep each pull request to one change.
 4. The app should build without warnings and the unit tests (`OwlLunaTests`) should pass. ⌘U also runs the UI tests, which are much slower; CI runs those.
 5. For UI changes, add iPad screenshots or a short recording in portrait and landscape, light and dark.

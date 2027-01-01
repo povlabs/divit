@@ -1,0 +1,25 @@
+# çırak's settings for this repo.
+
+# Builds and tests run on GitHub: the checks required on main decide the merge. Never add a build or a test here, because
+# these checks run on a person's own Mac.
+[[checks.run]]
+name = "gitleaks"
+# Scans the committed tree only.
+run = ["bash", "-c", '''
+set -euo pipefail
+tree=$(mktemp -d)
+trap 'rm -rf "$tree"' EXIT
+git archive HEAD | tar -xf - -C "$tree"
+cd "$tree"
+gitleaks dir . --redact --no-banner --exit-code 1
+''']
+
+[ship]
+ask = false
+
+[fix]
+rounds = 1
+
+# Several people run çırak here. From version 2, a lane stops when a teammate takes its issue over.
+[cirak]
+minimum = 2

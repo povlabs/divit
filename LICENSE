@@ -1,21 +1,24 @@
-MIT License
+Copyright (c) 2027 POV Labs. All rights reserved.
 
-Copyright (c) 2024-2026 Owais Khan
+This repository holds Divit, which is based on OwlLuna.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Divit's own work. Everything POV Labs added or changed in this repository
+   (the "Divit Work") belongs to POV Labs. The source is public so that it can
+   be read. No license is granted to use, build, install, copy, modify, merge,
+   publish, distribute, sublicense or sell the Divit Work, in source or binary
+   form, without written permission from POV Labs. The only exceptions are the
+   rights that GitHub's Terms of Service give to GitHub and its users for
+   public repositories, and rights that the law does not allow to be limited.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. OwlLuna. The parts that come from OwlLuna are Copyright (c) 2024-2026 Owais
+   Khan and stay under the MIT License in LICENSE-OwlLuna. Nothing here limits
+   the rights that license gives in those parts.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Other third-party material, such as the fonts in OwlLuna/Resources/Fonts,
+   stays under its own license.
+
+4. The names and logos of Divit and POV Labs are not licensed.
+
+THE DIVIT WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. TO THE EXTENT THE LAW ALLOWS, POV LABS IS NOT LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE DIVIT WORK OR ITS USE.

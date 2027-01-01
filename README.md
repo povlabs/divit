@@ -2,7 +2,7 @@
 
 **Handwritten notes for iPad. Free, for good.**
 
-A free, open-source alternative to Goodnotes and Notability for iPad, with no subscriptions, no ads, no accounts and no tracking. Your notes stay on your device, with a copy in your own private iCloud storage if you turn sync on. OwlLuna runs on iPhone and Mac too.
+A free alternative to Goodnotes and Notability for iPad, with no subscriptions, no ads, no accounts and no tracking. Your notes stay on your device, with a copy in your own private iCloud storage if you turn sync on. OwlLuna runs on iPhone and Mac too.
 
 [**Download on the App Store**](https://apps.apple.com/app/id6821751487) · [Website](https://owaisazmal.github.io/OwlLuna/) · [Benchmarks](https://owaisazmal.github.io/OwlLuna/benchmarks/) · [Discussions](https://github.com/owaisazmal/OwlLuna/discussions)
 
@@ -15,7 +15,7 @@ A free, open-source alternative to Goodnotes and Notability for iPad, with no su
 
 <table>
   <tr><th align="left">Price</th><td>Free. No subscription, no one-time fee, nothing to unlock.</td></tr>
-  <tr><th align="left">Code</th><td>Open source, under the <a href="LICENSE">MIT License</a>.</td></tr>
+  <tr><th align="left">Code</th><td>Public to read, all rights reserved. See <a href="LICENSE">LICENSE</a>. Based on <a href="https://github.com/owaisazmal/OwlLuna">OwlLuna</a> by Owais Khan, under the <a href="LICENSE-OwlLuna">MIT License</a>.</td></tr>
   <tr><th align="left">Your&nbsp;notes</th><td>Private. No accounts, no analytics, no ads. Handwriting and speech are read on your device.</td></tr>
   <tr><th align="left">Made&nbsp;with</th><td>Apple frameworks only: SwiftUI, PencilKit, PDFKit, Vision and SwiftData. No third-party code.</td></tr>
 </table>
@@ -236,8 +236,10 @@ The site, with its Privacy Policy and Support page, is in [`website/`](website/R
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Bugs and feature requests go in [GitHub Issues](https://github.com/owaisazmal/OwlLuna/issues). Questions, ideas and anything else go in [GitHub Discussions](https://github.com/owaisazmal/OwlLuna/discussions). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
+Divit does not take outside contributions. Members of the project follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE).
+Copyright (c) 2027 POV Labs. All rights reserved. See [LICENSE](LICENSE).
+
+Divit is based on [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan. Those parts stay under the [MIT License](LICENSE-OwlLuna).
