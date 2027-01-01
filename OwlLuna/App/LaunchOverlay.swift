@@ -93,7 +93,7 @@ struct LaunchOverlay: View {
         }
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("OwlLuna")
+        .accessibilityLabel("Divit")
         .accessibilityAddTraits(.isImage)
     }
 

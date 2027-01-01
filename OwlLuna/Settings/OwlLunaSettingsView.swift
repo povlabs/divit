@@ -282,7 +282,7 @@ struct OwlLunaSettingsView: View {
     }
 
     private var historySection: some View {
-        SettingsSection("Writing History", note: "OwlLuna keeps a list of the days you wrote and which pages, and the days you studied flashcards and how many. It is not synced, but it is part of every backup you make.") {
+        SettingsSection("Writing History", note: "Divit keeps a list of the days you wrote and which pages, and the days you studied flashcards and how many. It is not synced, but it is part of every backup you make.") {
             Toggle("Keep Writing History", isOn: Bindable(activity).isEnabled).settingsRow()
             SettingsActionRow(title: "Clear Writing History…", systemImage: "trash", role: .destructive) { confirmingHistoryClear = true }
                 .disabled(!activity.hasRecord)
@@ -311,8 +311,8 @@ struct OwlLunaSettingsView: View {
     private var syncSection: some View {
         if let sync = app?.sync {
             SettingsSection("iCloud", note: Device.isMac
-                ? "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete OwlLuna's data in System Settings › your name › iCloud."
-                : "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete OwlLuna's data in Settings › your name › iCloud.") {
+                ? "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete Divit's data in System Settings › your name › iCloud."
+                : "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete Divit's data in Settings › your name › iCloud.") {
                 Toggle("Sync with iCloud", isOn: Bindable(sync).isEnabled)
                     .accessibilityIdentifier("settings.sync.toggle")
                     .settingsRow()
@@ -496,7 +496,7 @@ struct OwlLunaSettingsView: View {
     }
 }
 
-/// The book's last page: the mark, the name, what it costs and who made it.
+/// The book's last page: the mark, the name, what it never does and whose app it is based on.
 private struct Colophon: View {
     let author: URL
 
@@ -506,23 +506,23 @@ private struct Colophon: View {
         VStack(spacing: Space.x3) {
             OwlLunaMark()
                 .frame(width: 72, height: 72)
-                .accessibilityLabel("OwlLuna")
+                .accessibilityLabel("Divit")
                 .accessibilityAddTraits(.isImage)
             VStack(spacing: Space.x1) {
-                Text(verbatim: "OwlLuna").displayFont(28, relativeTo: .title)
+                Text(verbatim: "Divit").displayFont(28, relativeTo: .title)
                 Text("Version \(version)").metaStyle()
             }
             .accessibilityElement(children: .combine)
             (Device.isMac
-                ? Text("OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your Mac, and in your own iCloud if you turn sync on.")
-                : Text("OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."))
+                ? Text("No ads, no subscriptions, no tracking. Your notes stay on your Mac, and in your own iCloud if you turn sync on.")
+                : Text("No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."))
                 .font(.subheadline)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Link(destination: author) {
                 HStack(spacing: Space.x1) {
-                    Text("Built by \(Text(verbatim: "Owais Khan").fontWeight(.semibold).foregroundStyle(Color.accentColor))")
+                    Text("Based on \(Text(verbatim: "OwlLuna")) by \(Text(verbatim: "Owais Khan").fontWeight(.semibold).foregroundStyle(Color.accentColor))")
                     Image(systemName: "arrow.up.right")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Color.accentColor)

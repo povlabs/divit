@@ -12,8 +12,8 @@ enum AgendaError: LocalizedError {
 
     var errorDescription: String? {
         (Device.isMac
-            ? String(localized: "OwlLuna isn't allowed to read your calendar. Allow it in System Settings › Privacy & Security › Calendars.")
-            : String(localized: "OwlLuna isn't allowed to read your calendar. Allow it in Settings › Privacy & Security › Calendars."))
+            ? String(localized: "Divit isn't allowed to read your calendar. Allow it in System Settings › Privacy & Security › Calendars.")
+            : String(localized: "Divit isn't allowed to read your calendar. Allow it in Settings › Privacy & Security › Calendars."))
     }
 }
 

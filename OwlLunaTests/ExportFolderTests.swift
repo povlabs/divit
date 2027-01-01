@@ -103,6 +103,7 @@ final class ExportFolderTests: XCTestCase {
         XCTAssertEqual(pdf.pathExtension, "pdf")
         XCTAssertEqual(PDFDocument(url: pdf)?.pageCount, 3)
         XCTAssertEqual(PDFDocument(url: pdf)?.documentAttributes?[PDFDocumentAttribute.titleAttribute] as? String, title, "the PDF keeps the whole title")
+        XCTAssertEqual(PDFDocument(url: pdf)?.documentAttributes?[PDFDocumentAttribute.creatorAttribute] as? String, "Divit")
 
         let images = try await NotebookExporter.exportImages(source) { _ in }
         addTeardownBlock { try? FileManager.default.removeItem(at: images[0].deletingLastPathComponent()) }

@@ -69,8 +69,8 @@ enum LibraryBackup {
 
         var errorDescription: String? {
             switch self {
-            case .notABackup: String(localized: "This file isn't an OwlLuna backup.")
-            case .newer: String(localized: "This backup was made by a newer version of OwlLuna. Update the app, then restore it.")
+            case .notABackup: String(localized: "This file isn't a Divit backup.")
+            case .newer: String(localized: "This backup was made by a newer version of Divit. Update the app, then restore it.")
             case .archive: String(localized: "The backup couldn't be written.")
             case .needsPasscode: (Device.isMac
                 ? String(localized: "This library has locked notebooks. To back them up, set a login password for this Mac in System Settings first.")
@@ -102,7 +102,7 @@ enum LibraryBackup {
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd HHmm"
-        return "OwlLuna Backup \(formatter.string(from: now)).\(fileExtension)"
+        return "Divit Backup \(formatter.string(from: now)).\(fileExtension)"
     }
 
     /// Writes a backup to a temporary file, reads it back, and returns it. Open notebooks should be saved first.

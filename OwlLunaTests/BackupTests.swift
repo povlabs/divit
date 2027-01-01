@@ -108,6 +108,21 @@ final class BackupTests: XCTestCase {
         XCTAssertEqual(ink.strokes.count, 1)
     }
 
+    func testANewBackupIsNamedDivitAndOneNamedOwlLunaStillRestores() async throws {
+        let store = try makeStore()
+        let notes = try await makeNotebook("Mechanics", in: store)
+        let made = try await store.makeBackup()
+        addTeardownBlock { try? FileManager.default.removeItem(at: made.deletingLastPathComponent()) }
+        XCTAssertTrue(made.lastPathComponent.hasPrefix("Divit Backup "), made.lastPathComponent)
+
+        let old = made.deletingLastPathComponent().appending(path: "OwlLuna Backup 2026-12-20 0900.\(LibraryBackup.fileExtension)")
+        try FileManager.default.copyItem(at: made, to: old)
+        let fresh = try makeStore()
+        let summary = try await fresh.restoreBackup(from: old)
+        XCTAssertEqual(summary.added, 1)
+        XCTAssertEqual(fresh.record(notes.id)?.title, "Mechanics")
+    }
+
     func testABackupBringsTheWholeLibraryBack() async throws {
         let store = try makeStore()
         let science = try XCTUnwrap(store.createFolder(name: "Science", cloth: .jade))
@@ -651,7 +666,7 @@ final class BackupTests: XCTestCase {
         } catch {
             XCTAssertEqual(error.localizedDescription, "This backup couldn't be read. It may be damaged or not fully downloaded yet.")
         }
-        XCTAssertEqual(LibraryBackup.Failure.notABackup.localizedDescription, "This file isn't an OwlLuna backup.")
+        XCTAssertEqual(LibraryBackup.Failure.notABackup.localizedDescription, "This file isn't a Divit backup.")
     }
 
     func testTheBackupMessagesReadInEveryLanguage() throws {

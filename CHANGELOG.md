@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The app is called Divit wherever you see its name, in every language: on the Home Screen, in widgets, Siri, permission prompts, the opening screen, Settings and messages. Settings › About credits OwlLuna, which Divit is based on. Backups and notebook files you made before still open.
+
 ### Fixed
 
 - Turning an iPhone or iPad keeps the top of the first page in view when you are scrolled all the way up. It showed the middle of the page instead, also after Find had gone to the first lines and was closed.

@@ -295,10 +295,10 @@ final class BentoSplashTests: XCTestCase {
     }
 
     func testTheWordmarkIsSetInArchivoAtItsNarrowest() {
-        let narrow = SplashType("OWLLUNA", font: OwlLunaFonts.splashTitle(size: 1000, width: 62))
-        let wide = SplashType("OWLLUNA", font: OwlLunaFonts.splashTitle(size: 1000, width: 125))
+        let narrow = SplashType(BentoWordTile.wordmark, font: OwlLunaFonts.splashTitle(size: 1000, width: 62))
+        let wide = SplashType(BentoWordTile.wordmark, font: OwlLunaFonts.splashTitle(size: 1000, width: 125))
         XCTAssertEqual(CTFontCopyFamilyName(OwlLunaFonts.splashTitle(size: 20, width: 62)) as String, "Archivo")
-        XCTAssertEqual(narrow.letters.count, 7)
+        XCTAssertEqual(narrow.letters.count, 5)
         XCTAssertFalse(narrow.letters.contains { $0.outline.isEmpty })
         XCTAssertEqual(narrow.capHeight, 0.686, accuracy: 0.01)
         XCTAssertGreaterThan(wide.width, narrow.width * 1.5)

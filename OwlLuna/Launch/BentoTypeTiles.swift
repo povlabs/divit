@@ -34,9 +34,10 @@ private struct RisingLine: Sendable {
     }
 }
 
-/// The wordmark slab: OWLLUNA rises letter by letter over a rule that grows from the left.
+/// The wordmark slab: DIVIT rises letter by letter over a rule that grows from the left.
 enum BentoWordTile {
-    private static let line = RisingLine("OWLLUNA", tracking: -0.012, delay: 590, stagger: 55, duration: 780)
+    static let wordmark = "DIVIT"
+    private static let line = RisingLine(wordmark, tracking: -0.012, delay: 590, stagger: 55, duration: 780)
     private static let rule = SplashBeat(delay: 470, duration: 700)
 
     /// The slab's column in ems: the room over the line, the gap under it, the rule, and the room under that.
@@ -50,7 +51,7 @@ enum BentoWordTile {
         let em = min(size.width * 0.94 / line.width, size.height * 0.86)
         let column = headroom + RisingLine.height + gap + stroke + foot
         let origin = CGPoint(x: (size.width - line.width * em) / 2, y: (size.height - column * em) / 2 + headroom * em)
-        line.draw(context, at: origin, em: em, headroom: headroom, time: scene.time) { $0 < 3 ? palette.paper : palette.moon }
+        line.draw(context, at: origin, em: em, headroom: headroom, time: scene.time) { _ in palette.paper }
         let grown = line.width * em * rule.progress(scene.time)
         context.fill(Path(CGRect(x: origin.x, y: origin.y + (RisingLine.height + gap) * em, width: grown, height: stroke * em)), with: .color(palette.paper))
     }

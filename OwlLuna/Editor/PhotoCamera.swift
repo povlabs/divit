@@ -60,9 +60,9 @@ struct PhotoCamera: View {
         ZStack {
             switch feed.state {
             case .denied:
-                blocked("OwlLuna can't use the camera", Device.isMac
-                        ? "Allow OwlLuna to use the camera in System Settings › Privacy & Security › Camera to take photos for your pages."
-                        : "Turn on Camera for OwlLuna in Settings to take photos for your pages.", settings: true)
+                blocked("Divit can't use the camera", Device.isMac
+                        ? "Allow Divit to use the camera in System Settings › Privacy & Security › Camera to take photos for your pages."
+                        : "Turn on Camera for Divit in Settings to take photos for your pages.", settings: true)
             case .failed:
                 blocked("The camera couldn't start", "Close the camera and try again.", settings: false)
             case .starting, .running, .paused:

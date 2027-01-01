@@ -367,7 +367,7 @@ final class NotebookFileTests: XCTestCase {
         XCTAssertEqual(notOne, .notOne)
         XCTAssertEqual(damaged, .unreadable)
         XCTAssertEqual(fresh.root.packageIDs(), [])
-        XCTAssertEqual(NotebookFile.Failure.notOne.localizedDescription, "This file isn't an OwlLuna notebook file.")
+        XCTAssertEqual(NotebookFile.Failure.notOne.localizedDescription, "This file isn't a Divit notebook file.")
     }
 
     func testAFileWaitsUntilItsOpenNotebooksAreSaved() async throws {
@@ -456,9 +456,9 @@ final class NotebookFileTests: XCTestCase {
 
     func testTheFileMessagesReadInEveryLanguage() throws {
         let messages: [String.LocalizationValue] = [
-            "This file isn't an OwlLuna notebook file.",
+            "This file isn't a Divit notebook file.",
             "This file is a backup of a whole library. Restore it in Settings › Backup.",
-            "This file was made by a newer version of OwlLuna. Update the app, then import it.",
+            "This file was made by a newer version of Divit. Update the app, then import it.",
             "This file couldn't be read. It may be damaged or not fully downloaded yet.",
             "Your latest changes to \("„Physik“") couldn't be saved, so the file would be missing them. Try again once they're saved.",
             "Added “\("Physik")”",
@@ -471,9 +471,9 @@ final class NotebookFileTests: XCTestCase {
             "\(3) Notebooks",
             "Your notebook file is ready.",
             "Your file of \(3) notebooks is ready.",
-            "The file holds every page, recording and flashcard. Open it on a device with OwlLuna, or choose Import Notebooks… in the library's New menu.",
-            "Export as OwlLuna Notebook",
-            "As OwlLuna Notebooks",
+            "The file holds every page, recording and flashcard. Open it on a device with Divit, or choose Import Notebooks… in the library's New menu.",
+            "Export as Divit Notebook",
+            "As Divit Notebooks",
             "Import Notebooks…",
             "\(1) of \(3) files imported",
         ]

@@ -8459,7 +8459,7 @@
         }
       }
     },
-    "%lld pages were made by a newer version of OwlLuna and are hidden here. They're kept unchanged." : {
+    "%lld pages were made by a newer version of Divit and are hidden here. They're kept unchanged." : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -8467,13 +8467,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Seite wurde mit einer neueren Version von OwlLuna erstellt und ist hier ausgeblendet. Sie bleibt unverändert erhalten."
+                  "value" : "%lld Seite wurde mit einer neueren Version von Divit erstellt und ist hier ausgeblendet. Sie bleibt unverändert erhalten."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Seiten wurden mit einer neueren Version von OwlLuna erstellt und sind hier ausgeblendet. Sie bleiben unverändert erhalten."
+                  "value" : "%lld Seiten wurden mit einer neueren Version von Divit erstellt und sind hier ausgeblendet. Sie bleiben unverändert erhalten."
                 }
               }
             }
@@ -8485,13 +8485,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld page was made by a newer version of OwlLuna and is hidden here. It's kept unchanged."
+                  "value" : "%lld page was made by a newer version of Divit and is hidden here. It's kept unchanged."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld pages were made by a newer version of OwlLuna and are hidden here. They're kept unchanged."
+                  "value" : "%lld pages were made by a newer version of Divit and are hidden here. They're kept unchanged."
                 }
               }
             }
@@ -8503,13 +8503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld página se creó con una versión más reciente de OwlLuna y aquí está oculta. Se conserva sin cambios."
+                  "value" : "%lld página se creó con una versión más reciente de Divit y aquí está oculta. Se conserva sin cambios."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld páginas se crearon con una versión más reciente de OwlLuna y aquí están ocultas. Se conservan sin cambios."
+                  "value" : "%lld páginas se crearon con una versión más reciente de Divit y aquí están ocultas. Se conservan sin cambios."
                 }
               }
             }
@@ -8521,13 +8521,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld page a été créée avec une version plus récente de OwlLuna et est masquée ici. Elle est conservée telle quelle."
+                  "value" : "%lld page a été créée avec une version plus récente de Divit et est masquée ici. Elle est conservée telle quelle."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld pages ont été créées avec une version plus récente de OwlLuna et sont masquées ici. Elles sont conservées telles quelles."
+                  "value" : "%lld pages ont été créées avec une version plus récente de Divit et sont masquées ici. Elles sont conservées telles quelles."
                 }
               }
             }
@@ -8539,7 +8539,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "有 %lld 页由较新版本的 OwlLuna 制作，已在此处隐藏，并会保持不变。"
+                  "value" : "有 %lld 页由较新版本的 Divit 制作，已在此处隐藏，并会保持不变。"
                 }
               }
             }
@@ -8551,7 +8551,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "有 %lld 頁是由較新版本的 OwlLuna 製作，因此在此隱藏。這些頁面會保持原樣。"
+                  "value" : "有 %lld 頁是由較新版本的 Divit 製作，因此在此隱藏。這些頁面會保持原樣。"
                 }
               }
             }
@@ -13253,36 +13253,36 @@
         }
       }
     },
-    "Allow OwlLuna to use the camera in System Settings › Privacy & Security › Camera to take photos for your pages." : {
+    "Allow Divit to use the camera in System Settings › Privacy & Security › Camera to take photos for your pages." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erlaube OwlLuna unter Systemeinstellungen › Datenschutz & Sicherheit › Kamera, die Kamera zu verwenden, um Fotos für deine Seiten aufzunehmen."
+            "value" : "Erlaube Divit unter Systemeinstellungen › Datenschutz & Sicherheit › Kamera, die Kamera zu verwenden, um Fotos für deine Seiten aufzunehmen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que OwlLuna use la cámara en Ajustes del Sistema › Privacidad y seguridad › Cámara para hacer fotos para tus páginas."
+            "value" : "Permite que Divit use la cámara en Ajustes del Sistema › Privacidad y seguridad › Cámara para hacer fotos para tus páginas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez OwlLuna à utiliser la caméra dans Réglages Système › Confidentialité et sécurité › Caméra pour prendre des photos pour vos pages."
+            "value" : "Autorisez Divit à utiliser la caméra dans Réglages Système › Confidentialité et sécurité › Caméra pour prendre des photos pour vos pages."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“系统设置 › 隐私与安全性 › 相机”中允许 OwlLuna 使用相机，以便为页面拍照。"
+            "value" : "请在“系统设置 › 隐私与安全性 › 相机”中允许 Divit 使用相机，以便为页面拍照。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在「系統設定」›「隱私權與安全性」›「相機」中允許 OwlLuna 使用相機，以便為頁面拍照。"
+            "value" : "請在「系統設定」›「隱私權與安全性」›「相機」中允許 Divit 使用相機，以便為頁面拍照。"
           }
         }
       }
@@ -14017,36 +14017,36 @@
         }
       }
     },
-    "As OwlLuna Notebooks" : {
+    "As Divit Notebooks" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als OwlLuna-Notizbücher"
+            "value" : "Als Divit-Notizbücher"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Como cuadernos de OwlLuna"
+            "value" : "Como cuadernos de Divit"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En carnets OwlLuna"
+            "value" : "En carnets Divit"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OwlLuna 笔记本格式"
+            "value" : "Divit 笔记本格式"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OwlLuna 筆記本格式"
+            "value" : "Divit 筆記本格式"
           }
         }
       }
@@ -14489,6 +14489,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "備份"
+          }
+        }
+      }
+    },
+    "Based on %@ by %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basiert auf %1$@ von %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Based on %1$@ by %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basado en %1$@, de %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basé sur %1$@, créé par %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基于 %2$@ 开发的 %1$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以 %2$@ 打造的 %1$@ 為基礎"
           }
         }
       }
@@ -15101,40 +15141,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "棕色"
-          }
-        }
-      }
-    },
-    "Built by %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entwickelt von %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creado por %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créé par %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 %@ 开发"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 %@ 打造"
           }
         }
       }
@@ -17979,36 +17985,36 @@
         }
       }
     },
-    "Couldn't save your latest changes. OwlLuna will keep trying; nothing has been lost." : {
+    "Couldn't save your latest changes. Divit will keep trying; nothing has been lost." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine letzten Änderungen konnten nicht gesichert werden. OwlLuna versucht es weiter. Es ist nichts verloren gegangen."
+            "value" : "Deine letzten Änderungen konnten nicht gesichert werden. Divit versucht es weiter. Es ist nichts verloren gegangen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudieron guardar tus últimos cambios. OwlLuna seguirá intentándolo; no se ha perdido nada."
+            "value" : "No se pudieron guardar tus últimos cambios. Divit seguirá intentándolo; no se ha perdido nada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible d’enregistrer vos dernières modifications. OwlLuna va réessayer ; rien n’a été perdu."
+            "value" : "Impossible d’enregistrer vos dernières modifications. Divit va réessayer ; rien n’a été perdu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法保存你最近的更改。OwlLuna 会继续尝试，没有任何内容丢失。"
+            "value" : "无法保存你最近的更改。Divit 会继续尝试，没有任何内容丢失。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法儲存你最近的更改。OwlLuna 會持續嘗試，沒有遺失任何內容。"
+            "value" : "無法儲存你最近的更改。Divit 會持續嘗試，沒有遺失任何內容。"
           }
         }
       }
@@ -20592,6 +20598,600 @@
         }
       }
     },
+    "Divit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit"
+          }
+        }
+      }
+    },
+    "Divit can copy every notebook, folder and sticker to your private iCloud storage, so your other devices have them. Nothing is copied until you choose to, and Settings › iCloud in Divit can change it later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit kann alle Notizbücher, Ordner und Sticker in deinen privaten iCloud-Speicher kopieren, damit deine anderen Geräte sie haben. Nichts wird kopiert, bevor du dich dafür entscheidest, und unter Einstellungen › iCloud in Divit lässt es sich später ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit puede copiar todos los cuadernos, carpetas y pegatinas en tu almacenamiento privado de iCloud para que tus otros dispositivos los tengan. No se copia nada hasta que tú lo decidas, y puedes cambiarlo más adelante en Ajustes › iCloud, dentro de Divit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit peut copier tous vos carnets, dossiers et autocollants dans votre espace de stockage iCloud privé, pour que vos autres appareils les aient. Rien n’est copié tant que vous ne l’avez pas choisi, et Réglages › iCloud dans Divit permet de changer d’avis."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 可以将所有笔记本、文件夹和贴纸拷贝到你私人的 iCloud 储存空间，让你的其他设备也能使用。在你选择之前不会拷贝任何内容，之后也可以在 Divit 的“设置 › iCloud”中更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 可以將每本筆記本、資料夾和貼紙拷貝到你的私人 iCloud 儲存空間，讓你的其他裝置也能使用。在你同意之前不會拷貝任何內容，之後也可以在 Divit 的「設定」›「iCloud」中更改。"
+          }
+        }
+      }
+    },
+    "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPad transkribiert."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPad transkribiert."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPhone transkribiert."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem Mac transkribiert."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPad transkribiert."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPhone."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this Mac."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPad."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPad."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPhone."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este Mac."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPad."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPad."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPad."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPhone."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur ce Mac."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPad."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPad 上转写。"
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPad 上转写。"
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPhone 上转写。"
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 Mac 上转写。"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPad 上转写。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPad 上轉錄。"
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPad 上轉錄。"
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPhone 上轉錄。"
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 Mac 上轉錄。"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Divit 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPad 上轉錄。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Divit can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem Mac transkribiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur ce Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 Mac 上转写。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 Mac 上轉錄。"
+          }
+        }
+      }
+    },
+    "Divit can't use the camera" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit kann die Kamera nicht verwenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit no puede usar la cámara"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit ne peut pas utiliser l’appareil photo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 无法使用相机"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 無法使用相機"
+          }
+        }
+      }
+    },
+    "Divit couldn't find a clear subject in this photo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit konnte in diesem Foto kein eindeutiges Motiv finden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit no encontró un sujeto claro en esta foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit n’a pas trouvé de sujet net dans cette photo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 在这张照片中找不到清晰的主体。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 在這張照片中找不到清楚的主體。"
+          }
+        }
+      }
+    },
+    "Divit couldn't find a clear subject to lift out of this photo. You can use the whole photo as a sticker instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit konnte in diesem Foto kein eindeutiges Motiv zum Freistellen finden. Du kannst stattdessen das ganze Foto als Sticker verwenden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit no encontró un sujeto claro que extraer de esta foto. Puedes usar la foto entera como pegatina."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit n’a pas trouvé de sujet net à détacher de cette photo. Vous pouvez utiliser la photo entière comme autocollant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 在这张照片中找不到可抠出的清晰主体。你可以改为将整张照片用作贴纸。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 在這張照片中找不到可擷取的清楚主體。你可以改用整張照片作為貼紙。"
+          }
+        }
+      }
+    },
+    "Divit couldn't write to this device: %@. If you close now, it keeps trying in the background, but changes that haven't been saved are lost if the app quits first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit konnte nicht auf dieses Gerät schreiben: %@. Wenn du jetzt schließt, versucht die App es im Hintergrund weiter. Noch nicht gesicherte Änderungen gehen jedoch verloren, falls die App vorher beendet wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit no pudo escribir en este dispositivo: %@. Si cierras ahora, seguirá intentándolo en segundo plano, pero los cambios sin guardar se perderán si la app se cierra antes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit n’a pas pu écrire sur cet appareil : %@. Si vous fermez maintenant, l’app continue d’essayer en arrière-plan, mais les modifications non enregistrées seront perdues si elle se ferme avant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 无法写入此设备：%@。如果现在关闭，它会在后台继续尝试；但如果 App 先退出，尚未保存的更改将会丢失。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 無法寫入這部裝置：%@。如果現在關閉，它會在背景中繼續嘗試；但若 App 在儲存前就結束，尚未儲存的更改將會遺失。"
+          }
+        }
+      }
+    },
+    "Divit isn't allowed to read your calendar. Allow it in Settings › Privacy & Security › Calendars." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit darf deinen Kalender nicht lesen. Erlaube es unter Einstellungen › Datenschutz & Sicherheit › Kalender."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit no tiene permiso para leer tu calendario. Permítelo en Ajustes › Privacidad y seguridad › Calendarios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit n’est pas autorisé à lire votre calendrier. Autorisez-le dans Réglages › Confidentialité et sécurité › Calendriers."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 无权读取你的日历。请在“设置 › 隐私与安全性 › 日历”中允许。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 未獲准讀取你的行事曆。請在「設定」›「隱私權與安全性」›「行事曆」中允許。"
+          }
+        }
+      }
+    },
+    "Divit isn't allowed to read your calendar. Allow it in System Settings › Privacy & Security › Calendars." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit darf deinen Kalender nicht lesen. Erlaube es unter Systemeinstellungen › Datenschutz & Sicherheit › Kalender."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit no tiene permiso para leer tu calendario. Permítelo en Ajustes del Sistema › Privacidad y seguridad › Calendarios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit n’est pas autorisé à lire votre calendrier. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Calendriers."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 无权读取你的日历。请在“系统设置 › 隐私与安全性 › 日历”中允许。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 未獲准讀取你的行事曆。請在「系統設定」›「隱私權與安全性」›「行事曆」中允許。"
+          }
+        }
+      }
+    },
+    "Divit keeps a list of the days you wrote and which pages, and the days you studied flashcards and how many. It is not synced, but it is part of every backup you make." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit führt eine Liste der Tage, an denen du geschrieben hast, und der zugehörigen Seiten sowie der Tage, an denen du Karteikarten gelernt hast, und wie viele. Sie wird nicht synchronisiert, ist aber Teil jedes Backups, das du erstellst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit guarda una lista de los días en que escribiste y en qué páginas, y de los días en que estudiaste tarjetas y cuántas. No se sincroniza, pero forma parte de cada copia de seguridad que haces."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit conserve la liste des jours où vous avez écrit et des pages concernées, ainsi que des jours où vous avez étudié des cartes et leur nombre. Elle n’est pas synchronisée, mais elle fait partie de chaque sauvegarde que vous créez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 会记录你在哪些天书写、写了哪些页面，以及你在哪些天学习闪卡、学习了多少张。这份记录不会同步，但会包含在你制作的每个备份中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 會記錄你在哪些日子書寫了哪些頁面，以及在哪些日子學習了閃卡、學了幾張。這份記錄不會同步，但會包含在你製作的每份備份中。"
+          }
+        }
+      }
+    },
+    "Divit Notebook…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit-Notizbuch …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuaderno de Divit…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carnet Divit…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 笔记本…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divit 筆記本⋯"
+          }
+        }
+      }
+    },
     "Don't Show Again" : {
       "localizations" : {
         "de" : {
@@ -21510,70 +22110,70 @@
         }
       }
     },
-    "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete OwlLuna's data in Settings › your name › iCloud." : {
+    "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete Divit's data in Settings › your name › iCloud." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedes Notizbuch wird als Ganzes in deinen privaten iCloud-Speicher kopiert und von dort auf deine anderen Geräte, zusammen mit deinen Ordnern, intelligenten Regalen, Stickern und Stiften. Ein hier geöffnetes Notizbuch wird einige Sekunden, nachdem du aufhörst zu schreiben, gesendet, und ist es auf einem anderen Gerät geöffnet, zeigt es dort die neuere Version, sofern es dort keine eigenen Änderungen hat. Wurde eines auf zwei Geräten geändert, bevor sie synchronisieren konnten, bleibt die neuere Version erhalten und die ältere wird als Konfliktkopie daneben gesichert. Der Schreibverlauf wird nicht synchronisiert. Wenn du die Synchronisierung ausschaltest, bleibt die Kopie in iCloud. Um sie zu entfernen, schalte die Synchronisierung auf jedem Gerät aus und lösche dann die Daten von OwlLuna unter Einstellungen › dein Name › iCloud."
+            "value" : "Jedes Notizbuch wird als Ganzes in deinen privaten iCloud-Speicher kopiert und von dort auf deine anderen Geräte, zusammen mit deinen Ordnern, intelligenten Regalen, Stickern und Stiften. Ein hier geöffnetes Notizbuch wird einige Sekunden, nachdem du aufhörst zu schreiben, gesendet, und ist es auf einem anderen Gerät geöffnet, zeigt es dort die neuere Version, sofern es dort keine eigenen Änderungen hat. Wurde eines auf zwei Geräten geändert, bevor sie synchronisieren konnten, bleibt die neuere Version erhalten und die ältere wird als Konfliktkopie daneben gesichert. Der Schreibverlauf wird nicht synchronisiert. Wenn du die Synchronisierung ausschaltest, bleibt die Kopie in iCloud. Um sie zu entfernen, schalte die Synchronisierung auf jedem Gerät aus und lösche dann die Daten von Divit unter Einstellungen › dein Name › iCloud."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada cuaderno se copia entero en tu almacenamiento privado de iCloud y, desde allí, en tus otros dispositivos, junto con tus carpetas, estantes inteligentes, pegatinas y bolígrafos. Un cuaderno abierto aquí se envía unos segundos después de que dejes de escribir, y si está abierto en otro dispositivo, allí muestra la versión más reciente, salvo que tenga cambios propios. Si se modificó en dos dispositivos antes de que pudieran sincronizarse, se conserva la versión más reciente y la anterior se guarda a su lado como copia en conflicto. El historial de escritura no se sincroniza. Al desactivar la sincronización, la copia se queda en iCloud. Para eliminarla, desactiva la sincronización en todos los dispositivos y luego borra los datos de OwlLuna en Ajustes › tu nombre › iCloud."
+            "value" : "Cada cuaderno se copia entero en tu almacenamiento privado de iCloud y, desde allí, en tus otros dispositivos, junto con tus carpetas, estantes inteligentes, pegatinas y bolígrafos. Un cuaderno abierto aquí se envía unos segundos después de que dejes de escribir, y si está abierto en otro dispositivo, allí muestra la versión más reciente, salvo que tenga cambios propios. Si se modificó en dos dispositivos antes de que pudieran sincronizarse, se conserva la versión más reciente y la anterior se guarda a su lado como copia en conflicto. El historial de escritura no se sincroniza. Al desactivar la sincronización, la copia se queda en iCloud. Para eliminarla, desactiva la sincronización en todos los dispositivos y luego borra los datos de Divit en Ajustes › tu nombre › iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque carnet est copié en entier dans votre espace de stockage iCloud privé, puis de là vers vos autres appareils, avec vos dossiers, étagères intelligentes, autocollants et stylos. Un carnet ouvert ici est envoyé quelques secondes après que vous avez cessé d’écrire, et s’il est ouvert sur un autre appareil, il y affiche la version la plus récente, sauf s’il a des modifications qui lui sont propres. S’il a été modifié sur deux appareils avant qu’ils aient pu se synchroniser, la version la plus récente est conservée et l’ancienne est enregistrée à côté sous forme de copie en conflit. L’historique d’écriture n’est pas synchronisé. Désactiver la synchronisation laisse la copie dans iCloud. Pour la supprimer, désactivez la synchronisation sur chaque appareil, puis supprimez les données d’OwlLuna dans Réglages › votre nom › iCloud."
+            "value" : "Chaque carnet est copié en entier dans votre espace de stockage iCloud privé, puis de là vers vos autres appareils, avec vos dossiers, étagères intelligentes, autocollants et stylos. Un carnet ouvert ici est envoyé quelques secondes après que vous avez cessé d’écrire, et s’il est ouvert sur un autre appareil, il y affiche la version la plus récente, sauf s’il a des modifications qui lui sont propres. S’il a été modifié sur deux appareils avant qu’ils aient pu se synchroniser, la version la plus récente est conservée et l’ancienne est enregistrée à côté sous forme de copie en conflit. L’historique d’écriture n’est pas synchronisé. Désactiver la synchronisation laisse la copie dans iCloud. Pour la supprimer, désactivez la synchronisation sur chaque appareil, puis supprimez les données de Divit dans Réglages › votre nom › iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每本笔记本都会完整拷贝到你私人的 iCloud 储存空间，再从那里同步到你的其他设备，你的文件夹、智能书架、贴纸和笔也会一起同步。在这里打开的笔记本会在你停笔几秒后发送；如果它在另一台设备上也处于打开状态，那里会显示较新的版本，除非那里也有自己的更改。如果一本笔记本在两台设备同步之前都被更改过，会保留较新的版本，较旧的版本则作为冲突副本保存在旁边。书写记录不会同步。关闭同步后，iCloud 中的副本仍会保留。要移除它，请在每台设备上关闭同步，然后在“设置 › [你的姓名] › iCloud”中删除 OwlLuna 的数据。"
+            "value" : "每本笔记本都会完整拷贝到你私人的 iCloud 储存空间，再从那里同步到你的其他设备，你的文件夹、智能书架、贴纸和笔也会一起同步。在这里打开的笔记本会在你停笔几秒后发送；如果它在另一台设备上也处于打开状态，那里会显示较新的版本，除非那里也有自己的更改。如果一本笔记本在两台设备同步之前都被更改过，会保留较新的版本，较旧的版本则作为冲突副本保存在旁边。书写记录不会同步。关闭同步后，iCloud 中的副本仍会保留。要移除它，请在每台设备上关闭同步，然后在“设置 › [你的姓名] › iCloud”中删除 Divit 的数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每本筆記本都會完整拷貝到你的私人 iCloud 儲存空間，再從那裡傳到你的其他裝置，連同你的資料夾、智慧型書架、貼紙和筆。在這裡打開的筆記本會在你停筆幾秒後傳送；若它也在另一部裝置上打開，那裡就會顯示較新的版本，除非它在那裡另有更改。若一本筆記本在同步前已於兩部裝置上更改，會保留較新的版本，較舊的版本則以衝突副本的形式存放在旁邊。書寫記錄不會同步。關閉同步後，iCloud 中的副本仍會保留。若要移除，請在每部裝置上關閉同步，然後在「設定」›「你的名稱」›「iCloud」中刪除 OwlLuna 的資料。"
+            "value" : "每本筆記本都會完整拷貝到你的私人 iCloud 儲存空間，再從那裡傳到你的其他裝置，連同你的資料夾、智慧型書架、貼紙和筆。在這裡打開的筆記本會在你停筆幾秒後傳送；若它也在另一部裝置上打開，那裡就會顯示較新的版本，除非它在那裡另有更改。若一本筆記本在同步前已於兩部裝置上更改，會保留較新的版本，較舊的版本則以衝突副本的形式存放在旁邊。書寫記錄不會同步。關閉同步後，iCloud 中的副本仍會保留。若要移除，請在每部裝置上關閉同步，然後在「設定」›「你的名稱」›「iCloud」中刪除 Divit 的資料。"
           }
         }
       }
     },
-    "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete OwlLuna's data in System Settings › your name › iCloud." : {
+    "Each notebook is copied whole to your private iCloud storage and from there to your other devices, with your folders, smart shelves, stickers and pens. A notebook open here is sent a few seconds after you stop writing, and one open on another device then shows the newer version, unless it has changes of its own. If one was changed on two devices before they could sync, the newer version is kept and the older is saved beside it as a conflicted copy. Writing history is not synced. Turning sync off leaves the copy in iCloud. To remove it, turn sync off on every device, then delete Divit's data in System Settings › your name › iCloud." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedes Notizbuch wird als Ganzes in deinen privaten iCloud-Speicher kopiert und von dort auf deine anderen Geräte, zusammen mit deinen Ordnern, intelligenten Regalen, Stickern und Stiften. Ein hier geöffnetes Notizbuch wird einige Sekunden, nachdem du aufhörst zu schreiben, gesendet, und ist es auf einem anderen Gerät geöffnet, zeigt es dort die neuere Version, sofern es dort keine eigenen Änderungen hat. Wurde eines auf zwei Geräten geändert, bevor sie synchronisieren konnten, bleibt die neuere Version erhalten und die ältere wird als Konfliktkopie daneben gesichert. Der Schreibverlauf wird nicht synchronisiert. Wenn du die Synchronisierung ausschaltest, bleibt die Kopie in iCloud. Um sie zu entfernen, schalte die Synchronisierung auf jedem Gerät aus und lösche dann die Daten von OwlLuna unter Systemeinstellungen › dein Name › iCloud."
+            "value" : "Jedes Notizbuch wird als Ganzes in deinen privaten iCloud-Speicher kopiert und von dort auf deine anderen Geräte, zusammen mit deinen Ordnern, intelligenten Regalen, Stickern und Stiften. Ein hier geöffnetes Notizbuch wird einige Sekunden, nachdem du aufhörst zu schreiben, gesendet, und ist es auf einem anderen Gerät geöffnet, zeigt es dort die neuere Version, sofern es dort keine eigenen Änderungen hat. Wurde eines auf zwei Geräten geändert, bevor sie synchronisieren konnten, bleibt die neuere Version erhalten und die ältere wird als Konfliktkopie daneben gesichert. Der Schreibverlauf wird nicht synchronisiert. Wenn du die Synchronisierung ausschaltest, bleibt die Kopie in iCloud. Um sie zu entfernen, schalte die Synchronisierung auf jedem Gerät aus und lösche dann die Daten von Divit unter Systemeinstellungen › dein Name › iCloud."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada cuaderno se copia entero en tu almacenamiento privado de iCloud y, desde allí, en tus otros dispositivos, junto con tus carpetas, estantes inteligentes, pegatinas y bolígrafos. Un cuaderno abierto aquí se envía unos segundos después de que dejes de escribir, y si está abierto en otro dispositivo, allí muestra la versión más reciente, salvo que tenga cambios propios. Si se modificó en dos dispositivos antes de que pudieran sincronizarse, se conserva la versión más reciente y la anterior se guarda a su lado como copia en conflicto. El historial de escritura no se sincroniza. Al desactivar la sincronización, la copia se queda en iCloud. Para eliminarla, desactiva la sincronización en todos los dispositivos y luego borra los datos de OwlLuna en Ajustes del Sistema › tu nombre › iCloud."
+            "value" : "Cada cuaderno se copia entero en tu almacenamiento privado de iCloud y, desde allí, en tus otros dispositivos, junto con tus carpetas, estantes inteligentes, pegatinas y bolígrafos. Un cuaderno abierto aquí se envía unos segundos después de que dejes de escribir, y si está abierto en otro dispositivo, allí muestra la versión más reciente, salvo que tenga cambios propios. Si se modificó en dos dispositivos antes de que pudieran sincronizarse, se conserva la versión más reciente y la anterior se guarda a su lado como copia en conflicto. El historial de escritura no se sincroniza. Al desactivar la sincronización, la copia se queda en iCloud. Para eliminarla, desactiva la sincronización en todos los dispositivos y luego borra los datos de Divit en Ajustes del Sistema › tu nombre › iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque carnet est copié en entier dans votre espace de stockage iCloud privé, puis de là vers vos autres appareils, avec vos dossiers, étagères intelligentes, autocollants et stylos. Un carnet ouvert ici est envoyé quelques secondes après que vous avez cessé d’écrire, et s’il est ouvert sur un autre appareil, il y affiche la version la plus récente, sauf s’il a des modifications qui lui sont propres. S’il a été modifié sur deux appareils avant qu’ils aient pu se synchroniser, la version la plus récente est conservée et l’ancienne est enregistrée à côté sous forme de copie en conflit. L’historique d’écriture n’est pas synchronisé. Désactiver la synchronisation laisse la copie dans iCloud. Pour la supprimer, désactivez la synchronisation sur chaque appareil, puis supprimez les données d’OwlLuna dans Réglages Système › votre nom › iCloud."
+            "value" : "Chaque carnet est copié en entier dans votre espace de stockage iCloud privé, puis de là vers vos autres appareils, avec vos dossiers, étagères intelligentes, autocollants et stylos. Un carnet ouvert ici est envoyé quelques secondes après que vous avez cessé d’écrire, et s’il est ouvert sur un autre appareil, il y affiche la version la plus récente, sauf s’il a des modifications qui lui sont propres. S’il a été modifié sur deux appareils avant qu’ils aient pu se synchroniser, la version la plus récente est conservée et l’ancienne est enregistrée à côté sous forme de copie en conflit. L’historique d’écriture n’est pas synchronisé. Désactiver la synchronisation laisse la copie dans iCloud. Pour la supprimer, désactivez la synchronisation sur chaque appareil, puis supprimez les données de Divit dans Réglages Système › votre nom › iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每本笔记本都会完整拷贝到你私人的 iCloud 储存空间，再从那里同步到你的其他设备，你的文件夹、智能书架、贴纸和笔也会一起同步。在这里打开的笔记本会在你停笔几秒后发送；如果它在另一台设备上也处于打开状态，那里会显示较新的版本，除非那里也有自己的更改。如果一本笔记本在两台设备同步之前都被更改过，会保留较新的版本，较旧的版本则作为冲突副本保存在旁边。书写记录不会同步。关闭同步后，iCloud 中的副本仍会保留。要移除它，请在每台设备上关闭同步，然后在“系统设置 › [你的姓名] › iCloud”中删除 OwlLuna 的数据。"
+            "value" : "每本笔记本都会完整拷贝到你私人的 iCloud 储存空间，再从那里同步到你的其他设备，你的文件夹、智能书架、贴纸和笔也会一起同步。在这里打开的笔记本会在你停笔几秒后发送；如果它在另一台设备上也处于打开状态，那里会显示较新的版本，除非那里也有自己的更改。如果一本笔记本在两台设备同步之前都被更改过，会保留较新的版本，较旧的版本则作为冲突副本保存在旁边。书写记录不会同步。关闭同步后，iCloud 中的副本仍会保留。要移除它，请在每台设备上关闭同步，然后在“系统设置 › [你的姓名] › iCloud”中删除 Divit 的数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每本筆記本都會完整拷貝到你的私人 iCloud 儲存空間，再從那裡傳到你的其他裝置，連同你的資料夾、智慧型書架、貼紙和筆。在這裡打開的筆記本會在你停筆幾秒後傳送；若它也在另一部裝置上打開，那裡就會顯示較新的版本，除非它在那裡另有更改。若一本筆記本在同步前已於兩部裝置上更改，會保留較新的版本，較舊的版本則以衝突副本的形式存放在旁邊。書寫記錄不會同步。關閉同步後，iCloud 中的副本仍會保留。若要移除，請在每部裝置上關閉同步，然後在「系統設定」›「你的名稱」›「iCloud」中刪除 OwlLuna 的資料。"
+            "value" : "每本筆記本都會完整拷貝到你的私人 iCloud 儲存空間，再從那裡傳到你的其他裝置，連同你的資料夾、智慧型書架、貼紙和筆。在這裡打開的筆記本會在你停筆幾秒後傳送；若它也在另一部裝置上打開，那裡就會顯示較新的版本，除非它在那裡另有更改。若一本筆記本在同步前已於兩部裝置上更改，會保留較新的版本，較舊的版本則以衝突副本的形式存放在旁邊。書寫記錄不會同步。關閉同步後，iCloud 中的副本仍會保留。若要移除，請在每部裝置上關閉同步，然後在「系統設定」›「你的名稱」›「iCloud」中刪除 Divit 的資料。"
           }
         }
       }
@@ -22832,6 +23432,40 @@
         }
       }
     },
+    "Export as Divit Notebook" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Divit-Notizbuch exportieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar como cuaderno de Divit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter en carnet Divit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出为 Divit 笔记本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出為 Divit 筆記本"
+          }
+        }
+      }
+    },
     "Export as Images" : {
       "localizations" : {
         "de" : {
@@ -22862,40 +23496,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "匯出為圖片"
-          }
-        }
-      }
-    },
-    "Export as OwlLuna Notebook" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als OwlLuna-Notizbuch exportieren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar como cuaderno de OwlLuna"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporter en carnet OwlLuna"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "导出为 OwlLuna 笔记本"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "匯出為 OwlLuna 筆記本"
           }
         }
       }
@@ -26490,36 +27090,36 @@
         }
       }
     },
-    "iCloud Drive didn't let OwlLuna reach its files: %@" : {
+    "iCloud Drive didn't let Divit reach its files: %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive hat OwlLuna nicht an seine Dateien gelassen: %@"
+            "value" : "iCloud Drive hat Divit nicht an seine Dateien gelassen: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive no dejó que OwlLuna accediera a sus archivos: %@"
+            "value" : "iCloud Drive no dejó que Divit accediera a sus archivos: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud Drive n’a pas laissé OwlLuna accéder à ses fichiers : %@"
+            "value" : "iCloud Drive n’a pas laissé Divit accéder à ses fichiers : %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 云盘未允许 OwlLuna 访问其文件：%@"
+            "value" : "iCloud 云盘未允许 Divit 访问其文件：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 雲碟不允許 OwlLuna 存取其檔案：%@"
+            "value" : "iCloud 雲碟不允許 Divit 存取其檔案：%@"
           }
         }
       }
@@ -26558,70 +27158,70 @@
         }
       }
     },
-    "iCloud isn't available. Sign in to iCloud and turn on iCloud Drive in Settings; this copy of OwlLuna also has to be built with the iCloud capability." : {
+    "iCloud isn't available. Sign in to iCloud and turn on iCloud Drive in Settings; this copy of Divit also has to be built with the iCloud capability." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud ist nicht verfügbar. Melde dich bei iCloud an und aktiviere iCloud Drive in den Einstellungen. Außerdem muss diese Kopie von OwlLuna mit der iCloud-Funktion erstellt sein."
+            "value" : "iCloud ist nicht verfügbar. Melde dich bei iCloud an und aktiviere iCloud Drive in den Einstellungen. Außerdem muss diese Kopie von Divit mit der iCloud-Funktion erstellt sein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud no está disponible. Inicia sesión en iCloud y activa iCloud Drive en Ajustes; además, esta copia de OwlLuna debe estar compilada con la capacidad de iCloud."
+            "value" : "iCloud no está disponible. Inicia sesión en iCloud y activa iCloud Drive en Ajustes; además, esta copia de Divit debe estar compilada con la capacidad de iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud n’est pas disponible. Connectez-vous à iCloud et activez iCloud Drive dans Réglages ; cette copie d’OwlLuna doit aussi être compilée avec la fonctionnalité iCloud."
+            "value" : "iCloud n’est pas disponible. Connectez-vous à iCloud et activez iCloud Drive dans Réglages ; cette copie de Divit doit aussi être compilée avec la fonctionnalité iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 不可用。请登录 iCloud 并在“设置”中打开 iCloud 云盘；此外，这份 OwlLuna 在构建时必须启用 iCloud 功能。"
+            "value" : "iCloud 不可用。请登录 iCloud 并在“设置”中打开 iCloud 云盘；此外，这份 Divit 在构建时必须启用 iCloud 功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法使用 iCloud。請在「設定」中登入 iCloud 並開啟「iCloud 雲碟」；這份 OwlLuna 也必須在建置時加入 iCloud 功能。"
+            "value" : "無法使用 iCloud。請在「設定」中登入 iCloud 並開啟「iCloud 雲碟」；這份 Divit 也必須在建置時加入 iCloud 功能。"
           }
         }
       }
     },
-    "iCloud isn't available. Sign in to iCloud and turn on iCloud Drive in System Settings; this copy of OwlLuna also has to be built with the iCloud capability." : {
+    "iCloud isn't available. Sign in to iCloud and turn on iCloud Drive in System Settings; this copy of Divit also has to be built with the iCloud capability." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud ist nicht verfügbar. Melde dich bei iCloud an und aktiviere iCloud Drive in den Systemeinstellungen. Außerdem muss diese Kopie von OwlLuna mit der iCloud-Funktion erstellt sein."
+            "value" : "iCloud ist nicht verfügbar. Melde dich bei iCloud an und aktiviere iCloud Drive in den Systemeinstellungen. Außerdem muss diese Kopie von Divit mit der iCloud-Funktion erstellt sein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud no está disponible. Inicia sesión en iCloud y activa iCloud Drive en Ajustes del Sistema; además, esta copia de OwlLuna debe estar compilada con la capacidad de iCloud."
+            "value" : "iCloud no está disponible. Inicia sesión en iCloud y activa iCloud Drive en Ajustes del Sistema; además, esta copia de Divit debe estar compilada con la capacidad de iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud n’est pas disponible. Connectez-vous à iCloud et activez iCloud Drive dans Réglages Système ; cette copie d’OwlLuna doit aussi être compilée avec la fonctionnalité iCloud."
+            "value" : "iCloud n’est pas disponible. Connectez-vous à iCloud et activez iCloud Drive dans Réglages Système ; cette copie de Divit doit aussi être compilée avec la fonctionnalité iCloud."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud 不可用。请登录 iCloud 并在“系统设置”中打开 iCloud 云盘；此外，这份 OwlLuna 在构建时必须启用 iCloud 功能。"
+            "value" : "iCloud 不可用。请登录 iCloud 并在“系统设置”中打开 iCloud 云盘；此外，这份 Divit 在构建时必须启用 iCloud 功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法使用 iCloud。請在「系統設定」中登入 iCloud 並開啟「iCloud 雲碟」；這份 OwlLuna 也必須在建置時加入 iCloud 功能。"
+            "value" : "無法使用 iCloud。請在「系統設定」中登入 iCloud 並開啟「iCloud 雲碟」；這份 Divit 也必須在建置時加入 iCloud 功能。"
           }
         }
       }
@@ -28083,7 +28683,7 @@
         }
       }
     },
-    "It was saved by a newer version of OwlLuna. Update OwlLuna on this iPad to sync it." : {
+    "It was saved by a newer version of Divit. Update Divit on this iPad to sync it." : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -28091,31 +28691,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Es wurde mit einer neueren Version von OwlLuna gesichert. Aktualisiere OwlLuna auf diesem iPad, um es zu synchronisieren."
+                  "value" : "Es wurde mit einer neueren Version von Divit gesichert. Aktualisiere Divit auf diesem iPad, um es zu synchronisieren."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Es wurde mit einer neueren Version von OwlLuna gesichert. Aktualisiere OwlLuna auf diesem iPad, um es zu synchronisieren."
+                  "value" : "Es wurde mit einer neueren Version von Divit gesichert. Aktualisiere Divit auf diesem iPad, um es zu synchronisieren."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Es wurde mit einer neueren Version von OwlLuna gesichert. Aktualisiere OwlLuna auf diesem iPhone, um es zu synchronisieren."
+                  "value" : "Es wurde mit einer neueren Version von Divit gesichert. Aktualisiere Divit auf diesem iPhone, um es zu synchronisieren."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Es wurde mit einer neueren Version von OwlLuna gesichert. Aktualisiere OwlLuna auf diesem Mac, um es zu synchronisieren."
+                  "value" : "Es wurde mit einer neueren Version von Divit gesichert. Aktualisiere Divit auf diesem Mac, um es zu synchronisieren."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Es wurde mit einer neueren Version von OwlLuna gesichert. Aktualisiere OwlLuna auf diesem iPad, um es zu synchronisieren."
+                  "value" : "Es wurde mit einer neueren Version von Divit gesichert. Aktualisiere Divit auf diesem iPad, um es zu synchronisieren."
                 }
               }
             }
@@ -28127,31 +28727,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It was saved by a newer version of OwlLuna. Update OwlLuna on this iPad to sync it."
+                  "value" : "It was saved by a newer version of Divit. Update Divit on this iPad to sync it."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It was saved by a newer version of OwlLuna. Update OwlLuna on this iPad to sync it."
+                  "value" : "It was saved by a newer version of Divit. Update Divit on this iPad to sync it."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It was saved by a newer version of OwlLuna. Update OwlLuna on this iPhone to sync it."
+                  "value" : "It was saved by a newer version of Divit. Update Divit on this iPhone to sync it."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It was saved by a newer version of OwlLuna. Update OwlLuna on this Mac to sync it."
+                  "value" : "It was saved by a newer version of Divit. Update Divit on this Mac to sync it."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "It was saved by a newer version of OwlLuna. Update OwlLuna on this iPad to sync it."
+                  "value" : "It was saved by a newer version of Divit. Update Divit on this iPad to sync it."
                 }
               }
             }
@@ -28163,31 +28763,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se guardó con una versión más reciente de OwlLuna. Actualiza OwlLuna en este iPad para sincronizarlo."
+                  "value" : "Se guardó con una versión más reciente de Divit. Actualiza Divit en este iPad para sincronizarlo."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se guardó con una versión más reciente de OwlLuna. Actualiza OwlLuna en este iPad para sincronizarlo."
+                  "value" : "Se guardó con una versión más reciente de Divit. Actualiza Divit en este iPad para sincronizarlo."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se guardó con una versión más reciente de OwlLuna. Actualiza OwlLuna en este iPhone para sincronizarlo."
+                  "value" : "Se guardó con una versión más reciente de Divit. Actualiza Divit en este iPhone para sincronizarlo."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se guardó con una versión más reciente de OwlLuna. Actualiza OwlLuna en este Mac para sincronizarlo."
+                  "value" : "Se guardó con una versión más reciente de Divit. Actualiza Divit en este Mac para sincronizarlo."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se guardó con una versión más reciente de OwlLuna. Actualiza OwlLuna en este iPad para sincronizarlo."
+                  "value" : "Se guardó con una versión más reciente de Divit. Actualiza Divit en este iPad para sincronizarlo."
                 }
               }
             }
@@ -28199,31 +28799,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Il a été enregistré par une version plus récente d’OwlLuna. Mettez à jour OwlLuna sur cet iPad pour le synchroniser."
+                  "value" : "Il a été enregistré par une version plus récente de Divit. Mettez à jour Divit sur cet iPad pour le synchroniser."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Il a été enregistré par une version plus récente d’OwlLuna. Mettez à jour OwlLuna sur cet iPad pour le synchroniser."
+                  "value" : "Il a été enregistré par une version plus récente de Divit. Mettez à jour Divit sur cet iPad pour le synchroniser."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Il a été enregistré par une version plus récente d’OwlLuna. Mettez à jour OwlLuna sur cet iPhone pour le synchroniser."
+                  "value" : "Il a été enregistré par une version plus récente de Divit. Mettez à jour Divit sur cet iPhone pour le synchroniser."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Il a été enregistré par une version plus récente d’OwlLuna. Mettez à jour OwlLuna sur ce Mac pour le synchroniser."
+                  "value" : "Il a été enregistré par une version plus récente de Divit. Mettez à jour Divit sur ce Mac pour le synchroniser."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Il a été enregistré par une version plus récente d’OwlLuna. Mettez à jour OwlLuna sur cet iPad pour le synchroniser."
+                  "value" : "Il a été enregistré par une version plus récente de Divit. Mettez à jour Divit sur cet iPad pour le synchroniser."
                 }
               }
             }
@@ -28235,31 +28835,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它由较新版本的 OwlLuna 保存。请更新此 iPad 上的 OwlLuna 以同步它。"
+                  "value" : "它由较新版本的 Divit 保存。请更新此 iPad 上的 Divit 以同步它。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它由较新版本的 OwlLuna 保存。请更新此 iPad 上的 OwlLuna 以同步它。"
+                  "value" : "它由较新版本的 Divit 保存。请更新此 iPad 上的 Divit 以同步它。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它由较新版本的 OwlLuna 保存。请更新此 iPhone 上的 OwlLuna 以同步它。"
+                  "value" : "它由较新版本的 Divit 保存。请更新此 iPhone 上的 Divit 以同步它。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它由较新版本的 OwlLuna 保存。请更新此 Mac 上的 OwlLuna 以同步它。"
+                  "value" : "它由较新版本的 Divit 保存。请更新此 Mac 上的 Divit 以同步它。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它由较新版本的 OwlLuna 保存。请更新此 iPad 上的 OwlLuna 以同步它。"
+                  "value" : "它由较新版本的 Divit 保存。请更新此 iPad 上的 Divit 以同步它。"
                 }
               }
             }
@@ -28271,31 +28871,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它是由較新版本的 OwlLuna 儲存的。請在這部 iPad 上更新 OwlLuna 以同步它。"
+                  "value" : "它是由較新版本的 Divit 儲存的。請在這部 iPad 上更新 Divit 以同步它。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它是由較新版本的 OwlLuna 儲存的。請在這部 iPad 上更新 OwlLuna 以同步它。"
+                  "value" : "它是由較新版本的 Divit 儲存的。請在這部 iPad 上更新 Divit 以同步它。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它是由較新版本的 OwlLuna 儲存的。請在這部 iPhone 上更新 OwlLuna 以同步它。"
+                  "value" : "它是由較新版本的 Divit 儲存的。請在這部 iPhone 上更新 Divit 以同步它。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它是由較新版本的 OwlLuna 儲存的。請在這部 Mac 上更新 OwlLuna 以同步它。"
+                  "value" : "它是由較新版本的 Divit 儲存的。請在這部 Mac 上更新 Divit 以同步它。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "它是由較新版本的 OwlLuna 儲存的。請在這部 iPad 上更新 OwlLuna 以同步它。"
+                  "value" : "它是由較新版本的 Divit 儲存的。請在這部 iPad 上更新 Divit 以同步它。"
                 }
               }
             }
@@ -28303,36 +28903,36 @@
         }
       }
     },
-    "It was saved by a newer version of OwlLuna. Update OwlLuna on this Mac to sync it." : {
+    "It was saved by a newer version of Divit. Update Divit on this Mac to sync it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es wurde mit einer neueren Version von OwlLuna gesichert. Aktualisiere OwlLuna auf diesem Mac, um es zu synchronisieren."
+            "value" : "Es wurde mit einer neueren Version von Divit gesichert. Aktualisiere Divit auf diesem Mac, um es zu synchronisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se guardó con una versión más reciente de OwlLuna. Actualiza OwlLuna en este Mac para sincronizarlo."
+            "value" : "Se guardó con una versión más reciente de Divit. Actualiza Divit en este Mac para sincronizarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il a été enregistré par une version plus récente d’OwlLuna. Mettez à jour OwlLuna sur ce Mac pour le synchroniser."
+            "value" : "Il a été enregistré par une version plus récente de Divit. Mettez à jour Divit sur ce Mac pour le synchroniser."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它由较新版本的 OwlLuna 保存。请更新此 Mac 上的 OwlLuna 以同步它。"
+            "value" : "它由较新版本的 Divit 保存。请更新此 Mac 上的 Divit 以同步它。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它是由較新版本的 OwlLuna 儲存的。請在這部 Mac 上更新 OwlLuna 以同步它。"
+            "value" : "它是由較新版本的 Divit 儲存的。請在這部 Mac 上更新 Divit 以同步它。"
           }
         }
       }
@@ -31376,36 +31976,36 @@
         }
       }
     },
-    "Made with a newer version of OwlLuna, so it can only be read here." : {
+    "Made with a newer version of Divit, so it can only be read here." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit einer neueren Version von OwlLuna erstellt und hier daher nur lesbar."
+            "value" : "Mit einer neueren Version von Divit erstellt und hier daher nur lesbar."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creado con una versión más reciente de OwlLuna, así que aquí solo se puede leer."
+            "value" : "Creado con una versión más reciente de Divit, así que aquí solo se puede leer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Créé avec une version plus récente de OwlLuna : il ne peut être que consulté ici."
+            "value" : "Créé avec une version plus récente de Divit : il ne peut être que consulté ici."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "由较新版本的 OwlLuna 制作，因此在这里只能阅读。"
+            "value" : "由较新版本的 Divit 制作，因此在这里只能阅读。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這是用較新版本的 OwlLuna 製作的，因此在這裡只能閱讀。"
+            "value" : "這是用較新版本的 Divit 製作的，因此在這裡只能閱讀。"
           }
         }
       }
@@ -34246,36 +34846,36 @@
         }
       }
     },
-    "Needs a newer OwlLuna" : {
+    "Needs a newer Divit" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Braucht ein neueres OwlLuna"
+            "value" : "Braucht ein neueres Divit"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesita un OwlLuna más reciente"
+            "value" : "Necesita un Divit más reciente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessite un OwlLuna plus récent"
+            "value" : "Nécessite un Divit plus récent"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要较新版本的 OwlLuna"
+            "value" : "需要较新版本的 Divit"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要較新版本的 OwlLuna"
+            "value" : "需要較新版本的 Divit"
           }
         }
       }
@@ -34990,6 +35590,260 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一個標籤頁"
+          }
+        }
+      }
+    },
+    "No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPad und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPad und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPhone und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem Mac und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPad und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No ads, no subscriptions, no tracking. Your notes stay on your iPhone, and in your own iCloud if you turn sync on."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No ads, no subscriptions, no tracking. Your notes stay on your Mac, and in your own iCloud if you turn sync on."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPad y, si activas la sincronización, en tu propio iCloud."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPad y, si activas la sincronización, en tu propio iCloud."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPhone y, si activas la sincronización, en tu propio iCloud."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu Mac y, si activas la sincronización, en tu propio iCloud."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPad y, si activas la sincronización, en tu propio iCloud."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPad et, si vous activez la synchronisation, dans votre propre espace iCloud."
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPad et, si vous activez la synchronisation, dans votre propre espace iCloud."
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPhone et, si vous activez la synchronisation, dans votre propre espace iCloud."
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre Mac et, si vous activez la synchronisation, dans votre propre espace iCloud."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPad et, si vous activez la synchronisation, dans votre propre espace iCloud."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPad 上；如果打开同步，也会保存在你自己的 iCloud 中。"
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPad 上；如果打开同步，也会保存在你自己的 iCloud 中。"
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPhone 上；如果打开同步，也会保存在你自己的 iCloud 中。"
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有广告，没有订阅，没有跟踪。你的笔记保存在你的 Mac 上；如果打开同步，也会保存在你自己的 iCloud 中。"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPad 上；如果打开同步，也会保存在你自己的 iCloud 中。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "device" : {
+              "applevision" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPad 上；若開啟同步，也會存放在你自己的 iCloud 中。"
+                }
+              },
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPad 上；若開啟同步，也會存放在你自己的 iCloud 中。"
+                }
+              },
+              "iphone" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPhone 上；若開啟同步，也會存放在你自己的 iCloud 中。"
+                }
+              },
+              "mac" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 Mac 上；若開啟同步，也會存放在你自己的 iCloud 中。"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPad 上；若開啟同步，也會存放在你自己的 iCloud 中。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "No ads, no subscriptions, no tracking. Your notes stay on your Mac, and in your own iCloud if you turn sync on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem Mac und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu Mac y, si activas la sincronización, en tu propio iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre Mac et, si vous activez la synchronisation, dans votre propre espace iCloud."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有广告，没有订阅，没有跟踪。你的笔记保存在你的 Mac 上；如果打开同步，也会保存在你自己的 iCloud 中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 Mac 上；若開啟同步，也會存放在你自己的 iCloud 中。"
           }
         }
       }
@@ -36234,6 +37088,40 @@
         }
       }
     },
+    "Notebook as a Divit File…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizbuch als Divit-Datei …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuaderno como archivo de Divit…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carnet en fichier Divit…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将笔记本导出为 Divit 文件…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將筆記本匯出為 Divit 檔案⋯"
+          }
+        }
+      }
+    },
     "Notebook as a PDF…" : {
       "localizations" : {
         "de" : {
@@ -36264,40 +37152,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "將筆記本匯出為 PDF⋯"
-          }
-        }
-      }
-    },
-    "Notebook as an OwlLuna File…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notizbuch als OwlLuna-Datei …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuaderno como archivo de OwlLuna…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carnet en fichier OwlLuna…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将笔记本导出为 OwlLuna 文件…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將筆記本匯出為 OwlLuna 檔案⋯"
           }
         }
       }
@@ -39308,854 +40162,6 @@
         }
       }
     },
-    "OwlLuna" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna"
-          }
-        }
-      }
-    },
-    "OwlLuna can copy every notebook, folder and sticker to your private iCloud storage, so your other devices have them. Nothing is copied until you choose to, and Settings › iCloud in OwlLuna can change it later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna kann alle Notizbücher, Ordner und Sticker in deinen privaten iCloud-Speicher kopieren, damit deine anderen Geräte sie haben. Nichts wird kopiert, bevor du dich dafür entscheidest, und unter Einstellungen › iCloud in OwlLuna lässt es sich später ändern."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna puede copiar todos los cuadernos, carpetas y pegatinas en tu almacenamiento privado de iCloud para que tus otros dispositivos los tengan. No se copia nada hasta que tú lo decidas, y puedes cambiarlo más adelante en Ajustes › iCloud, dentro de OwlLuna."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna peut copier tous vos carnets, dossiers et autocollants dans votre espace de stockage iCloud privé, pour que vos autres appareils les aient. Rien n’est copié tant que vous ne l’avez pas choisi, et Réglages › iCloud dans OwlLuna permet de changer d’avis."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 可以将所有笔记本、文件夹和贴纸拷贝到你私人的 iCloud 储存空间，让你的其他设备也能使用。在你选择之前不会拷贝任何内容，之后也可以在 OwlLuna 的“设置 › iCloud”中更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 可以將每本筆記本、資料夾和貼紙拷貝到你的私人 iCloud 儲存空間，讓你的其他裝置也能使用。在你同意之前不會拷貝任何內容，之後也可以在 OwlLuna 的「設定」›「iCloud」中更改。"
-          }
-        }
-      }
-    },
-    "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad." : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPad transkribiert."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPad transkribiert."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPhone transkribiert."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem Mac transkribiert."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem iPad transkribiert."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPhone."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this Mac."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this iPad."
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPad."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPad."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPhone."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este Mac."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este iPad."
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPad."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPad."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPhone."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur ce Mac."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur cet iPad."
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPad 上转写。"
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPad 上转写。"
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPhone 上转写。"
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 Mac 上转写。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 iPad 上转写。"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPad 上轉錄。"
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPad 上轉錄。"
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPhone 上轉錄。"
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 Mac 上轉錄。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 iPad 上轉錄。"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "OwlLuna can write down what was said, so you can read it, search for it and jump to any moment. The recording is transcribed on this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna kann aufschreiben, was gesagt wurde, damit du es lesen, durchsuchen und zu jedem Moment springen kannst. Die Aufnahme wird auf diesem Mac transkribiert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna puede poner por escrito lo que se dijo, para que puedas leerlo, buscarlo y saltar a cualquier momento. La grabación se transcribe en este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna peut mettre par écrit ce qui a été dit, pour que vous puissiez le lire, le rechercher et aller à n’importe quel moment. L’enregistrement est transcrit sur ce Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 可以把说过的话转写成文字，方便你阅读、搜索并跳到任意时刻。录音会在此 Mac 上转写。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 可以把說過的話寫下來，讓你閱讀、搜尋並跳到任何時刻。錄音會在這部 Mac 上轉錄。"
-          }
-        }
-      }
-    },
-    "OwlLuna can't use the camera" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna kann die Kamera nicht verwenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna no puede usar la cámara"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna ne peut pas utiliser l’appareil photo"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 无法使用相机"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 無法使用相機"
-          }
-        }
-      }
-    },
-    "OwlLuna couldn't find a clear subject in this photo." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna konnte in diesem Foto kein eindeutiges Motiv finden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna no encontró un sujeto claro en esta foto."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna n’a pas trouvé de sujet net dans cette photo."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 在这张照片中找不到清晰的主体。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 在這張照片中找不到清楚的主體。"
-          }
-        }
-      }
-    },
-    "OwlLuna couldn't find a clear subject to lift out of this photo. You can use the whole photo as a sticker instead." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna konnte in diesem Foto kein eindeutiges Motiv zum Freistellen finden. Du kannst stattdessen das ganze Foto als Sticker verwenden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna no encontró un sujeto claro que extraer de esta foto. Puedes usar la foto entera como pegatina."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna n’a pas trouvé de sujet net à détacher de cette photo. Vous pouvez utiliser la photo entière comme autocollant."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 在这张照片中找不到可抠出的清晰主体。你可以改为将整张照片用作贴纸。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 在這張照片中找不到可擷取的清楚主體。你可以改用整張照片作為貼紙。"
-          }
-        }
-      }
-    },
-    "OwlLuna couldn't write to this device: %@. If you close now, it keeps trying in the background, but changes that haven't been saved are lost if the app quits first." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna konnte nicht auf dieses Gerät schreiben: %@. Wenn du jetzt schließt, versucht die App es im Hintergrund weiter. Noch nicht gesicherte Änderungen gehen jedoch verloren, falls die App vorher beendet wird."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna no pudo escribir en este dispositivo: %@. Si cierras ahora, seguirá intentándolo en segundo plano, pero los cambios sin guardar se perderán si la app se cierra antes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna n’a pas pu écrire sur cet appareil : %@. Si vous fermez maintenant, l’app continue d’essayer en arrière-plan, mais les modifications non enregistrées seront perdues si elle se ferme avant."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 无法写入此设备：%@。如果现在关闭，它会在后台继续尝试；但如果 App 先退出，尚未保存的更改将会丢失。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 無法寫入這部裝置：%@。如果現在關閉，它會在背景中繼續嘗試；但若 App 在儲存前就結束，尚未儲存的更改將會遺失。"
-          }
-        }
-      }
-    },
-    "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on." : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna ist kostenlos und Open Source. Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPad und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna ist kostenlos und Open Source. Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPad und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna ist kostenlos und Open Source. Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPhone und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna ist kostenlos und Open Source. Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem Mac und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna ist kostenlos und Open Source. Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem iPad und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your iPhone, and in your own iCloud if you turn sync on."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your Mac, and in your own iCloud if you turn sync on."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your iPad, and in your own iCloud if you turn sync on."
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna es gratis y de código abierto. Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPad y, si activas la sincronización, en tu propio iCloud."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna es gratis y de código abierto. Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPad y, si activas la sincronización, en tu propio iCloud."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna es gratis y de código abierto. Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPhone y, si activas la sincronización, en tu propio iCloud."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna es gratis y de código abierto. Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu Mac y, si activas la sincronización, en tu propio iCloud."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna es gratis y de código abierto. Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu iPad y, si activas la sincronización, en tu propio iCloud."
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna est gratuit et open source. Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPad et, si vous activez la synchronisation, dans votre propre espace iCloud."
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna est gratuit et open source. Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPad et, si vous activez la synchronisation, dans votre propre espace iCloud."
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna est gratuit et open source. Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPhone et, si vous activez la synchronisation, dans votre propre espace iCloud."
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna est gratuit et open source. Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre Mac et, si vous activez la synchronisation, dans votre propre espace iCloud."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna est gratuit et open source. Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre iPad et, si vous activez la synchronisation, dans votre propre espace iCloud."
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免费且开源。没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPad 上；如果打开同步，也会保存在你自己的 iCloud 中。"
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免费且开源。没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPad 上；如果打开同步，也会保存在你自己的 iCloud 中。"
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免费且开源。没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPhone 上；如果打开同步，也会保存在你自己的 iCloud 中。"
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免费且开源。没有广告，没有订阅，没有跟踪。你的笔记保存在你的 Mac 上；如果打开同步，也会保存在你自己的 iCloud 中。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免费且开源。没有广告，没有订阅，没有跟踪。你的笔记保存在你的 iPad 上；如果打开同步，也会保存在你自己的 iCloud 中。"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hant" : {
-          "variations" : {
-            "device" : {
-              "applevision" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免費且開放原始碼。沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPad 上；若開啟同步，也會存放在你自己的 iCloud 中。"
-                }
-              },
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免費且開放原始碼。沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPad 上；若開啟同步，也會存放在你自己的 iCloud 中。"
-                }
-              },
-              "iphone" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免費且開放原始碼。沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPhone 上；若開啟同步，也會存放在你自己的 iCloud 中。"
-                }
-              },
-              "mac" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免費且開放原始碼。沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 Mac 上；若開啟同步，也會存放在你自己的 iCloud 中。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "OwlLuna 免費且開放原始碼。沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 iPad 上；若開啟同步，也會存放在你自己的 iCloud 中。"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "OwlLuna is free and open source. No ads, no subscriptions, no tracking. Your notes stay on your Mac, and in your own iCloud if you turn sync on." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna ist kostenlos und Open Source. Keine Werbung, keine Abos, kein Tracking. Deine Notizen bleiben auf deinem Mac und, wenn du die Synchronisierung aktivierst, in deinem eigenen iCloud-Speicher."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna es gratis y de código abierto. Sin anuncios, sin suscripciones, sin rastreo. Tus notas se quedan en tu Mac y, si activas la sincronización, en tu propio iCloud."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna est gratuit et open source. Pas de publicité, pas d’abonnement, pas de suivi. Vos notes restent sur votre Mac et, si vous activez la synchronisation, dans votre propre espace iCloud."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 免费且开源。没有广告，没有订阅，没有跟踪。你的笔记保存在你的 Mac 上；如果打开同步，也会保存在你自己的 iCloud 中。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 免費且開放原始碼。沒有廣告、沒有訂閱、沒有追蹤。你的筆記會留在你的 Mac 上；若開啟同步，也會存放在你自己的 iCloud 中。"
-          }
-        }
-      }
-    },
-    "OwlLuna isn't allowed to read your calendar. Allow it in Settings › Privacy & Security › Calendars." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna darf deinen Kalender nicht lesen. Erlaube es unter Einstellungen › Datenschutz & Sicherheit › Kalender."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna no tiene permiso para leer tu calendario. Permítelo en Ajustes › Privacidad y seguridad › Calendarios."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna n’est pas autorisé à lire votre calendrier. Autorisez-le dans Réglages › Confidentialité et sécurité › Calendriers."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 无权读取你的日历。请在“设置 › 隐私与安全性 › 日历”中允许。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 未獲准讀取你的行事曆。請在「設定」›「隱私權與安全性」›「行事曆」中允許。"
-          }
-        }
-      }
-    },
-    "OwlLuna isn't allowed to read your calendar. Allow it in System Settings › Privacy & Security › Calendars." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna darf deinen Kalender nicht lesen. Erlaube es unter Systemeinstellungen › Datenschutz & Sicherheit › Kalender."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna no tiene permiso para leer tu calendario. Permítelo en Ajustes del Sistema › Privacidad y seguridad › Calendarios."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna n’est pas autorisé à lire votre calendrier. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Calendriers."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 无权读取你的日历。请在“系统设置 › 隐私与安全性 › 日历”中允许。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 未獲准讀取你的行事曆。請在「系統設定」›「隱私權與安全性」›「行事曆」中允許。"
-          }
-        }
-      }
-    },
-    "OwlLuna keeps a list of the days you wrote and which pages, and the days you studied flashcards and how many. It is not synced, but it is part of every backup you make." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna führt eine Liste der Tage, an denen du geschrieben hast, und der zugehörigen Seiten sowie der Tage, an denen du Karteikarten gelernt hast, und wie viele. Sie wird nicht synchronisiert, ist aber Teil jedes Backups, das du erstellst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna guarda una lista de los días en que escribiste y en qué páginas, y de los días en que estudiaste tarjetas y cuántas. No se sincroniza, pero forma parte de cada copia de seguridad que haces."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna conserve la liste des jours où vous avez écrit et des pages concernées, ainsi que des jours où vous avez étudié des cartes et leur nombre. Elle n’est pas synchronisée, mais elle fait partie de chaque sauvegarde que vous créez."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 会记录你在哪些天书写、写了哪些页面，以及你在哪些天学习闪卡、学习了多少张。这份记录不会同步，但会包含在你制作的每个备份中。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 會記錄你在哪些日子書寫了哪些頁面，以及在哪些日子學習了閃卡、學了幾張。這份記錄不會同步，但會包含在你製作的每份備份中。"
-          }
-        }
-      }
-    },
-    "OwlLuna Notebook…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna-Notizbuch …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuaderno de OwlLuna…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carnet OwlLuna…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 笔记本…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OwlLuna 筆記本⋯"
-          }
-        }
-      }
-    },
     "Oxblood" : {
       "localizations" : {
         "de" : {
@@ -42035,36 +42041,36 @@
         }
       }
     },
-    "Pick a photo and OwlLuna lifts its subject out as a sticker you can use in any notebook." : {
+    "Pick a photo and Divit lifts its subject out as a sticker you can use in any notebook." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle ein Foto, und OwlLuna stellt das Motiv als Sticker frei, den du in jedem Notizbuch verwenden kannst."
+            "value" : "Wähle ein Foto, und Divit stellt das Motiv als Sticker frei, den du in jedem Notizbuch verwenden kannst."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige una foto y OwlLuna extraerá el sujeto como una pegatina que podrás usar en cualquier cuaderno."
+            "value" : "Elige una foto y Divit extraerá el sujeto como una pegatina que podrás usar en cualquier cuaderno."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez une photo : OwlLuna en détache le sujet pour en faire un autocollant utilisable dans tous vos carnets."
+            "value" : "Choisissez une photo : Divit en détache le sujet pour en faire un autocollant utilisable dans tous vos carnets."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选取一张照片，OwlLuna 会抠出其中的主体，制成可在任何笔记本中使用的贴纸。"
+            "value" : "选取一张照片，Divit 会抠出其中的主体，制成可在任何笔记本中使用的贴纸。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選一張照片，OwlLuna 會擷取其中的主體，做成可在任何筆記本中使用的貼紙。"
+            "value" : "選一張照片，Divit 會擷取其中的主體，做成可在任何筆記本中使用的貼紙。"
           }
         }
       }
@@ -44532,6 +44538,40 @@
         }
       }
     },
+    "Recording stopped at %@ when Divit quit. What came before is kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Aufnahme endete bei %@, als Divit beendet wurde. Alles davor bleibt erhalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La grabación se detuvo en %@ cuando Divit se cerró. Lo anterior se conserva."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’enregistrement s’est arrêté à %@, quand Divit s’est fermé. Ce qui précède est conservé."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录音在 %@ 处停止，因为 Divit 已退出。之前的内容已保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄音在 %@ 時停止，因為 Divit 已結束。之前錄下的內容都已保留。"
+          }
+        }
+      }
+    },
     "Recording stopped at %@ when its window was closed." : {
       "localizations" : {
         "de" : {
@@ -44562,40 +44602,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "錄音在 %@ 時停止，因為其視窗已關閉。"
-          }
-        }
-      }
-    },
-    "Recording stopped at %@ when OwlLuna quit. What came before is kept." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Aufnahme endete bei %@, als OwlLuna beendet wurde. Alles davor bleibt erhalten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La grabación se detuvo en %@ cuando OwlLuna se cerró. Lo anterior se conserva."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’enregistrement s’est arrêté à %@, quand OwlLuna s’est fermé. Ce qui précède est conservé."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "录音在 %@ 处停止，因为 OwlLuna 已退出。之前的内容已保留。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "錄音在 %@ 時停止，因為 OwlLuna 已結束。之前錄下的內容都已保留。"
           }
         }
       }
@@ -51591,70 +51597,70 @@
         }
       }
     },
-    "Speech recognition is off for OwlLuna. Turn it on in Settings › Privacy & Security › Speech Recognition." : {
+    "Speech recognition is off for Divit. Turn it on in Settings › Privacy & Security › Speech Recognition." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Spracherkennung ist für OwlLuna deaktiviert. Aktiviere sie unter Einstellungen › Datenschutz & Sicherheit › Spracherkennung."
+            "value" : "Die Spracherkennung ist für Divit deaktiviert. Aktiviere sie unter Einstellungen › Datenschutz & Sicherheit › Spracherkennung."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El reconocimiento de voz está desactivado para OwlLuna. Actívalo en Ajustes › Privacidad y seguridad › Reconocimiento de voz."
+            "value" : "El reconocimiento de voz está desactivado para Divit. Actívalo en Ajustes › Privacidad y seguridad › Reconocimiento de voz."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La reconnaissance vocale est désactivée pour OwlLuna. Activez-la dans Réglages › Confidentialité et sécurité › Reconnaissance vocale."
+            "value" : "La reconnaissance vocale est désactivée pour Divit. Activez-la dans Réglages › Confidentialité et sécurité › Reconnaissance vocale."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OwlLuna 的语音识别已关闭。请前往“设置 › 隐私与安全性 › 语音识别”打开。"
+            "value" : "Divit 的语音识别已关闭。请前往“设置 › 隐私与安全性 › 语音识别”打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OwlLuna 的語音辨識已關閉。請在「設定」›「隱私權與安全性」›「語音辨識」中開啟。"
+            "value" : "Divit 的語音辨識已關閉。請在「設定」›「隱私權與安全性」›「語音辨識」中開啟。"
           }
         }
       }
     },
-    "Speech recognition is off for OwlLuna. Turn it on in System Settings › Privacy & Security › Speech Recognition." : {
+    "Speech recognition is off for Divit. Turn it on in System Settings › Privacy & Security › Speech Recognition." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Spracherkennung ist für OwlLuna deaktiviert. Aktiviere sie unter Systemeinstellungen › Datenschutz & Sicherheit › Spracherkennung."
+            "value" : "Die Spracherkennung ist für Divit deaktiviert. Aktiviere sie unter Systemeinstellungen › Datenschutz & Sicherheit › Spracherkennung."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El reconocimiento de voz está desactivado para OwlLuna. Actívalo en Ajustes del Sistema › Privacidad y seguridad › Reconocimiento de voz."
+            "value" : "El reconocimiento de voz está desactivado para Divit. Actívalo en Ajustes del Sistema › Privacidad y seguridad › Reconocimiento de voz."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La reconnaissance vocale est désactivée pour OwlLuna. Activez-la dans Réglages Système › Confidentialité et sécurité › Reconnaissance vocale."
+            "value" : "La reconnaissance vocale est désactivée pour Divit. Activez-la dans Réglages Système › Confidentialité et sécurité › Reconnaissance vocale."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OwlLuna 的语音识别已关闭。请前往“系统设置 › 隐私与安全性 › 语音识别”打开。"
+            "value" : "Divit 的语音识别已关闭。请前往“系统设置 › 隐私与安全性 › 语音识别”打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OwlLuna 的語音辨識已關閉。請在「系統設定」›「隱私權與安全性」›「語音辨識」中開啟。"
+            "value" : "Divit 的語音辨識已關閉。請在「系統設定」›「隱私權與安全性」›「語音辨識」中開啟。"
           }
         }
       }
@@ -53020,7 +53026,7 @@
         }
       }
     },
-    "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. OwlLuna has no other way to write one." : {
+    "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. Divit has no other way to write one." : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -53028,31 +53034,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, und dieses iPad hat es nicht. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, und dieses iPad hat es nicht. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, und dieses iPad hat es nicht. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, und dieses iPad hat es nicht. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPhone selbst geschrieben, und dieses iPhone hat es nicht. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPhone selbst geschrieben, und dieses iPhone hat es nicht. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, und dieser Mac hat es nicht. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, und dieser Mac hat es nicht. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, und dieses iPad hat es nicht. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, und dieses iPad hat es nicht. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               }
             }
@@ -53064,31 +53070,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. Divit has no other way to write one."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. Divit has no other way to write one."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPhone itself, and this iPhone doesn't have it. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPhone itself, and this iPhone doesn't have it. Divit has no other way to write one."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the Mac itself, and this Mac doesn't have it. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the Mac itself, and this Mac doesn't have it. Divit has no other way to write one."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, and this iPad doesn't have it. Divit has no other way to write one."
                 }
               }
             }
@@ -53100,31 +53106,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, y este iPad no lo tiene. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, y este iPad no lo tiene. Divit no tiene otra forma de escribirlas."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, y este iPad no lo tiene. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, y este iPad no lo tiene. Divit no tiene otra forma de escribirlas."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPhone, y este iPhone no lo tiene. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPhone, y este iPhone no lo tiene. Divit no tiene otra forma de escribirlas."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, y este Mac no lo tiene. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, y este Mac no lo tiene. Divit no tiene otra forma de escribirlas."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, y este iPad no lo tiene. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, y este iPad no lo tiene. Divit no tiene otra forma de escribirlas."
                 }
               }
             }
@@ -53136,31 +53142,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, et cet iPad n'en dispose pas. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, et cet iPad n'en dispose pas. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, et cet iPad n'en dispose pas. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, et cet iPad n'en dispose pas. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPhone lui-même, et cet iPhone n'en dispose pas. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPhone lui-même, et cet iPhone n'en dispose pas. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, et ce Mac n'en dispose pas. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, et ce Mac n'en dispose pas. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, et cet iPad n'en dispose pas. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, et cet iPad n'en dispose pas. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               }
             }
@@ -53172,31 +53178,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，而此 iPad 没有 Apple 智能。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，而此 iPad 没有 Apple 智能。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，而此 iPad 没有 Apple 智能。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，而此 iPad 没有 Apple 智能。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPhone 本机的 Apple 智能撰写，而此 iPhone 没有 Apple 智能。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPhone 本机的 Apple 智能撰写，而此 iPhone 没有 Apple 智能。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 Mac 本机的 Apple 智能撰写，而此 Mac 没有 Apple 智能。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 Mac 本机的 Apple 智能撰写，而此 Mac 没有 Apple 智能。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，而此 iPad 没有 Apple 智能。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，而此 iPad 没有 Apple 智能。Divit 没有其他方式撰写学习指南。"
                 }
               }
             }
@@ -53208,31 +53214,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，而這部 iPad 不支援。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，而這部 iPad 不支援。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，而這部 iPad 不支援。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，而這部 iPad 不支援。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPhone 本機上的 Apple Intelligence 撰寫，而這部 iPhone 不支援。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPhone 本機上的 Apple Intelligence 撰寫，而這部 iPhone 不支援。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，而這部 Mac 不支援。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，而這部 Mac 不支援。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，而這部 iPad 不支援。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，而這部 iPad 不支援。Divit 沒有其他方式可以撰寫。"
                 }
               }
             }
@@ -53240,7 +53246,7 @@
         }
       }
     },
-    "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. OwlLuna has no other way to write one." : {
+    "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. Divit has no other way to write one." : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -53248,31 +53254,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, wofür iPadOS 26 oder neuer nötig ist. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, wofür iPadOS 26 oder neuer nötig ist. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, wofür iPadOS 26 oder neuer nötig ist. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, wofür iPadOS 26 oder neuer nötig ist. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPhone selbst geschrieben, wofür iOS 26 oder neuer nötig ist. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPhone selbst geschrieben, wofür iOS 26 oder neuer nötig ist. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, wofür macOS 26 oder neuer nötig ist. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, wofür macOS 26 oder neuer nötig ist. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, wofür iPadOS 26 oder neuer nötig ist. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+                  "value" : "Lernhilfen werden von Apple Intelligence auf dem iPad selbst geschrieben, wofür iPadOS 26 oder neuer nötig ist. Divit hat keinen anderen Weg, eine zu schreiben."
                 }
               }
             }
@@ -53284,31 +53290,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. Divit has no other way to write one."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. Divit has no other way to write one."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPhone itself, which needs iOS 26 or later. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPhone itself, which needs iOS 26 or later. Divit has no other way to write one."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the Mac itself, which needs macOS 26 or later. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the Mac itself, which needs macOS 26 or later. Divit has no other way to write one."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. OwlLuna has no other way to write one."
+                  "value" : "Study guides are written by Apple Intelligence on the iPad itself, which needs iPadOS 26 or later. Divit has no other way to write one."
                 }
               }
             }
@@ -53320,31 +53326,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, que necesita iPadOS 26 o posterior. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, que necesita iPadOS 26 o posterior. Divit no tiene otra forma de escribirlas."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, que necesita iPadOS 26 o posterior. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, que necesita iPadOS 26 o posterior. Divit no tiene otra forma de escribirlas."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPhone, que necesita iOS 26 o posterior. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPhone, que necesita iOS 26 o posterior. Divit no tiene otra forma de escribirlas."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, que necesita macOS 26 o posterior. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, que necesita macOS 26 o posterior. Divit no tiene otra forma de escribirlas."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, que necesita iPadOS 26 o posterior. OwlLuna no tiene otra forma de escribirlas."
+                  "value" : "Las guías de estudio las escribe Apple Intelligence en el propio iPad, que necesita iPadOS 26 o posterior. Divit no tiene otra forma de escribirlas."
                 }
               }
             }
@@ -53356,31 +53362,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, ce qui nécessite iPadOS 26 ou ultérieur. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, ce qui nécessite iPadOS 26 ou ultérieur. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, ce qui nécessite iPadOS 26 ou ultérieur. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, ce qui nécessite iPadOS 26 ou ultérieur. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPhone lui-même, ce qui nécessite iOS 26 ou ultérieur. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPhone lui-même, ce qui nécessite iOS 26 ou ultérieur. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, ce qui nécessite macOS 26 ou ultérieur. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, ce qui nécessite macOS 26 ou ultérieur. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, ce qui nécessite iPadOS 26 ou ultérieur. OwlLuna n'a aucun autre moyen d'en rédiger un."
+                  "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur l'iPad lui-même, ce qui nécessite iPadOS 26 ou ultérieur. Divit n'a aucun autre moyen d'en rédiger un."
                 }
               }
             }
@@ -53392,31 +53398,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，这需要 iPadOS 26 或更高版本。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，这需要 iPadOS 26 或更高版本。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，这需要 iPadOS 26 或更高版本。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，这需要 iPadOS 26 或更高版本。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPhone 本机的 Apple 智能撰写，这需要 iOS 26 或更高版本。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPhone 本机的 Apple 智能撰写，这需要 iOS 26 或更高版本。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 Mac 本机的 Apple 智能撰写，这需要 macOS 26 或更高版本。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 Mac 本机的 Apple 智能撰写，这需要 macOS 26 或更高版本。Divit 没有其他方式撰写学习指南。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，这需要 iPadOS 26 或更高版本。OwlLuna 没有其他方式撰写学习指南。"
+                  "value" : "学习指南由 iPad 本机的 Apple 智能撰写，这需要 iPadOS 26 或更高版本。Divit 没有其他方式撰写学习指南。"
                 }
               }
             }
@@ -53428,31 +53434,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，需要 iPadOS 26 或以上版本。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，需要 iPadOS 26 或以上版本。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，需要 iPadOS 26 或以上版本。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，需要 iPadOS 26 或以上版本。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPhone 本機上的 Apple Intelligence 撰寫，需要 iOS 26 或以上版本。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPhone 本機上的 Apple Intelligence 撰寫，需要 iOS 26 或以上版本。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，需要 macOS 26 或以上版本。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，需要 macOS 26 或以上版本。Divit 沒有其他方式可以撰寫。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，需要 iPadOS 26 或以上版本。OwlLuna 沒有其他方式可以撰寫。"
+                  "value" : "學習指南是由 iPad 本機上的 Apple Intelligence 撰寫，需要 iPadOS 26 或以上版本。Divit 沒有其他方式可以撰寫。"
                 }
               }
             }
@@ -53680,70 +53686,70 @@
         }
       }
     },
-    "Study guides are written by Apple Intelligence on the Mac itself, and this Mac doesn't have it. OwlLuna has no other way to write one." : {
+    "Study guides are written by Apple Intelligence on the Mac itself, and this Mac doesn't have it. Divit has no other way to write one." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, und dieser Mac hat es nicht. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+            "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, und dieser Mac hat es nicht. Divit hat keinen anderen Weg, eine zu schreiben."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, y este Mac no lo tiene. OwlLuna no tiene otra forma de escribirlas."
+            "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, y este Mac no lo tiene. Divit no tiene otra forma de escribirlas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, et ce Mac n'en dispose pas. OwlLuna n'a aucun autre moyen d'en rédiger un."
+            "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, et ce Mac n'en dispose pas. Divit n'a aucun autre moyen d'en rédiger un."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "学习指南由 Mac 本机的 Apple 智能撰写，而此 Mac 没有 Apple 智能。OwlLuna 没有其他方式撰写学习指南。"
+            "value" : "学习指南由 Mac 本机的 Apple 智能撰写，而此 Mac 没有 Apple 智能。Divit 没有其他方式撰写学习指南。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，而這部 Mac 不支援。OwlLuna 沒有其他方式可以撰寫。"
+            "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，而這部 Mac 不支援。Divit 沒有其他方式可以撰寫。"
           }
         }
       }
     },
-    "Study guides are written by Apple Intelligence on the Mac itself, which needs macOS 26 or later. OwlLuna has no other way to write one." : {
+    "Study guides are written by Apple Intelligence on the Mac itself, which needs macOS 26 or later. Divit has no other way to write one." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, wofür macOS 26 oder neuer nötig ist. OwlLuna hat keinen anderen Weg, eine zu schreiben."
+            "value" : "Lernhilfen werden von Apple Intelligence auf dem Mac selbst geschrieben, wofür macOS 26 oder neuer nötig ist. Divit hat keinen anderen Weg, eine zu schreiben."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, que necesita macOS 26 o posterior. OwlLuna no tiene otra forma de escribirlas."
+            "value" : "Las guías de estudio las escribe Apple Intelligence en el propio Mac, que necesita macOS 26 o posterior. Divit no tiene otra forma de escribirlas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, ce qui nécessite macOS 26 ou ultérieur. OwlLuna n'a aucun autre moyen d'en rédiger un."
+            "value" : "Les guides d'étude sont rédigés par Apple Intelligence sur le Mac lui-même, ce qui nécessite macOS 26 ou ultérieur. Divit n'a aucun autre moyen d'en rédiger un."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "学习指南由 Mac 本机的 Apple 智能撰写，这需要 macOS 26 或更高版本。OwlLuna 没有其他方式撰写学习指南。"
+            "value" : "学习指南由 Mac 本机的 Apple 智能撰写，这需要 macOS 26 或更高版本。Divit 没有其他方式撰写学习指南。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，需要 macOS 26 或以上版本。OwlLuna 沒有其他方式可以撰寫。"
+            "value" : "學習指南是由 Mac 本機上的 Apple Intelligence 撰寫，需要 macOS 26 或以上版本。Divit 沒有其他方式可以撰寫。"
           }
         }
       }
@@ -56129,36 +56135,36 @@
         }
       }
     },
-    "The file holds every page, recording and flashcard. Open it on a device with OwlLuna, or choose Import Notebooks… in the library's New menu." : {
+    "The file holds every page, recording and flashcard. Open it on a device with Divit, or choose Import Notebooks… in the library's New menu." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Datei enthält alle Seiten, Aufnahmen und Karteikarten. Öffne sie auf einem Gerät mit OwlLuna oder wähle in der Bibliothek im Menü „Neu“ die Option „Notizbücher importieren …“."
+            "value" : "Die Datei enthält alle Seiten, Aufnahmen und Karteikarten. Öffne sie auf einem Gerät mit Divit oder wähle in der Bibliothek im Menü „Neu“ die Option „Notizbücher importieren …“."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El archivo contiene todas las páginas, grabaciones y tarjetas. Ábrelo en un dispositivo con OwlLuna o elige Importar cuadernos… en el menú Nuevo de la biblioteca."
+            "value" : "El archivo contiene todas las páginas, grabaciones y tarjetas. Ábrelo en un dispositivo con Divit o elige Importar cuadernos… en el menú Nuevo de la biblioteca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fichier contient toutes les pages, tous les enregistrements et toutes les cartes. Ouvrez-le sur un appareil doté de OwlLuna, ou choisissez Importer des carnets… dans le menu Nouveau de la bibliothèque."
+            "value" : "Le fichier contient toutes les pages, tous les enregistrements et toutes les cartes. Ouvrez-le sur un appareil doté de Divit, ou choisissez Importer des carnets… dans le menu Nouveau de la bibliothèque."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件包含所有页面、录音和闪卡。在装有 OwlLuna 的设备上打开它，或在资料库的“新建”菜单中选取“导入笔记本…”。"
+            "value" : "该文件包含所有页面、录音和闪卡。在装有 Divit 的设备上打开它，或在资料库的“新建”菜单中选取“导入笔记本…”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檔案包含所有頁面、錄音和閃卡。可在裝有 OwlLuna 的裝置上打開，或在書庫的「新增」選單中選擇「匯入筆記本⋯」。"
+            "value" : "檔案包含所有頁面、錄音和閃卡。可在裝有 Divit 的裝置上打開，或在書庫的「新增」選單中選擇「匯入筆記本⋯」。"
           }
         }
       }
@@ -59137,36 +59143,36 @@
         }
       }
     },
-    "This backup was made by a newer version of OwlLuna. Update the app, then restore it." : {
+    "This backup was made by a newer version of Divit. Update the app, then restore it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Backup wurde mit einer neueren Version von OwlLuna erstellt. Aktualisiere die App und stelle es dann wieder her."
+            "value" : "Dieses Backup wurde mit einer neueren Version von Divit erstellt. Aktualisiere die App und stelle es dann wieder her."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de seguridad se creó con una versión más reciente de OwlLuna. Actualiza la app y luego restáurala."
+            "value" : "Esta copia de seguridad se creó con una versión más reciente de Divit. Actualiza la app y luego restáurala."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette sauvegarde a été créée avec une version plus récente de OwlLuna. Mettez l’app à jour, puis restaurez-la."
+            "value" : "Cette sauvegarde a été créée avec une version plus récente de Divit. Mettez l’app à jour, puis restaurez-la."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此备份由较新版本的 OwlLuna 制作。请更新 App 后再恢复。"
+            "value" : "此备份由较新版本的 Divit 制作。请更新 App 后再恢复。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此備份是由較新版本的 OwlLuna 製作的。請更新 App，然後再回復。"
+            "value" : "此備份是由較新版本的 Divit 製作的。請更新 App，然後再回復。"
           }
         }
       }
@@ -59205,36 +59211,36 @@
         }
       }
     },
-    "This copy of OwlLuna was built without the iCloud capability, so it can't sync." : {
+    "This copy of Divit was built without the iCloud capability, so it can't sync." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Kopie von OwlLuna wurde ohne iCloud-Funktion erstellt und kann daher nicht synchronisieren."
+            "value" : "Diese Kopie von Divit wurde ohne iCloud-Funktion erstellt und kann daher nicht synchronisieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de OwlLuna se compiló sin la capacidad de iCloud, así que no puede sincronizar."
+            "value" : "Esta copia de Divit se compiló sin la capacidad de iCloud, así que no puede sincronizar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’OwlLuna a été compilée sans la fonctionnalité iCloud : elle ne peut donc pas se synchroniser."
+            "value" : "Cette copie de Divit a été compilée sans la fonctionnalité iCloud : elle ne peut donc pas se synchroniser."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这份 OwlLuna 在构建时未启用 iCloud 功能，因此无法同步。"
+            "value" : "这份 Divit 在构建时未启用 iCloud 功能，因此无法同步。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 OwlLuna 版本在建置時未加入 iCloud 功能，因此無法同步。"
+            "value" : "此 Divit 版本在建置時未加入 iCloud 功能，因此無法同步。"
           }
         }
       }
@@ -59307,104 +59313,104 @@
         }
       }
     },
-    "This file isn't an OwlLuna backup." : {
+    "This file isn't a Divit backup." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei ist kein OwlLuna-Backup."
+            "value" : "Diese Datei ist kein Divit-Backup."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este archivo no es una copia de seguridad de OwlLuna."
+            "value" : "Este archivo no es una copia de seguridad de Divit."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier n’est pas une sauvegarde OwlLuna."
+            "value" : "Ce fichier n’est pas une sauvegarde Divit."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此文件不是 OwlLuna 备份。"
+            "value" : "此文件不是 Divit 备份。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此檔案不是 OwlLuna 備份。"
+            "value" : "此檔案不是 Divit 備份。"
           }
         }
       }
     },
-    "This file isn't an OwlLuna notebook file." : {
+    "This file isn't a Divit notebook file." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei ist keine OwlLuna-Notizbuchdatei."
+            "value" : "Diese Datei ist keine Divit-Notizbuchdatei."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este archivo no es un archivo de cuadernos de OwlLuna."
+            "value" : "Este archivo no es un archivo de cuadernos de Divit."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier n’est pas un fichier de carnets OwlLuna."
+            "value" : "Ce fichier n’est pas un fichier de carnets Divit."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此文件不是 OwlLuna 笔记本文件。"
+            "value" : "此文件不是 Divit 笔记本文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此檔案不是 OwlLuna 筆記本檔案。"
+            "value" : "此檔案不是 Divit 筆記本檔案。"
           }
         }
       }
     },
-    "This file was made by a newer version of OwlLuna. Update the app, then import it." : {
+    "This file was made by a newer version of Divit. Update the app, then import it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei wurde mit einer neueren Version von OwlLuna erstellt. Aktualisiere die App und importiere sie dann."
+            "value" : "Diese Datei wurde mit einer neueren Version von Divit erstellt. Aktualisiere die App und importiere sie dann."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este archivo se creó con una versión más reciente de OwlLuna. Actualiza la app y luego impórtalo."
+            "value" : "Este archivo se creó con una versión más reciente de Divit. Actualiza la app y luego impórtalo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier a été créé avec une version plus récente de OwlLuna. Mettez l’app à jour, puis importez-le."
+            "value" : "Ce fichier a été créé avec une version plus récente de Divit. Mettez l’app à jour, puis importez-le."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此文件由较新版本的 OwlLuna 制作。请更新 App 后再导入。"
+            "value" : "此文件由较新版本的 Divit 制作。请更新 App 后再导入。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此檔案是由較新版本的 OwlLuna 製作的。請更新 App，然後再匯入。"
+            "value" : "此檔案是由較新版本的 Divit 製作的。請更新 App，然後再匯入。"
           }
         }
       }
@@ -59629,7 +59635,7 @@
         }
       }
     },
-    "This iPad can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is." : {
+    "This iPad can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is." : {
       "localizations" : {
         "de" : {
           "variations" : {
@@ -59637,31 +59643,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dieses iPad kann %@ nicht auf dem Gerät transkribieren. OwlLuna sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
+                  "value" : "Dieses iPad kann %@ nicht auf dem Gerät transkribieren. Divit sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dieses iPad kann %@ nicht auf dem Gerät transkribieren. OwlLuna sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
+                  "value" : "Dieses iPad kann %@ nicht auf dem Gerät transkribieren. Divit sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dieses iPhone kann %@ nicht auf dem Gerät transkribieren. OwlLuna sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
+                  "value" : "Dieses iPhone kann %@ nicht auf dem Gerät transkribieren. Divit sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dieser Mac kann %@ nicht auf dem Gerät transkribieren. OwlLuna sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
+                  "value" : "Dieser Mac kann %@ nicht auf dem Gerät transkribieren. Divit sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Dieses iPad kann %@ nicht auf dem Gerät transkribieren. OwlLuna sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
+                  "value" : "Dieses iPad kann %@ nicht auf dem Gerät transkribieren. Divit sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
                 }
               }
             }
@@ -59673,31 +59679,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This iPad can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is."
+                  "value" : "This iPad can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This iPad can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is."
+                  "value" : "This iPad can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This iPhone can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is."
+                  "value" : "This iPhone can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This Mac can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is."
+                  "value" : "This Mac can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "This iPad can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is."
+                  "value" : "This iPad can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is."
                 }
               }
             }
@@ -59709,31 +59715,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Este iPad no puede transcribir %@ en el dispositivo. OwlLuna nunca envía una grabación fuera para transcribirla, así que se dejó como está."
+                  "value" : "Este iPad no puede transcribir %@ en el dispositivo. Divit nunca envía una grabación fuera para transcribirla, así que se dejó como está."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Este iPad no puede transcribir %@ en el dispositivo. OwlLuna nunca envía una grabación fuera para transcribirla, así que se dejó como está."
+                  "value" : "Este iPad no puede transcribir %@ en el dispositivo. Divit nunca envía una grabación fuera para transcribirla, así que se dejó como está."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Este iPhone no puede transcribir %@ en el dispositivo. OwlLuna nunca envía una grabación fuera para transcribirla, así que se dejó como está."
+                  "value" : "Este iPhone no puede transcribir %@ en el dispositivo. Divit nunca envía una grabación fuera para transcribirla, así que se dejó como está."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Este Mac no puede transcribir %@ en el dispositivo. OwlLuna nunca envía una grabación fuera para transcribirla, así que se dejó como está."
+                  "value" : "Este Mac no puede transcribir %@ en el dispositivo. Divit nunca envía una grabación fuera para transcribirla, así que se dejó como está."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Este iPad no puede transcribir %@ en el dispositivo. OwlLuna nunca envía una grabación fuera para transcribirla, así que se dejó como está."
+                  "value" : "Este iPad no puede transcribir %@ en el dispositivo. Divit nunca envía una grabación fuera para transcribirla, así que se dejó como está."
                 }
               }
             }
@@ -59745,31 +59751,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Cet iPad ne peut pas transcrire %@ sur l’appareil. OwlLuna n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
+                  "value" : "Cet iPad ne peut pas transcrire %@ sur l’appareil. Divit n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Cet iPad ne peut pas transcrire %@ sur l’appareil. OwlLuna n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
+                  "value" : "Cet iPad ne peut pas transcrire %@ sur l’appareil. Divit n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Cet iPhone ne peut pas transcrire %@ sur l’appareil. OwlLuna n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
+                  "value" : "Cet iPhone ne peut pas transcrire %@ sur l’appareil. Divit n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Ce Mac ne peut pas transcrire %@ sur l’appareil. OwlLuna n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
+                  "value" : "Ce Mac ne peut pas transcrire %@ sur l’appareil. Divit n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Cet iPad ne peut pas transcrire %@ sur l’appareil. OwlLuna n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
+                  "value" : "Cet iPad ne peut pas transcrire %@ sur l’appareil. Divit n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
                 }
               }
             }
@@ -59781,31 +59787,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "此 iPad 无法在本机转写%@。OwlLuna 从不将录音发送到别处转写，因此该录音保持原样。"
+                  "value" : "此 iPad 无法在本机转写%@。Divit 从不将录音发送到别处转写，因此该录音保持原样。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "此 iPad 无法在本机转写%@。OwlLuna 从不将录音发送到别处转写，因此该录音保持原样。"
+                  "value" : "此 iPad 无法在本机转写%@。Divit 从不将录音发送到别处转写，因此该录音保持原样。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "此 iPhone 无法在本机转写%@。OwlLuna 从不将录音发送到别处转写，因此该录音保持原样。"
+                  "value" : "此 iPhone 无法在本机转写%@。Divit 从不将录音发送到别处转写，因此该录音保持原样。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "此 Mac 无法在本机转写%@。OwlLuna 从不将录音发送到别处转写，因此该录音保持原样。"
+                  "value" : "此 Mac 无法在本机转写%@。Divit 从不将录音发送到别处转写，因此该录音保持原样。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "此 iPad 无法在本机转写%@。OwlLuna 从不将录音发送到别处转写，因此该录音保持原样。"
+                  "value" : "此 iPad 无法在本机转写%@。Divit 从不将录音发送到别处转写，因此该录音保持原样。"
                 }
               }
             }
@@ -59817,31 +59823,31 @@
               "applevision" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "這部 iPad 無法在裝置上轉錄%@。OwlLuna 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
+                  "value" : "這部 iPad 無法在裝置上轉錄%@。Divit 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
                 }
               },
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "這部 iPad 無法在裝置上轉錄%@。OwlLuna 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
+                  "value" : "這部 iPad 無法在裝置上轉錄%@。Divit 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
                 }
               },
               "iphone" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "這部 iPhone 無法在裝置上轉錄%@。OwlLuna 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
+                  "value" : "這部 iPhone 無法在裝置上轉錄%@。Divit 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
                 }
               },
               "mac" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "這部 Mac 無法在裝置上轉錄%@。OwlLuna 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
+                  "value" : "這部 Mac 無法在裝置上轉錄%@。Divit 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "這部 iPad 無法在裝置上轉錄%@。OwlLuna 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
+                  "value" : "這部 iPad 無法在裝置上轉錄%@。Divit 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
                 }
               }
             }
@@ -60425,36 +60431,36 @@
         }
       }
     },
-    "This Mac can't transcribe %@ on the device. OwlLuna never sends a recording away to be transcribed, so it was left as it is." : {
+    "This Mac can't transcribe %@ on the device. Divit never sends a recording away to be transcribed, so it was left as it is." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieser Mac kann %@ nicht auf dem Gerät transkribieren. OwlLuna sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
+            "value" : "Dieser Mac kann %@ nicht auf dem Gerät transkribieren. Divit sendet eine Aufnahme nie zum Transkribieren weg, daher wurde sie unverändert gelassen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este Mac no puede transcribir %@ en el dispositivo. OwlLuna nunca envía una grabación fuera para transcribirla, así que se dejó como está."
+            "value" : "Este Mac no puede transcribir %@ en el dispositivo. Divit nunca envía una grabación fuera para transcribirla, así que se dejó como está."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce Mac ne peut pas transcrire %@ sur l’appareil. OwlLuna n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
+            "value" : "Ce Mac ne peut pas transcrire %@ sur l’appareil. Divit n’envoie jamais un enregistrement ailleurs pour le transcrire ; il a donc été laissé tel quel."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 Mac 无法在本机转写%@。OwlLuna 从不将录音发送到别处转写，因此该录音保持原样。"
+            "value" : "此 Mac 无法在本机转写%@。Divit 从不将录音发送到别处转写，因此该录音保持原样。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這部 Mac 無法在裝置上轉錄%@。OwlLuna 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
+            "value" : "這部 Mac 無法在裝置上轉錄%@。Divit 從不會將錄音傳出去轉錄，因此錄音維持原樣。"
           }
         }
       }
@@ -60697,70 +60703,70 @@
         }
       }
     },
-    "This notebook was saved by a newer version of OwlLuna and can't be changed here." : {
+    "This notebook was saved by a newer version of Divit and can't be changed here." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Notizbuch wurde mit einer neueren Version von OwlLuna gesichert und kann hier nicht geändert werden."
+            "value" : "Dieses Notizbuch wurde mit einer neueren Version von Divit gesichert und kann hier nicht geändert werden."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este cuaderno se guardó con una versión más reciente de OwlLuna y no se puede modificar aquí."
+            "value" : "Este cuaderno se guardó con una versión más reciente de Divit y no se puede modificar aquí."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce carnet a été enregistré avec une version plus récente de OwlLuna et ne peut pas être modifié ici."
+            "value" : "Ce carnet a été enregistré avec une version plus récente de Divit et ne peut pas être modifié ici."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这本笔记本由较新版本的 OwlLuna 保存，无法在这里更改。"
+            "value" : "这本笔记本由较新版本的 Divit 保存，无法在这里更改。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這本筆記本是由較新版本的 OwlLuna 儲存的，無法在此更改。"
+            "value" : "這本筆記本是由較新版本的 Divit 儲存的，無法在此更改。"
           }
         }
       }
     },
-    "This notebook was saved by a newer version of OwlLuna, so it opens read-only." : {
+    "This notebook was saved by a newer version of Divit, so it opens read-only." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Notizbuch wurde mit einer neueren Version von OwlLuna gesichert und wird daher schreibgeschützt geöffnet."
+            "value" : "Dieses Notizbuch wurde mit einer neueren Version von Divit gesichert und wird daher schreibgeschützt geöffnet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este cuaderno se guardó con una versión más reciente de OwlLuna, así que se abre en modo de solo lectura."
+            "value" : "Este cuaderno se guardó con una versión más reciente de Divit, así que se abre en modo de solo lectura."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce carnet a été enregistré avec une version plus récente de OwlLuna : il s’ouvre en lecture seule."
+            "value" : "Ce carnet a été enregistré avec une version plus récente de Divit : il s’ouvre en lecture seule."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这本笔记本由较新版本的 OwlLuna 保存，因此会以只读方式打开。"
+            "value" : "这本笔记本由较新版本的 Divit 保存，因此会以只读方式打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這本筆記本是由較新版本的 OwlLuna 儲存的，因此會以唯讀方式打開。"
+            "value" : "這本筆記本是由較新版本的 Divit 儲存的，因此會以唯讀方式打開。"
           }
         }
       }
@@ -64092,36 +64098,36 @@
         }
       }
     },
-    "Turn on Camera for OwlLuna in Settings to take photos for your pages." : {
+    "Turn on Camera for Divit in Settings to take photos for your pages." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktiviere in den Einstellungen „Kamera“ für OwlLuna, um Fotos für deine Seiten aufzunehmen."
+            "value" : "Aktiviere in den Einstellungen „Kamera“ für Divit, um Fotos für deine Seiten aufzunehmen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa la cámara para OwlLuna en Ajustes para hacer fotos para tus páginas."
+            "value" : "Activa la cámara para Divit en Ajustes para hacer fotos para tus páginas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez l’appareil photo pour OwlLuna dans Réglages pour prendre des photos pour vos pages."
+            "value" : "Activez l’appareil photo pour Divit dans Réglages pour prendre des photos pour vos pages."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中为 OwlLuna 打开“相机”，以便为页面拍照。"
+            "value" : "请在“设置”中为 Divit 打开“相机”，以便为页面拍照。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在「設定」中為 OwlLuna 開啟「相機」，以便為頁面拍照。"
+            "value" : "請在「設定」中為 Divit 開啟「相機」，以便為頁面拍照。"
           }
         }
       }

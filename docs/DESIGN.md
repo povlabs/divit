@@ -159,7 +159,7 @@ A brown owl in round black glasses on a red pencil, in front of a full moon. Fla
 - three index cards under a STUDY stamp, on yellow
 - VOL. 01, on Board
 - a ticker of WRITE, SKETCH and STUDY, on Tomato
-- the wordmark on an ink slab, OWL in paper and LUNA in yellow.
+- the wordmark on an ink slab, all in paper.
 
 A landscape window has twelve rows, a portrait one fourteen with the owl across the top, and one twice as wide as tall stands the owl down its left side. At night only the Paper under the tiles and their outline (cream) change.
 
@@ -180,7 +180,7 @@ Every value is a pure function of one millisecond clock (`SplashClock`, `SplashB
 
 From 2.15 s, once the library is ready, each tile gets a paper plate under it, the library appears beneath at 1.05 scale and settles over 0.5 s, and the tiles peel off 26 ms apart, wordmark first and moon last, each to its nearest edge (0.27 to 0.32 s). If the library isn't ready, the splash holds with its loops running.
 
-`LaunchOverlay` (`App/LaunchOverlay.swift`) moves the clock on by at most 50 ms a frame, so a busy main thread holds the splash rather than skipping it. It takes no touches and is one VoiceOver image, "OwlLuna"; the library stays hidden from VoiceOver until the hand-over.
+`LaunchOverlay` (`App/LaunchOverlay.swift`) moves the clock on by at most 50 ms a frame, so a busy main thread holds the splash rather than skipping it. It takes no touches and is one VoiceOver image, "Divit"; the library stays hidden from VoiceOver until the hand-over.
 
 Nothing is shown from under the splash (`LaunchCurtain`). A link or shortcut that arrives mid-splash sends the tiles off once the library is ready, and runs when the last has gone. Tiles sent off early leave from where they are, ones not yet in never come, and in the first 60 ms the splash just ends.
 

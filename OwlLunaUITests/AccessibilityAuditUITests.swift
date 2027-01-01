@@ -242,7 +242,7 @@ final class AccessibilityAuditUITests: XCTestCase {
                                   "Stop Using Daily Journal", "About", "Sync with iCloud", "iCloud isn't available", "Sync Now",
                                   "Back Up Library", "Restore from a Backup", "Straighten Shapes", "Print Today's Events",
                                   "Find Notebooks in Spotlight", "Notebooks can be found", "Touch and hold a notebook", "A backup is one file",
-                                  "Report a Problem or Request a Feature", "OwlLuna is free and open source"],
+                                  "Report a Problem or Request a Feature", "No ads, no subscriptions, no tracking"],
                        scroll: { app.scrollSettings() })
         app.buttons["Done"].firstMatch.tap()
 
