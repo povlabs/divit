@@ -21,7 +21,7 @@ Evidence:
 
 - Console: pick the iPad, Start, and search `subsystem:com.povlabs.Divit category:<name>` with the category a check names. The app only logs errors, plus two sync notices. For iCloud itself, also stream `bird` and `cloudd`.
 - Instruments: os_signpost shows Launch, Open to first ink, Save, Thumbnail, OCR page, Export and Cover render.
-- sysdiagnose: hold both volume buttons and the top button for a second. Ten minutes later it is in Settings › Privacy & Security › Analytics & Improvements › Analytics Data, beside `OwlLuna-…` crash logs and `JetsamEvent-…` memory kills. For sync, install Apple's iCloud logging profile first (developer.apple.com/bug-reporting/profiles-and-logs).
+- sysdiagnose: hold both volume buttons and the top button for a second. Ten minutes later it is in Settings › Privacy & Security › Analytics & Improvements › Analytics Data, beside `Divit-…` crash logs and `JetsamEvent-…` memory kills. For sync, install Apple's iCloud logging profile first (developer.apple.com/bug-reporting/profiles-and-logs).
 - Xcode builds only: Window › Devices and Simulators › Divit › ⋯ › Download Container. `AppData/Library/Application Support/` holds `sync-state.json`, `expired-trash.json`, `Library/`, `Arriving/` and `Deleting/`.
 
 Fixtures, Debug only (Edit Scheme › Run › Arguments): `-seedLibrary N`, `-seedLongPDF` (300 pages), `-seedReplay`, `-seedHandwriting`, `-seedStudy`. Seeds only fill an empty library, and without `-storageRoot <name> -resetStorage` that is the real one, which syncs: answer Not Now to the iCloud question, or use an iPad outside the sync sitting. Settings › Backup › Back Up Library… carries a seeded library to a TestFlight iPad.
@@ -31,7 +31,7 @@ Heavy stand-in, any build: write a full page on the default paper, about 150 str
 The exact heavy fixture (100 pages of 500 strokes) only exists as a unit test. Run it on the iPad:
 
 ```bash
-TEST_RUNNER_OWLLUNA_PERF=1 xcodebuild test -project OwlLuna.xcodeproj -scheme OwlLuna -destination 'platform=iOS,name=<your iPad name>' -only-testing:OwlLunaTests/PerformanceBaselineTests/testV2MemoryScrollingHeavyInk
+TEST_RUNNER_DIVIT_PERF=1 xcodebuild test -project Divit.xcodeproj -scheme Divit -destination 'platform=iOS,name=<your iPad name>' -only-testing:DivitTests/PerformanceBaselineTests/testV2MemoryScrollingHeavyInk
 ```
 
 It prints two `PERF v2 memory` lines. Swap in `testV2StrokeEndHeavyNotebook`, `testV2OpenHeavy` or `testV2PageOperationsHeavy` for the other heavy timings.
@@ -133,7 +133,7 @@ Expect: it leaves A's Recently Deleted, stays in B's, and never comes back to A.
 
 ### Sync 12. A folder list that can't be read (optional, needs a Mac)
 
-On a Mac with the test account, copy `~/Library/Mobile Documents/iCloud~com~owais~OwlLuna/Sync/folders.json` aside and replace its contents with `not json`. Two minutes later, Sync A. Then tap the plate › Replace, confirm, and Sync A, then B.
+On a Mac with the test account, copy `~/Library/Mobile Documents/iCloud~com~povlabs~Divit/Sync/folders.json` aside and replace its contents with `not json`. Two minutes later, Sync A. Then tap the plate › Replace, confirm, and Sync A, then B.
 
 Expect: "Folders aren't syncing", with folders untouched and notebooks still syncing until you choose Replace. Then the plate clears and both keep all their folders.
 

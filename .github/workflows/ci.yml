@@ -88,8 +88,8 @@ jobs:
           set -o pipefail
           xcodebuild -version
           xcodebuild build-for-testing \
-            -project OwlLuna.xcodeproj \
-            -scheme OwlLuna \
+            -project Divit.xcodeproj \
+            -scheme Divit \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             -showBuildTimingSummary \
@@ -171,14 +171,14 @@ jobs:
         if: matrix.units
         timeout-minutes: 30
         run: |
-          python3 .github/scripts/run-tests.py Unit --shard ${{ matrix.units }} --select "-only-testing:OwlLunaTests" -- \
+          python3 .github/scripts/run-tests.py Unit --shard ${{ matrix.units }} --select "-only-testing:DivitTests" -- \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 600
 
       - name: UI smoke test
         if: ${{ !cancelled() && steps.ready.outcome == 'success' && matrix.smoke }}
         timeout-minutes: 20
         run: |
-          python3 .github/scripts/run-tests.py Smoke --beautify --select "-only-testing:OwlLunaUITests/SliceUITests/testVerticalSlice" -- \
+          python3 .github/scripts/run-tests.py Smoke --beautify --select "-only-testing:DivitUITests/SliceUITests/testVerticalSlice" -- \
             -retry-tests-on-failure -test-iterations 2 \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 600
 
@@ -210,8 +210,8 @@ jobs:
           set -o pipefail
           xcodebuild -version
           xcodebuild build \
-            -project OwlLuna.xcodeproj \
-            -scheme OwlLuna \
+            -project Divit.xcodeproj \
+            -scheme Divit \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
@@ -274,34 +274,34 @@ jobs:
           - part: audits-light
             device: ipad
             runs: |
-              -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditLight
-              -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditLightIncreaseContrast
-              -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditLargeText
+              -only-testing:DivitUITests/AccessibilityAuditUITests/testAuditLight
+              -only-testing:DivitUITests/AccessibilityAuditUITests/testAuditLightIncreaseContrast
+              -only-testing:DivitUITests/AccessibilityAuditUITests/testAuditLargeText
             allowance: 2700
             appearance: light
           - part: ui-1
             device: ipad
             shard: 1/3
-            runs: -only-testing:OwlLunaUITests -skip-testing:OwlLunaUITests/AccessibilityAuditUITests
+            runs: -only-testing:DivitUITests -skip-testing:DivitUITests/AccessibilityAuditUITests
             allowance: 900
             appearance: light
           - part: ui-2
             device: ipad
             shard: 2/3
-            runs: -only-testing:OwlLunaUITests -skip-testing:OwlLunaUITests/AccessibilityAuditUITests
+            runs: -only-testing:DivitUITests -skip-testing:DivitUITests/AccessibilityAuditUITests
             allowance: 900
             appearance: light
           - part: ui-3
             device: ipad
             shard: 3/3
-            runs: -only-testing:OwlLunaUITests -skip-testing:OwlLunaUITests/AccessibilityAuditUITests
+            runs: -only-testing:DivitUITests -skip-testing:DivitUITests/AccessibilityAuditUITests
             allowance: 900
             appearance: light
           - part: audits-dark
             device: ipad
             runs: |
-              -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditDark
-              -only-testing:OwlLunaUITests/AccessibilityAuditUITests/testAuditDarkIncreaseContrast
+              -only-testing:DivitUITests/AccessibilityAuditUITests/testAuditDark
+              -only-testing:DivitUITests/AccessibilityAuditUITests/testAuditDarkIncreaseContrast
             allowance: 2700
             appearance: dark
     steps:

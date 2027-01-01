@@ -3,7 +3,7 @@ DEVELOPMENT_TEAM =
 BUNDLE_ID_PREFIX = com.povlabs
 APP_GROUP = group.$(BUNDLE_ID_PREFIX).Divit
 ICLOUD_CONTAINER = iCloud.$(BUNDLE_ID_PREFIX).Divit
-APP_ENTITLEMENTS = Config/OwlLuna-iCloud.entitlements
-MAC_APP_ENTITLEMENTS = Config/OwlLuna-iCloud-Mac.entitlements
+APP_ENTITLEMENTS = Config/Divit-iCloud.entitlements
+MAC_APP_ENTITLEMENTS = Config/Divit-iCloud-Mac.entitlements
 
 #include? "Signing.local.xcconfig"

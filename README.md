@@ -2,7 +2,7 @@
 
 A handwritten notes app for iPad and Apple Pencil. iPhone and Mac are off for now ([#21](https://github.com/povlabs/divit/issues/21)).
 
-Divit is a fork of [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan. Folders, targets and types in the code still say OwlLuna, so fixes from there are easy to bring in.
+Divit is a fork of [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan. Code from there says `OwlLuna` where ours says `Divit`, in folder, file and type names.
 
 ## Build
 
@@ -15,7 +15,7 @@ You need Xcode 27 or later. The app runs on iPadOS 18 or later.
    ```
 
 2. Put your Apple team ID in that file. To sign with your own account, also set a bundle ID prefix you own. A free account can't sign iCloud: uncomment the two entitlement lines and sync shows as unavailable.
-3. Open `OwlLuna.xcodeproj`, pick your iPad and run.
+3. Open `Divit.xcodeproj`, pick your iPad and run.
 
 Only the Apple Pencil draws at first. **⋯ › Draw With › Pencil and Finger** lets a finger draw too.
 
@@ -28,7 +28,7 @@ The full suite, with the UI tests and the accessibility audits, runs every Satur
 ## Architecture
 
 ```
-OwlLuna/
+Divit/
 ├── App/          Entry point, launch, shortcuts, test-only seeds and probes
 ├── Launch/       The launch splash
 ├── Models/       Manifest types, pages, covers, paper, tools
@@ -41,7 +41,7 @@ OwlLuna/
 ├── Services/     Export, backup, iCloud sync, recognition, scanning, locks, Spotlight
 ├── Settings/     Settings and acknowledgements
 └── Resources/    Fonts and licences, privacy manifest, string catalogs
-OwlLunaWidgets/   Widgets and Control Center buttons
+DivitWidgets/     Widgets and Control Center buttons
 Shared/           Code shared by the app and the widgets
 ```
 

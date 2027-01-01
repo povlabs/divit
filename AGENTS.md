@@ -1,13 +1,13 @@
 # Divit
 
-Divit is a handwritten notes app for iPad. iPhone and Mac are off for now ([#21](https://github.com/povlabs/divit/issues/21)): keep their code, but don't build new work for them. It is based on [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan (MIT), and internal names still say OwlLuna.
+Divit is a handwritten notes app for iPad. iPhone and Mac are off for now ([#21](https://github.com/povlabs/divit/issues/21)): keep their code, but don't build new work for them. It is based on [OwlLuna](https://github.com/owaisazmal/OwlLuna) by Owais Khan (MIT).
 
 ## Parts
 
-- `OwlLuna/`: the app. The folder list is in [README.md](README.md#architecture).
-- `OwlLunaWidgets/`: widgets and Control Center buttons.
+- `Divit/`: the app. The folder list is in [README.md](README.md#architecture).
+- `DivitWidgets/`: widgets and Control Center buttons.
 - `Shared/`: code the app and the widgets share.
-- `OwlLunaTests/`, `OwlLunaUITests/`: unit tests and UI tests.
+- `DivitTests/`, `DivitUITests/`: unit tests and UI tests.
 - `Config/`: signing, Info.plist files and entitlements.
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the editor or storage works, and [docs/DESIGN.md](docs/DESIGN.md) before you change the look.
@@ -21,7 +21,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the edit
 
 ## Rules
 
-- Keep the internal names (`OwlLuna` folders, targets and types), so fixes from upstream still merge easily. Change only what users see and the identifiers Divit ships with.
+- Everything is named Divit. `OwlLuna` stays only in the credit, in `LICENSE-OwlLuna`, and where the app opens OwlLuna's files. A fix taken from upstream needs its paths and names changed from `OwlLuna` to `Divit`.
 - Divit's own work is all rights reserved (`LICENSE`). OwlLuna's parts stay MIT. Never change `LICENSE-OwlLuna`, and ship its text with the app.
 - The repo is public. Never commit keys, tokens or signing files. Personal signing settings go in `Config/Signing.local.xcconfig`, which Git ignores.
 - Never push to `upstream`.

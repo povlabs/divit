@@ -7,5 +7,5 @@ BUNDLE_ID_PREFIX = com.example
 // ICLOUD_CONTAINER = iCloud.com.example.Divit
 
 // A free developer account can't sign iCloud. Sign without it, and Settings says sync is unavailable.
-// APP_ENTITLEMENTS = Config/OwlLuna.entitlements
-// MAC_APP_ENTITLEMENTS = Config/OwlLuna-Mac.entitlements
+// APP_ENTITLEMENTS = Config/Divit.entitlements
+// MAC_APP_ENTITLEMENTS = Config/Divit-Mac.entitlements

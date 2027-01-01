@@ -1,4 +1,4 @@
-# OwlLuna design notes
+# Divit design notes
 
 The look is Clothbound: the library is a shelf of cloth-bound notebooks, and the editor a quiet, warm desk round the page. Print is a second cover style, taken from riso printing. Of the other directions we tried, only Drafting Table's tabular numerals stayed.
 
@@ -14,7 +14,7 @@ The look is Clothbound: the library is a shelf of cloth-bound notebooks, and the
 
 ## Colour tokens
 
-Tokens live in `OwlLuna/Assets.xcassets` with light, dark and Increase Contrast variants. Use the asset symbols (`Color.paper`, `UIColor.ink`).
+Tokens live in `Divit/Assets.xcassets` with light, dark and Increase Contrast variants. Use the asset symbols (`Color.paper`, `UIColor.ink`).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -54,13 +54,13 @@ Riso inks (`RisoInk`): pink `#FF48B0`, yellow `#FFE800`, teal `#00838A`, blue `#
 
 ## Type
 
-- Fraunces (SIL OFL): library headings, empty states, cover labels, and text boxes set in it. Use `.displayFont(_:relativeTo:)` for headings and `.displayTextFont(_:relativeTo:)` for running text: `Font.custom` on `Fraunces-SemiBold` and `Fraunces-Regular`, so they scale with Dynamic Type, one weight heavier with Bold Text. Cover labels (`OwlLunaFonts.coverLabel`) are SOFT 50, WONK 1; typed text (`OwlLunaFonts.text`) is SOFT 0, WONK 0. Only the upright is bundled, so italic is a slant.
-- Bricolage Grotesque (SIL OFL): Print cover titles only, condensed ExtraBold (wdth 75, wght 800) through the axes (`OwlLunaFonts.printTitle`), since there's no named condensed instance.
+- Fraunces (SIL OFL): library headings, empty states, cover labels, and text boxes set in it. Use `.displayFont(_:relativeTo:)` for headings and `.displayTextFont(_:relativeTo:)` for running text: `Font.custom` on `Fraunces-SemiBold` and `Fraunces-Regular`, so they scale with Dynamic Type, one weight heavier with Bold Text. Cover labels (`DivitFonts.coverLabel`) are SOFT 50, WONK 1; typed text (`DivitFonts.text`) is SOFT 0, WONK 0. Only the upright is bundled, so italic is a slant.
+- Bricolage Grotesque (SIL OFL): Print cover titles only, condensed ExtraBold (wdth 75, wght 800) through the axes (`DivitFonts.printTitle`), since there's no named condensed instance.
 - STIX Two Math (SIL OFL, part of iOS and macOS, not bundled): formulas in text boxes, sized to the x-height of the box's typeface.
-- Archivo (SIL OFL): the launch splash only. Black (wght 900) at wdth 62 for the wordmark, volume number and stamp, wdth 95 for the ticker (`OwlLunaFonts.splashTitle`). Drawn as outlines (`SplashType`), so a line can be scaled to its tile and each letter moved alone.
+- Archivo (SIL OFL): the launch splash only. Black (wght 900) at wdth 62 for the wordmark, volume number and stamp, wdth 95 for the ticker (`DivitFonts.splashTitle`). Drawn as outlines (`SplashType`), so a line can be scaled to its tile and each letter moved alone.
 - SF Pro: all other UI. Metadata uses `.metaStyle()`: small caps, tracking, tabular digits.
 
-The fonts are bundled unmodified from google/fonts in `OwlLuna/Resources/Fonts`, beside their `OFL-*.txt`, and Settings › Acknowledgements shows each. `OwlLunaFonts.register()` registers them at launch with `CTFontManagerRegisterFontURLs`, because Xcode writes the Info.plist from build settings. No licence declares a Reserved Font Name, and we neither instance nor rename the fonts. Widgets don't bundle them and use the system serif.
+The fonts are bundled unmodified from google/fonts in `Divit/Resources/Fonts`, beside their `OFL-*.txt`, and Settings › Acknowledgements shows each. `DivitFonts.register()` registers them at launch with `CTFontManagerRegisterFontURLs`, because Xcode writes the Info.plist from build settings. No licence declares a Reserved Font Name, and we neither instance nor rename the fonts. Widgets don't bundle them and use the system serif.
 
 ## Spacing, shape, motion
 
@@ -80,12 +80,12 @@ In `Design/Surfaces.swift`. Boards never sit inside scrolling grids or lists, wh
 
 ## Controls
 
-- Buttons: `.owlLuna` is Ink on a board, or on a plate in a bar (`inBar: true`). `.owlLuna(.primary)` is cobalt cloth, for the one action that finishes a task: Done, Create, Save, Share. `.owlLuna(.destructive)` is tomato cloth, for stopping a recording and confirming a deletion. Anything else that deletes is a tomato icon or an Ink word, and asks first or can be undone.
+- Buttons: `.divit` is Ink on a board, or on a plate in a bar (`inBar: true`). `.divit(.primary)` is cobalt cloth, for the one action that finishes a task: Done, Create, Save, Share. `.divit(.destructive)` is tomato cloth, for stopping a recording and confirming a deletion. Anything else that deletes is a tomato icon or an Ink word, and asks first or can be undone.
 - Bar icons: `.barIcon` is a 44 pt Ink icon that presses into a small well. `BarGroup` rules a run of them onto one plate. `.plateIcon` is one icon on its own plate, and `.plateIcon(lifted: true)` stands it on a board over a page.
 - Bars: `.boardBackground()` drops the system glass from a toolbar item, and `.barGround(_:)` keeps a bar its ground colour under scrolling content. Bar controls stop growing at the largest standard text size and show the Large Content Viewer. A field or tabs that don't fit take a row under the bar, never the overflow menu.
-- Fields: `OwlLunaSearchField` in bars (Escape clears it, then leaves it); `.owlLunaField(focused:)`, a well, in sheets.
-- Tabs: `OwlLunaSegmentedPicker`, equal segments on a track with a board thumb that slides. The chosen label is Ink semibold, the rest TextSecondary.
-- Switches: `.toggleStyle(.owlLuna)`, the Slab. A 54 by 30 pt track and a square knob; on, the track is woven PrimaryCloth. VoiceOver and tests see an ordinary switch.
+- Fields: `DivitSearchField` in bars (Escape clears it, then leaves it); `.divitField(focused:)`, a well, in sheets.
+- Tabs: `DivitSegmentedPicker`, equal segments on a track with a board thumb that slides. The chosen label is Ink semibold, the rest TextSecondary.
+- Switches: `.toggleStyle(.divit)`, the Slab. A 54 by 30 pt track and a square knob; on, the track is woven PrimaryCloth. VoiceOver and tests see an ordinary switch.
 - Selection: `StitchedSelection`, a mustard dashed outline with a check, on covers and thumbnails. On the page, mustard dashes over an ink line, so it shows on any paper.
 - Tags: `TagChip`, a LabelCream paper label with a punched hole (`TagHole`), Mustard with a check when chosen, a dashed edge when only some notebooks carry it.
 
@@ -94,7 +94,7 @@ In `Design/Surfaces.swift`. Boards never sit inside scrolling grids or lists, wh
 Each was picked from a set of mocks and replaces the system piece.
 
 - Bookplate bar: the library bar, and the model for the rest. Ink-ruled plates with worded actions (Sort, Select) and one cloth button for the main action (New: tap to create, and a chevron cut off its end, or its foot in a vertical bar, that opens the menu; holding does too).
-- Card menus (`Design/Menus.swift`, presented by `Design/PanelPresenter.swift`): every menu and popover. A Surface plate under a woven cloth band that names it, rows ruled like an index card. Their icons grow with the text only as far as a bar's do, and the column for them grows too. Use `OwlLunaMenu`, `OwlLunaPicker(_:selection:)`, `MenuBreak()`, `.menuChosen(_:)` and `.panel(_:isPresented:)` (`adapts: true` becomes a sheet when narrow). Long-press menus use `.heldMenu(_:when:draggable:)`, with `draggable: true` where the view can also be dragged.
+- Card menus (`Design/Menus.swift`, presented by `Design/PanelPresenter.swift`): every menu and popover. A Surface plate under a woven cloth band that names it, rows ruled like an index card. Their icons grow with the text only as far as a bar's do, and the column for them grows too. Use `DivitMenu`, `DivitPicker(_:selection:)`, `MenuBreak()`, `.menuChosen(_:)` and `.panel(_:isPresented:)` (`adapts: true` becomes a sheet when narrow). Long-press menus use `.heldMenu(_:when:draggable:)`, with `draggable: true` where the view can also be dragged.
 - Stamp alerts (`.notice` in `Design/Notices.swift`): every alert and confirmation. A plate with a cloth edge down its leading side (tomato when something is destroyed), a flat Cancel and one cloth button. Write Cancel first and the main button last. A cancel-role button is its only way out. For errors use `.notice(_:message:)`, which takes one message or several and tells each in turn.
 - Ledger lists (`Ledger`, `.ledgerSwipe` in `Design/Ledger.swift`): lists in sheets. One ink-ruled plate per run of rows under a well band; a swipe uncovers cloth blocks.
 - Thread progress (`ThreadProgressStyle`): every `ProgressView` wears `.thread`, set in `appModels(_:)`, which the root and every sheet and cover are given. A thin well with a cobalt thread.
@@ -141,13 +141,13 @@ At night the cover boards dim about 10% and labels stay light; paper and ink nev
 
 ## App icon
 
-A handwritten "d" in one round stroke. Flat shapes, no outlines, glow or shadow: the system adds its own light. `Shared/OwlLunaArt.swift` draws it without UIKit or AppKit, so the icons, the Settings previews, the About mark and the splash share one source.
+A handwritten "d" in one round stroke. Flat shapes, no outlines, glow or shadow: the system adds its own light. `Shared/DivitArt.swift` draws it without UIKit or AppKit, so the icons, the Settings previews, the About mark and the splash share one source.
 
 - Six colours in Settings › App Icon: Mustard (the primary, `#F2B824` with a navy `#101B45` d), Cobalt, Tomato, Moss, Oxblood and Print. The alternates are in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`, checked by `AppIconTests`. The picker uses `IconPreview-*` tiles.
 - Light and Dark have a ground and no alpha; Dark is a pale d on a deep ground of the same colour. Tinted is a pale d on transparent, the same for all six, because the system tints by brightness.
 - The sets are PNGs, not Icon Composer files. Those look the same on the Home Screen and would add about 30 MB to the app, because Xcode also stores every look of each icon as a full-size picture.
-- To redraw: `swiftc -O Scripts/AppIcon/*.swift Shared/OwlLunaArt.swift -o .build/make-icon && .build/make-icon OwlLuna/Assets.xcassets .build`. It rewrites every icon set and the previews, which are committed and come out the same each time, and puts a sheet of every icon in `.build/icon-sheet.png`.
-- `OwlLunaMark` (`Design/OwlLunaMark.swift`) is the icon as a SwiftUI tile for Settings › About, drawn by `OwlLunaArt`: the primary icon, Light by day and Dark at night.
+- To redraw: `swiftc -O Scripts/AppIcon/*.swift Shared/DivitArt.swift -o .build/make-icon && .build/make-icon Divit/Assets.xcassets .build`. It rewrites every icon set and the previews, which are committed and come out the same each time, and puts a sheet of every icon in `.build/icon-sheet.png`.
+- `DivitMark` (`Design/DivitMark.swift`) is the icon as a SwiftUI tile for Settings › About, drawn by `DivitArt`: the primary icon, Light by day and Dark at night.
 
 ## Launch
 

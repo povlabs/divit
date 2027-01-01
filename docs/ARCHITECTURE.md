@@ -1,4 +1,4 @@
-# OwlLuna architecture
+# Divit architecture
 
 How the app is built and why. [DESIGN.md](DESIGN.md) covers the visual system and [DEVICE-CHECKS.md](DEVICE-CHECKS.md) lists what still needs a real iPad.
 
@@ -230,7 +230,7 @@ A PDF shared to the app, opened from Files or dropped on its icon arrives throug
 
 ## Locked notebooks
 
-The lock is a flag, not encryption: `library.locked` in the manifest and `isLocked` in the index. Locking stamps `library.changedAt.locked` instead of dating the notebook, so sync settles it as library state. `NotebookLock` asks with `LAContext` and keeps unlocked notebooks in memory only. The library asks before opening one, and `EditorScreen` lays `LockedNotebookView` over every other way in and whenever the scene isn't active, so pages never show in the app switcher. An editor on screen keeps its notebook open as it is locked (`owlLunaKeepOpen`) and locks it again when it goes, so a notebook without one must never be left unlocked. `-fakeUnlock` and its variants stand in for Face ID.
+The lock is a flag, not encryption: `library.locked` in the manifest and `isLocked` in the index. Locking stamps `library.changedAt.locked` instead of dating the notebook, so sync settles it as library state. `NotebookLock` asks with `LAContext` and keeps unlocked notebooks in memory only. The library asks before opening one, and `EditorScreen` lays `LockedNotebookView` over every other way in and whenever the scene isn't active, so pages never show in the app switcher. An editor on screen keeps its notebook open as it is locked (`divitKeepOpen`) and locks it again when it goes, so a notebook without one must never be left unlocked. `-fakeUnlock` and its variants stand in for Face ID.
 
 ## Today's events
 
@@ -256,7 +256,7 @@ With Even Colour on, every picture of a page made outside the canvas draws highl
 
 ## Widgets and shortcuts
 
-Widget links (`divit://today`, `quicknote`, `continue`, `notebook/<id>`) and App Intents (`AppActions.swift`) become an `AppAction`, which the front window's `LibraryRootView` carries out after asking an open editor to save and close (`owlLunaCloseEditor`). Control Center intents live in `Shared/` so both targets build them, and only leave the request in the App Group's defaults (`ControlRelay`) for the app to pick up.
+Widget links (`divit://today`, `quicknote`, `continue`, `notebook/<id>`) and App Intents (`AppActions.swift`) become an `AppAction`, which the front window's `LibraryRootView` carries out after asking an open editor to save and close (`divitCloseEditor`). Control Center intents live in `Shared/` so both targets build them, and only leave the request in the App Group's defaults (`ControlRelay`) for the app to pick up.
 
 `SpotlightIndexer` sends only notebooks that changed, going by a stamp file in the caches folder; if iPadOS clears that file, the whole Spotlight domain is rebuilt. An update cancelled for a later one stops and leaves the rest to it, as a cover made for a cancelled task can come back empty. `WidgetBridge` writes a `WidgetSnapshot` into the App Group container. UI-test libraries (`-storageRoot`) never reach either.
 
@@ -318,7 +318,7 @@ Saves are debounced by 1.2 s but always start within 5 s of the first unsaved ed
 
 `AppModel.start` runs once and later callers wait for it. It adopts `.scribe` packages, sweeps `Deleting/`, refreshes the index and loads shelves, history and flashcards, then sets `phase` to `.ready`.
 
-`LaunchAnimation.isEnabled` is false under tests, with `-storageRoot` or `-skipLaunchAnimation`, and for any scene but the first. The splash is also skipped when the launch is about to open something (`OwlLunaRoot.opensSomething`). Otherwise `LaunchOverlay` plays the splash over the hidden library ([DESIGN.md › Launch](DESIGN.md#launch) has the choreography), and `LaunchCurtain` holds whatever the library would present meanwhile. `BentoSplash` keeps no state and draws whatever a `SplashClock` says, so `BentoSplashTests` can check any frame without waiting.
+`LaunchAnimation.isEnabled` is false under tests, with `-storageRoot` or `-skipLaunchAnimation`, and for any scene but the first. The splash is also skipped when the launch is about to open something (`DivitRoot.opensSomething`). Otherwise `LaunchOverlay` plays the splash over the hidden library ([DESIGN.md › Launch](DESIGN.md#launch) has the choreography), and `LaunchCurtain` holds whatever the library would present meanwhile. `BentoSplash` keeps no state and draws whatever a `SplashClock` says, so `BentoSplashTests` can check any frame without waiting.
 
 ## Storage v2
 
@@ -369,7 +369,7 @@ SwiftData holds the index (`LibraryIndexSchemaV6`): notebook records, folders, a
 
 The tests use a plain folder standing in for iCloud: `SyncTests` plays two devices against it, and `SyncUITests` launches the app twice with two storage roots and `-cloudFolder`. The main paths have also run on real iCloud with two iPads on one Apple Account; [DEVICE-CHECKS.md](DEVICE-CHECKS.md#icloud-sync) says which.
 
-The app always works in `Application Support/Library`. `LibrarySync` copies whole notebooks between it and a `Sync` folder in the app's iCloud container, so the editor never reads a file iCloud hasn't downloaded and turning sync off changes nothing locally. The app is signed with `Config/OwlLuna-iCloud.entitlements`; `Config/OwlLuna.entitlements` drops iCloud for teams that can't sign it. `Config/Info.plist` exports `.owlluna` as a package type, so the system treats a notebook folder as one document.
+The app always works in `Application Support/Library`. `LibrarySync` copies whole notebooks between it and a `Sync` folder in the app's iCloud container, so the editor never reads a file iCloud hasn't downloaded and turning sync off changes nothing locally. The app is signed with `Config/Divit-iCloud.entitlements`; `Config/Divit.entitlements` drops iCloud for teams that can't sign it. `Config/Info.plist` exports `.divit` as a package type, so the system treats a notebook folder as one document.
 
 #### Deciding what to copy
 
@@ -413,7 +413,7 @@ A pass lists the notebooks it left alone as `open`, `arriving`, `failed` (each a
 
 #### Known gaps
 
-Two devices writing in one open notebook within the seconds iCloud takes to carry a change can both send theirs before either sees the other's. iCloud then keeps the later of each file, and a device whose pages and manifest don't match waits for the notebook until one of them writes in it again. A device on an older build ignores what a marker says and goes by the older delete rule. Whether iCloud downloads and evicts single files inside a `.owlluna` package, rather than the package as one item, has only been assumed; Sync 14 in [DEVICE-CHECKS.md](DEVICE-CHECKS.md#icloud-sync) checks it. A package without a manifest that no device has a copy of is still waited on. Deleting a notebook for good, or duplicating it, isn't held back while a pass has it in hand, and a delete made during that notebook's pull is undone by the pull.
+Two devices writing in one open notebook within the seconds iCloud takes to carry a change can both send theirs before either sees the other's. iCloud then keeps the later of each file, and a device whose pages and manifest don't match waits for the notebook until one of them writes in it again. A device on an older build ignores what a marker says and goes by the older delete rule. Whether iCloud downloads and evicts single files inside a `.divit` package, rather than the package as one item, has only been assumed; Sync 14 in [DEVICE-CHECKS.md](DEVICE-CHECKS.md#icloud-sync) checks it. A package without a manifest that no device has a copy of is still waited on. Deleting a notebook for good, or duplicating it, isn't held back while a pass has it in hand, and a delete made during that notebook's pull is undone by the pull.
 
 ### v1 notebooks
 
@@ -435,7 +435,7 @@ Every cache is bounded: LRUs of 6 PDF documents, 12 page images and 120 thumbnai
 
 ## v1 and v2, before and after
 
-Same run for both columns, on the "OwlLuna Bench" iPad Pro 11-inch (M5) simulator, iOS 27.0, Debug build, M4 Mac mini at load average 3 to 4. Timings are medians from `OwlLunaTests/PerformanceBaselineTests` (`OWLLUNA_PERF=1`); the v1 column was measured before v1 was removed in M6.
+Same run for both columns, on the "Divit Bench" iPad Pro 11-inch (M5) simulator, iOS 27.0, Debug build, M4 Mac mini at load average 3 to 4. Timings are medians from `DivitTests/PerformanceBaselineTests` (`DIVIT_PERF=1`); the v1 column was measured before v1 was removed in M6.
 
 | Measure | v1 | v2 | Target |
 |---|---|---|---|
@@ -468,7 +468,7 @@ VoiceOver presses a `Button` past its `PrimitiveButtonStyle`. So the styles that
 
 ## Languages
 
-Every string goes through `String(localized:)`, a SwiftUI text literal or a `LocalizedStringResource`, into a string catalog: `OwlLuna/Resources/Localizable.xcstrings`, `InfoPlist.xcstrings`, `AppShortcuts.xcstrings` and `OwlLunaWidgets/Localizable.xcstrings`. English is the source language; Spanish, French and German are filled in. Values stored in a notebook are raw values, never translated text. A count is one string with plural variations, never a "1 page" string chosen in code, and `PluralTests` fails if one comes back. `LocalizationUITests` launches the app in each language.
+Every string goes through `String(localized:)`, a SwiftUI text literal or a `LocalizedStringResource`, into a string catalog: `Divit/Resources/Localizable.xcstrings`, `InfoPlist.xcstrings`, `AppShortcuts.xcstrings` and `DivitWidgets/Localizable.xcstrings`. English is the source language; Spanish, French and German are filled in. Values stored in a notebook are raw values, never translated text. A count is one string with plural variations, never a "1 page" string chosen in code, and `PluralTests` fails if one comes back. `LocalizationUITests` launches the app in each language.
 
 ## Known limits
 
