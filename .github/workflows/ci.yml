@@ -16,7 +16,7 @@ on:
       - '.github/workflows/lint.yml'
       - '.github/actionlint.yaml'
       - 'Scripts/**'
-      - 'LICENSE'
+      - 'LICENSE*'
   pull_request:
     paths-ignore:
       - '**.md'
@@ -30,7 +30,7 @@ on:
       - '.github/workflows/lint.yml'
       - '.github/actionlint.yaml'
       - 'Scripts/**'
-      - 'LICENSE'
+      - 'LICENSE*'
   schedule:
     - cron: '30 11 * * *'
   workflow_dispatch:

@@ -23,7 +23,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change how the edit
 ## Rules
 
 - Keep the internal names (`OwlLuna` folders, targets and types), so fixes from upstream still merge easily. Change only what users see and the identifiers Divit ships with.
-- Keep `LICENSE` and its copyright notice as they are.
+- Divit's own work is all rights reserved (`LICENSE`). OwlLuna's parts stay MIT. Never change `LICENSE-OwlLuna`, and ship its text with the app.
 - The repo is public. Never commit keys, tokens or signing files. Personal signing settings go in `Config/Signing.local.xcconfig`, which Git ignores.
 - Never push to `upstream`.
 
