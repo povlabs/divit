@@ -594,12 +594,32 @@ final class NotebookDocument {
 
     /// The notebook's copy of the user's paper, made the first time a page uses it.
     func keepCopy(of paper: CustomPaper) async throws -> NotebookPaper {
-        let kept = ([manifest.defaults.paper] + manifest.pages.map(\.notebookPaper)).lazy.compactMap { $0 }.first { $0.id == paper.id }
-        if let kept, let file = kept.background.assetFile, FileManager.default.fileExists(atPath: package.assetURL(file).path(percentEncoded: false)) {
+        if let kept = keptPapers(paper.id).first, let file = kept.background.assetFile,
+           FileManager.default.fileExists(atPath: package.assetURL(file).path(percentEncoded: false)) {
             return NotebookPaper(id: paper.id, background: kept.background, size: paper.size)
         }
         let file = try await package.importAsset(from: paper.url, ext: paper.url.pathExtension)
         return NotebookPaper(id: paper.id, background: paper.background(file: file), size: paper.size)
+    }
+
+    /// The notebook's copy of a template's paper. A template can change and keep its ID, so a copy made before is used again
+    /// only while it holds the same paper.
+    func keepCopy(of data: Data, ext: String, id: String, size: CGSize) async throws -> NotebookPaper {
+        let kept = Set(keptPapers(id).map(\.background)), package = package
+        let same = await Task.detached(priority: .userInitiated) {
+            kept.first { background in
+                guard let file = background.assetFile, let copy = try? Data(contentsOf: package.assetURL(file)) else { return false }
+                return copy == data
+            }
+        }.value
+        if let same { return NotebookPaper(id: id, background: same, size: size) }
+        let file = try await package.writeAsset(data, ext: ext)
+        return NotebookPaper(id: id, background: ext == "pdf" ? .pdf(file: file, index: 0) : .image(file: file), size: size)
+    }
+
+    /// The notebook's copies of one of the user's papers. A template whose paper changed can have several.
+    private func keptPapers(_ id: String) -> [NotebookPaper] {
+        ([manifest.defaults.paper] + manifest.pages.map(\.notebookPaper)).compactMap { $0 }.filter { $0.id == id }
     }
 
     /// Changes that share a `run`, with no other step between them, are one undo step: a knob slid along, a button held.
