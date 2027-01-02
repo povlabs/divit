@@ -18,11 +18,23 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>OwlLuna notebooks</string>
+			<string>Divit notebooks</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.povlabs.divit.notebooks</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Divit notebooks</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.owais.owlluna.notebooks</string>
@@ -33,16 +45,16 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.owais.OwlLuna</string>
+			<string>com.povlabs.Divit</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>owlluna</string>
+				<string>divit</string>
 			</array>
 		</dict>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>OwlLunaAppGroup</key>
+	<key>DivitAppGroup</key>
 	<string>$(APP_GROUP)</string>
 	<key>UIBackgroundModes</key>
 	<array>
@@ -61,14 +73,14 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>OwlLuna backup</string>
+			<string>Divit backup</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.owais.owlluna.backup</string>
+			<string>com.povlabs.divit.backup</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
-					<string>owllunabackup</string>
+					<string>divitbackup</string>
 					<string>scribebackup</string>
 				</array>
 			</dict>
@@ -79,7 +91,102 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>OwlLuna notebooks</string>
+			<string>Divit notebooks</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.povlabs.divit.notebooks</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>divitnotebook</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>com.apple.package</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit notebook</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.povlabs.divit.notebook</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>divit</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit notebook</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.povlabs.divit.notebook-reference</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit page</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.povlabs.divit.page-reference</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit tab</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.povlabs.divit.tab-reference</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit folder</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.povlabs.divit.folder-reference</string>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit backup</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.owais.owlluna.backup</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>owllunabackup</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Divit notebooks</string>
 			<key>UTTypeIdentifier</key>
 			<string>com.owais.owlluna.notebooks</string>
 			<key>UTTypeTagSpecification</key>
@@ -93,71 +200,10 @@
 		<dict>
 			<key>UTTypeConformsTo</key>
 			<array>
-				<string>com.apple.package</string>
-				<string>public.composite-content</string>
-			</array>
-			<key>UTTypeDescription</key>
-			<string>OwlLuna notebook</string>
-			<key>UTTypeIdentifier</key>
-			<string>com.owais.owlluna.notebook</string>
-			<key>UTTypeTagSpecification</key>
-			<dict>
-				<key>public.filename-extension</key>
-				<array>
-					<string>owlluna</string>
-				</array>
-			</dict>
-		</dict>
-		<dict>
-			<key>UTTypeConformsTo</key>
-			<array>
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>OwlLuna notebook</string>
-			<key>UTTypeIdentifier</key>
-			<string>com.owais.owlluna.notebook-reference</string>
-		</dict>
-		<dict>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.data</string>
-			</array>
-			<key>UTTypeDescription</key>
-			<string>OwlLuna page</string>
-			<key>UTTypeIdentifier</key>
-			<string>com.owais.owlluna.page-reference</string>
-		</dict>
-		<dict>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.data</string>
-			</array>
-			<key>UTTypeDescription</key>
-			<string>OwlLuna tab</string>
-			<key>UTTypeIdentifier</key>
-			<string>com.owais.owlluna.tab-reference</string>
-		</dict>
-		<dict>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.data</string>
-			</array>
-			<key>UTTypeDescription</key>
-			<string>OwlLuna folder</string>
-			<key>UTTypeIdentifier</key>
-			<string>com.owais.owlluna.folder-reference</string>
-		</dict>
-	</array>
-	<key>UTImportedTypeDeclarations</key>
-	<array>
-		<dict>
-			<key>UTTypeConformsTo</key>
-			<array>
-				<string>public.data</string>
-			</array>
-			<key>UTTypeDescription</key>
-			<string>OwlLuna backup</string>
+			<string>Divit backup</string>
 			<key>UTTypeIdentifier</key>
 			<string>com.owais.swiftscribe.backup</string>
 			<key>UTTypeTagSpecification</key>

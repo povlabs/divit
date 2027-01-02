@@ -1,7 +1,6 @@
 # çırak's settings for this repo.
 
-# Builds and tests run on GitHub: the checks required on main decide the merge. Never add a build or a test here, because
-# these checks run on a person's own Mac.
+# Builds and tests run on GitHub: the checks required on main decide the merge. Do not add a build or a test here.
 [[checks.run]]
 name = "gitleaks"
 # Scans the committed tree only.
@@ -20,6 +19,5 @@ ask = false
 [fix]
 rounds = 1
 
-# Several people run çırak here. From version 2, a lane stops when a teammate takes its issue over.
 [cirak]
 minimum = 2

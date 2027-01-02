@@ -1,6 +1,6 @@
 # Device checks
 
-These are the checks the simulator can't do. Unless a check says it has passed, it has only run in the simulator or in tests. Work through a section, then report the results in a [GitHub issue](https://github.com/owaisazmal/OwlLuna/issues) with what it asks you to keep.
+These are the checks the simulator can't do. Unless a check says it has passed, it has only run in the simulator or in tests. Work through a section, then report the results in a [GitHub issue](https://github.com/povlabs/divit/issues) with what it asks you to keep.
 
 You need:
 
@@ -15,14 +15,14 @@ Names are spelt as the app spells them. In the editor, ⋯ is More, + is Add, th
 
 ## Before you start
 
-TestFlight is a Release build: no launch arguments, no profiling, and Console hides IDs and errors as `<private>`. Run from Xcode (Debug) for launch arguments and full logs in Xcode's console, after setting up signing ([README › Build from source](../README.md#build-from-source)). Product › Profile builds Release into Instruments. Use one build per section.
+TestFlight is a Release build: no launch arguments, no profiling, and Console hides IDs and errors as `<private>`. Run from Xcode (Debug) for launch arguments and full logs in Xcode's console, after setting up signing ([README › Build](../README.md#build)). Product › Profile builds Release into Instruments. Use one build per section.
 
 Evidence:
 
-- Console: pick the iPad, Start, and search `subsystem:com.owais.OwlLuna category:<name>` with the category a check names. The app only logs errors, plus two sync notices. For iCloud itself, also stream `bird` and `cloudd`.
+- Console: pick the iPad, Start, and search `subsystem:com.povlabs.Divit category:<name>` with the category a check names. The app only logs errors, plus two sync notices. For iCloud itself, also stream `bird` and `cloudd`.
 - Instruments: os_signpost shows Launch, Open to first ink, Save, Thumbnail, OCR page, Export and Cover render.
-- sysdiagnose: hold both volume buttons and the top button for a second. Ten minutes later it is in Settings › Privacy & Security › Analytics & Improvements › Analytics Data, beside `OwlLuna-…` crash logs and `JetsamEvent-…` memory kills. For sync, install Apple's iCloud logging profile first (developer.apple.com/bug-reporting/profiles-and-logs).
-- Xcode builds only: Window › Devices and Simulators › OwlLuna › ⋯ › Download Container. `AppData/Library/Application Support/` holds `sync-state.json`, `expired-trash.json`, `Library/`, `Arriving/` and `Deleting/`.
+- sysdiagnose: hold both volume buttons and the top button for a second. Ten minutes later it is in Settings › Privacy & Security › Analytics & Improvements › Analytics Data, beside `Divit-…` crash logs and `JetsamEvent-…` memory kills. For sync, install Apple's iCloud logging profile first (developer.apple.com/bug-reporting/profiles-and-logs).
+- Xcode builds only: Window › Devices and Simulators › Divit › ⋯ › Download Container. `AppData/Library/Application Support/` holds `sync-state.json`, `expired-trash.json`, `Library/`, `Arriving/` and `Deleting/`.
 
 Fixtures, Debug only (Edit Scheme › Run › Arguments): `-seedLibrary N`, `-seedLongPDF` (300 pages), `-seedReplay`, `-seedHandwriting`, `-seedStudy`. Seeds only fill an empty library, and without `-storageRoot <name> -resetStorage` that is the real one, which syncs: answer Not Now to the iCloud question, or use an iPad outside the sync sitting. Settings › Backup › Back Up Library… carries a seeded library to a TestFlight iPad.
 
@@ -31,7 +31,7 @@ Heavy stand-in, any build: write a full page on the default paper, about 150 str
 The exact heavy fixture (100 pages of 500 strokes) only exists as a unit test. Run it on the iPad:
 
 ```bash
-TEST_RUNNER_OWLLUNA_PERF=1 xcodebuild test -project OwlLuna.xcodeproj -scheme OwlLuna -destination 'platform=iOS,name=<your iPad name>' -only-testing:OwlLunaTests/PerformanceBaselineTests/testV2MemoryScrollingHeavyInk
+TEST_RUNNER_DIVIT_PERF=1 xcodebuild test -project Divit.xcodeproj -scheme Divit -destination 'platform=iOS,name=<your iPad name>' -only-testing:DivitTests/PerformanceBaselineTests/testV2MemoryScrollingHeavyInk
 ```
 
 It prints two `PERF v2 memory` lines. Swap in `testV2StrokeEndHeavyNotebook`, `testV2OpenHeavy` or `testV2PageOperationsHeavy` for the other heavy timings.
@@ -40,7 +40,7 @@ It prints two `PERF v2 memory` lines. Swap in `testV2StrokeEndHeavyNotebook`, `t
 
 Passed on real iCloud in October 2026, on two iPads with one Apple Account: Sync 1, 4, 5 and 7, and the lock and folder in Sync 3. A pass now downloads only what changed (CHANGELOG, 1.0.0-build.3), so run Sync 1, 5, 7 and 8 again with Sync 14.
 
-Setup: iPads A and B on the same build and test account, iCloud Drive on, 2 GB free in iCloud, automatic time, the logging profile, and Console on `category:sync`. First turn sync off in OwlLuna everywhere and delete OwlLuna's data in Settings › your name › iCloud. B starts without the app. Run the checks in order (about four hours) and write down the time at each step.
+Setup: iPads A and B on the same build and test account, iCloud Drive on, 2 GB free in iCloud, automatic time, the logging profile, and Console on `category:sync`. First turn sync off in Divit everywhere and delete Divit's data in Settings › your name › iCloud. B starts without the app. Run the checks in order (about four hours) and write down the time at each step.
 
 "Sync A": on A, tap Library, then Settings › iCloud › Sync Now, wait for "Last synced" with the time now, and screenshot that line. "Sync A, then B" leaves a minute between. The library's iCloud plate is tomato for trouble and cobalt for conflicted copies. At the first failure, take a sysdiagnose on both.
 
@@ -56,7 +56,7 @@ Expect: A shows "Syncing … of 8 notebooks", then "Uploading …", and "Not upl
 
 ### Sync 2. A notebook open on the other iPad
 
-1. On A, open "Sync 1" and go to the Home Screen. On B, write "from B" in it and Sync B. A minute later, go back to OwlLuna on A.
+1. On A, open "Sync 1" and go to the Home Screen. On B, write "from B" in it and Sync B. A minute later, go back to Divit on A.
 2. With "Sync 1" open on both, write "live A" on A and wait, then "live B" on B. Then write on A without stopping for a minute.
 3. On A, Record Audio (a notebook being recorded isn't sent) and write "from A". On B, write "B again".
 4. On A, stop recording and tap Keep Both. Tap Library on both, and Sync A, then B.
@@ -113,7 +113,7 @@ Expect: every notebook comes back whole, with folders, tags, favourites, locks a
 
 ### Sync 9. The last notebook, reopened at launch
 
-On A, open "Sync 1" and shut A down from Settings (not the app switcher). On B, write "while A was off" in it and Sync B. Start A, wait a minute and open OwlLuna.
+On A, open "Sync 1" and shut A down from Settings (not the app switcher). On B, write "while A was off" in it and Sync B. Start A, wait a minute and open Divit.
 
 Expect: A opens in "Sync 1" with B's line within about four seconds of the splash, with no banner or copy. If it starts in the library, the window wasn't restored; try again.
 
@@ -127,19 +127,19 @@ Expect: "Made offline" ends unlocked on both.
 
 1. Settings › Recently Deleted › Keep Deleted Notebooks For: 7 days on A, 90 days on B.
 2. On A, delete "Sync 1 (conflicted copy)". Sync A, then B.
-3. Set A's date eight days ahead, reopen OwlLuna, check Recently Deleted, and Sync A, then B. Set the date back and reopen.
+3. Set A's date eight days ahead, reopen Divit, check Recently Deleted, and Sync A, then B. Set the date back and reopen.
 
 Expect: it leaves A's Recently Deleted, stays in B's, and never comes back to A.
 
 ### Sync 12. A folder list that can't be read (optional, needs a Mac)
 
-On a Mac with the test account, copy `~/Library/Mobile Documents/iCloud~com~owais~OwlLuna/Sync/folders.json` aside and replace its contents with `not json`. Two minutes later, Sync A. Then tap the plate › Replace, confirm, and Sync A, then B.
+On a Mac with the test account, copy `~/Library/Mobile Documents/iCloud~com~povlabs~Divit/Sync/folders.json` aside and replace its contents with `not json`. Two minutes later, Sync A. Then tap the plate › Replace, confirm, and Sync A, then B.
 
 Expect: "Folders aren't syncing", with folders untouched and notebooks still syncing until you choose Replace. Then the plate clears and both keep all their folders.
 
 ### Sync 13. Another Apple Account (optional)
 
-On B, sign in to a second test account, open OwlLuna and tap Turn Off Sync. Sign back in to the first and turn Sync with iCloud on, choosing Sync with This Account if asked.
+On B, sign in to a second test account, open Divit and tap Turn Off Sync. Sign back in to the first and turn Sync with iCloud on, choosing Sync with This Account if asked.
 
 Expect: "A different Apple Account is signed in" before anything is copied, then syncing as before with the library intact.
 
@@ -149,7 +149,7 @@ Expect: "A different Apple Account is signed in" before anything is copied, then
 2. On A, write on page 100 of Sync 7's notebook and Sync A. Time Sync B until it arrives, then check the page, the PDF and the recording.
 3. In B's Console, write down the count in "files were the same but dated differently", if any.
 4. On A, in Airplane Mode, write in "Sync 1" and time Sync A. Go online and Sync A, then B.
-5. Optional: set A's date 13 months ahead, Sync A, set it back, reopen OwlLuna, and Sync A, then B.
+5. Optional: set A's date 13 months ahead, Sync A, set it back, reopen Divit, and Sync A, then B.
 
 Expect: step 1 logs "took … files off the device", about one per picture, PDF, recording and transcript, and storage drops by about the PDF and recording (write down which figure moved). Step 2 is far quicker than Sync 7, and nothing downloads twice. Either result in step 3 passes; a count means iCloud changes file dates. The offline pass takes 15 seconds at most. After step 5 the delete markers from Sync 4 and 6 are gone and none of those notebooks returns. No "couldn't evict" lines.
 
@@ -276,7 +276,7 @@ Palm rejection:
 
 Expect: the palm never draws, scrolls, presses the tray or counts as a rest, and only the rested line straightens. Count stray marks per page on a phone video. In step 4 the palm never opens the Select All and Insert Space menu, and one finger or a thumb held still does. A tester confirmed the palm part on an iPad Air (5th generation) with iPadOS 27 in build 6, November 2026.
 
-Latency, on a 120 Hz iPad Pro (and a 60 Hz iPad if you can): film fast zigzags at 240 fps in Apple Notes, then in OwlLuna with the Pen on a blank page, a heavy stand-in page, at 5×, with Handwriting to Text on, while recording, and in the zoom window. Count frames from tip to ink, five times per clip.
+Latency, on a 120 Hz iPad Pro (and a 60 Hz iPad if you can): film fast zigzags at 240 fps in Apple Notes, then in Divit with the Pen on a blank page, a heavy stand-in page, at 5×, with Handwriting to Text on, while recording, and in the zoom window. Count frames from tip to ink, five times per clip.
 
 Expect: within one frame (about 4 ms) of Notes on the same iPad, with no stutter on lift. In a 60-second Time Profiler trace on the heavy page, nothing at stroke end on the main thread comes near 4 ms (the simulator measured 0.12 ms).
 
@@ -284,10 +284,10 @@ Expect: within one frame (about 4 ms) of Notes on the same iPad, with no stutter
 
 ### Double-tap and squeeze
 
-1. Set OwlLuna's Settings › Apple Pencil › Double-Tap and Squeeze to System Setting.
+1. Set Divit's Settings › Apple Pencil › Double-Tap and Squeeze to System Setting.
 2. With iPadOS set to switch to the eraser, double-tap twice. Set it to the last tool, use pen A then pen B, and double-tap.
 3. With squeeze set to the palette, squeeze over the page, near its edge, near the tray, and with the tip high up.
-4. Try each OwlLuna choice for both: Switch to Eraser, Undo, Redo, Select Ink, Show or Hide Tools, Tool Palette at the Pencil, Zoom Window.
+4. Try each Divit choice for both: Switch to Eraser, Undo, Redo, Select Ink, Show or Hide Tools, Tool Palette at the Pencil, Zoom Window.
 5. Try them in focus mode, while presenting, with a sheet open, and in a read-only notebook.
 
 Expect: one action each time, never the system's picker or palette: the eraser and back, then pen A. The ink dish opens centred under the tip, on the pages and clear of the tray (mid-page if the tip is too high), and a tap outside closes it. Focus mode works; the other places do nothing.
@@ -400,23 +400,23 @@ Use three printed sheets (small print, a table, a creased page), in good and dim
 3. A minute later, search the library for a printed word, open it, and ⌘F for it.
 4. Import PDF… a scanned book of about 100 pages and write in it at once. Later, search for a word near its end.
 
-Expect: the prompt reads "OwlLuna uses the camera to scan paper into your notebooks." Pages go in after the current one, upright, cropped and sharp (up to 2,400 px), and one Undo removes them all. The library scan becomes its own notebook. Search and Find reach printed words. The book stays smooth to write in while its pages are read (each is an "OCR page" signpost).
+Expect: the prompt reads "Divit uses the camera to scan paper and take photos for your notebooks." Pages go in after the current one, upright, cropped and sharp (up to 2,400 px), and one Undo removes them all. The library scan becomes its own notebook. Search and Find reach printed words. The book stays smooth to write in while its pages are read (each is an "OCR page" signpost).
 
 ## PDFs from Files and other apps
 
 Use a readable PDF, a locked one and a broken one (a text file renamed `.pdf`), in On My iPad, iCloud Drive and a third-party provider if one is installed.
 
-1. In Files, share the readable PDF, then choose OwlLuna, and choose New Notebook on the card. Repeat from Safari's share sheet on a PDF it is showing and choose a notebook, then from Mail and choose Another Notebook… and one found by search.
+1. In Files, share the readable PDF, then choose Divit, and choose New Notebook on the card. Repeat from Safari's share sheet on a PDF it is showing and choose a notebook, then from Mail and choose Another Notebook… and one found by search.
 2. Share two PDFs at once into a notebook. Share one with a notebook open in the editor and choose that notebook, then with another open and choose a different one. Share one more and tap away from the card. Try the card in a narrow Split View window and on a folded iPhone Duo.
 3. In Split View with Files, drag a PDF onto the shelf of a folder, then two at once onto All notebooks, then one into Recently deleted. Do the same from the Files sidebar's Recents.
-4. Drag a PDF from Files onto OwlLuna's icon in the Dock, with the app closed, then with it open on a notebook.
+4. Drag a PDF from Files onto Divit's icon in the Dock, with the app closed, then with it open on a notebook.
 5. Share the locked PDF, type a wrong password, then the right one. Share the broken one.
-6. After each, look at the file in Files and at Xcode's Download Container: `Documents/Inbox` and `tmp/com.owais.OwlLuna-Inbox` must be empty.
+6. After each, look at the file in Files and at Xcode's Download Container: `Documents/Inbox` and `tmp/com.povlabs.Divit-Inbox` must be empty.
 7. Import a textbook that has a table of contents. Tap the page ribbon, then Contents. Fold and unfold chapters, tap one, and open Contents again from a page deep in a chapter. Try it on an iPhone too.
 
-Expect: OwlLuna is offered where PDFs are shared. A shared PDF, or one dropped on the icon, brings a card under the bar naming the file: New Notebook first and checked, then the four notebooks opened last with their covers and page counts, and Another Notebook… when there are more. New Notebook makes a notebook named after the file, in the folder on show. A notebook chosen gets the pages after its last page, in the order the PDFs came, and the slip's Open goes to the first new page; the notebook on show in the editor goes straight there. Tapping away imports nothing. With no notebooks there is no card. A drop on a shelf takes it everywhere but Recently deleted, saying where it is going, and makes notebooks as before. Every way in has the same progress and notices as Import PDF. Dropped on the icon with the app closed, the splash goes at once and the card shows. The original is never changed or moved, and nothing stays in either inbox. Contents is a tab only for a PDF that came with some. It opens with the chapter you are in unfolded and marked, a tap goes to that page, and on an iPhone the tabs sit under the bar.
+Expect: Divit is offered where PDFs are shared. A shared PDF, or one dropped on the icon, brings a card under the bar naming the file: New Notebook first and checked, then the four notebooks opened last with their covers and page counts, and Another Notebook… when there are more. New Notebook makes a notebook named after the file, in the folder on show. A notebook chosen gets the pages after its last page, in the order the PDFs came, and the slip's Open goes to the first new page; the notebook on show in the editor goes straight there. Tapping away imports nothing. With no notebooks there is no card. A drop on a shelf takes it everywhere but Recently deleted, saying where it is going, and makes notebooks as before. Every way in has the same progress and notices as Import PDF. Dropped on the icon with the app closed, the splash goes at once and the card shows. The original is never changed or moved, and nothing stays in either inbox. Contents is a tab only for a PDF that came with some. It opens with the chapter you are in unfolded and marked, a tap goes to that page, and on an iPhone the tabs sit under the bar.
 
-Sharing from Files to OwlLuna on the iPad Pro 11-inch simulator (iOS 27.0) made the notebook, emptied the inbox and left the file in Files. The card has only had a stand-in share (`-sharePDF`) on the simulator. The drops haven't been tried outside unit tests.
+Sharing from Files to Divit on the iPad Pro 11-inch simulator (iOS 27.0) made the notebook, emptied the inbox and left the file in Files. The card has only had a stand-in share (`-sharePDF`) on the simulator. The drops haven't been tried outside unit tests.
 
 For [issue 26](https://github.com/owaisazmal/OwlLuna/issues/26), also try an iCloud PDF whose download was removed, the same offline, and a retry once it can be reached.
 
@@ -439,16 +439,16 @@ The files have only been opened in Chrome and Quick Look on a Mac, never in a dr
 2. Close Settings, reopen it and choose Restore from a Backup…. Each saved backup must be selectable. Restore each one: the existing notebook stays as it is, without an extra copy.
 3. In Files, duplicate a backup and change the copy's extension to `.data`. Restore it too: it must be selectable and recognised by its contents. Try an older `.scribebackup` if one is available.
 4. Change the notebook's ink and restore the original backup. The earlier notebook comes back as a copy beside the edited one, with its picture and ink intact.
-5. Choose a PDF or text file for restore. It reports that the file isn't an OwlLuna backup and leaves the library unchanged.
+5. Choose a PDF or text file for restore. It reports that the file isn't a Divit backup and leaves the library unchanged.
 
 Expect: backups are never greyed out solely because Files reports a generic type. With several notebooks, a row of ticks counts them during a backup and a restore. Repeat after updating an existing installation, and with an iCloud backup that Files has removed from local storage. Keep screenshots of the picker and each restore result, with the storage provider and file extension.
 
 ## Notebook files
 
-1. Make a notebook with ink, a picture, a recording and a flashcard. Hold it in the library and choose Export as OwlLuna Notebook, then Share. Send it to the second iPad by AirDrop, and save it to Files as well.
-2. On the second iPad accept the AirDrop. OwlLuna opens and a slip reads Added “Title” with Open. Open it: the ink, the picture and the flashcard are there and the recording plays.
-3. On the first iPad, open the saved file in Files and choose Share › OwlLuna. The slip reads "1 notebook was already here."
-4. Select three notebooks and choose Export › As OwlLuna Notebooks. On the second iPad, with a shelf on show, choose New › Import Notebooks… and pick the file. All three stand on that shelf.
+1. Make a notebook with ink, a picture, a recording and a flashcard. Hold it in the library and choose Export as Divit Notebook, then Share. Send it to the second iPad by AirDrop, and save it to Files as well.
+2. On the second iPad accept the AirDrop. Divit opens and a slip reads Added “Title” with Open. Open it: the ink, the picture and the flashcard are there and the recording plays.
+3. On the first iPad, open the saved file in Files and choose Share › Divit. The slip reads "1 notebook was already here."
+4. Select three notebooks and choose Export › As Divit Notebooks. On the second iPad, with a shelf on show, choose New › Import Notebooks… and pick the file. All three stand on that shelf.
 5. Change one of them on the second iPad and import the same file again. The file's version comes in beside it, titled "(imported)".
 6. Delete a notebook, then import its file: it comes back out of Recently Deleted. With iCloud sync on, wait for both iPads to sync. It must stay on the shelf on both.
 7. Choose a whole-library backup in New › Import Notebooks…. It is refused, with a line pointing to Settings › Backup.
@@ -481,7 +481,7 @@ The drags and Back have run on the iPad Pro 11-inch and iPhone 17 simulators (iO
 8. Remove Lock…, open it in one window, lock it from the library of a second, and go back to the first.
 9. Remove Lock…. With the iPad's passcode off, try Lock… again.
 
-Expect: the prompt reads "OwlLuna uses Face ID to open the notebooks you have locked." Every way in asks once, and a refusal keeps you out. Coming back shows "“Title” is locked" with Unlock, and the app switcher never shows the pages. Export and backup ask first. The recording survives Notification Centre and is saved at the Home Screen. Locked from its own menu, it stays open until you leave it. Locked from the second window, it is behind its lock in the first. Without a passcode: "To lock notebooks, set a passcode on this iPad in Settings first."
+Expect: the prompt reads "Divit uses Face ID to open the notebooks you have locked." Every way in asks once, and a refusal keeps you out. Coming back shows "“Title” is locked" with Unlock, and the app switcher never shows the pages. Export and backup ask first. The recording survives Notification Centre and is saved at the Home Screen. Locked from its own menu, it stays open until you leave it. Locked from the second window, it is behind its lock in the first. Without a passcode: "To lock notebooks, set a passcode on this iPad in Settings first."
 
 ## Translation
 
@@ -498,7 +498,7 @@ On a fresh install, with events today (one all day) and over ten on another day:
 3. Turn on Settings › Daily Journal › Print Today's Events, and open the next day's page (⌘T in the library).
 4. If you can, repeat steps 1 and 2 in Spanish, French or German.
 
-Expect: the prompt reads "OwlLuna reads today's events to print them on a page when you ask it to…", translated where set. A refusal says "OwlLuna isn't allowed to read your calendar…" and leaves the toggle off. Allowed, today's events print as text, all-day first, at most ten lines then "+ N more", and the journal page starts with them.
+Expect: the prompt reads "Divit reads today's events to print them on a page when you ask it to…", translated where set. A refusal says "Divit isn't allowed to read your calendar…" and leaves the toggle off. Allowed, today's events print as text, all-day first, at most ten lines then "+ N more", and the journal page starts with them.
 
 ## Transcription
 
@@ -519,9 +519,9 @@ Set a passcode and Auto-Lock at 2 minutes, use two notebooks (one locked), and p
 2. With Stage Manager, record in one window while another plays a recording and tries Record Audio. Close the recording window.
 3. Unlock the locked notebook, record for three minutes, then lock the iPad.
 4. Record and take a call or ask Siri. Record and close the cover. Record, lock, then take a call.
-5. Record, then swipe OwlLuna away (or stop it from Xcode).
+5. Record, then swipe Divit away (or stop it from Xcode).
 
-Expect: in step 1 the indicator shows, no notice appears, the iPad locks as usual, and recordings run their full length without gaps. In step 2 the other window can neither play nor record while the first carries on, and closing the first leaves "Recording stopped at … when its window was closed." Step 3 keeps the iPad awake, then "… when the notebook locked." Step 4 gives "… when another app needed the microphone" and "… when the iPad's cover was closed", keeps the audio up to the call, and shows no save error. Step 5 gives "… when OwlLuna quit" and plays to the cut. Every recording shares as `.m4a`, and none lists as 0:00.
+Expect: in step 1 the indicator shows, no notice appears, the iPad locks as usual, and recordings run their full length without gaps. In step 2 the other window can neither play nor record while the first carries on, and closing the first leaves "Recording stopped at … when its window was closed." Step 3 keeps the iPad awake, then "… when the notebook locked." Step 4 gives "… when another app needed the microphone" and "… when the iPad's cover was closed", keeps the audio up to the call, and shows no save error. Step 5 gives "… when Divit quit" and plays to the cut. Every recording shares as `.m4a`, and none lists as 0:00.
 
 ## Voice notes
 
@@ -530,7 +530,7 @@ With speech playing, on a page of handwriting:
 1. Choose + › Voice Note. Write a line while it records, and tap the label after about twenty seconds.
 2. Tap it, tap it again, and once more. Let it play to its end.
 3. Hold it: move it, resize and turn it, then Rename, Share Audio…, Duplicate and Delete. Undo twice.
-4. Start a note and lock the iPad for a minute. Start another and swipe OwlLuna away, then open the notebook.
+4. Start a note and lock the iPad for a minute. Start another and swipe Divit away, then open the notebook.
 5. Start Record Audio, then try + › Voice Note and tap a note.
 6. Play a note and ask Siri the time, then tap the note.
 7. With iCloud sync on and a second device showing its library, record a note of a minute and close the notebook.
@@ -566,7 +566,7 @@ Only tried in the simulator. VoiceOver's focus after the answer was read in code
 
 ## Control Center
 
-Add OwlLuna's Quick Note and Today's Page controls (Control Center › + › Add a Control). Tap Quick Note with OwlLuna closed, and again just after writing in a notebook. Tap Today's Page from the library, and with two windows open. Set the Action button, if any, to a control and press it.
+Add Divit's Quick Note and Today's Page controls (Control Center › + › Add a Control). Tap Quick Note with Divit closed, and again just after writing in a notebook. Tap Today's Page from the library, and with two windows open. Set the Action button, if any, to a control and press it.
 
 Expect: each opens one quick note or today's page. Writing is saved first, and the front window opens it.
 
@@ -666,10 +666,11 @@ Only checked in tests, which press a button the way VoiceOver does and send the 
 
 1. With VoiceOver on, choose another order from Sort, then New › New Folder… and Cancel. In a notebook choose ⋯ › Delete Page, then Cancel.
 2. Import PDF… a text file renamed to .pdf, and choose OK. Then a locked PDF, with a wrong password first.
-3. With a keyboard attached, delete a notebook, open one you haven't changed since, and press ⌘Z. Press it again with the page navigator open, and with "Delete this page?" on the screen. Go back to the library and press it there.
+3. With a keyboard attached, delete a notebook, open one you haven't changed since, and press ⌘Z. Press it again with the page navigator open, and with "Delete this page?" on the screen. Go back to the library and press it there. Delete another notebook, choose a shelf with the arrow keys, and press ⌘Z, then ⌘F.
 4. On an iPhone with a keyboard, go back to the list of places, delete a folder and press ⌘Z. Then choose a place with the arrow keys and Return.
+5. In the library open Sort, then Settings, and press ⌘Z, ⌘F, ⌘N and ⌘T in each. Close them, hide the sidebar, and press ⌘, and ⌘F. Hold ⌘ on the shelf and read the list of shortcuts.
 
-Expect: each menu and notice closes, what you chose is done once, and VoiceOver goes on to what is in front. It says that the password didn't work. In the notebook ⌘Z leaves the deleted notebook alone, and in the library it brings it back, as it does the folder.
+Expect: each menu and notice closes, what you chose is done once, and VoiceOver goes on to what is in front. It says that the password didn't work. In the notebook ⌘Z leaves the deleted notebook alone, and in the library it brings it back, as it does the folder. ⌘F goes to the library's search, and ⌘, opens Settings with the sidebar hidden too. Behind Sort and Settings nothing changes, and the list names each shortcut once.
 
 ## Whiteboards
 
@@ -695,11 +696,11 @@ Only checked in the simulator, on an iPhone Duo (iOS 27.1 folded, iOS 27.2 folde
 5. On another iPhone, go back from the shelf with the plate at the top left and choose the same place again. Turn the phone to landscape in the library and the editor.
 6. Write a page on the iPhone and let it sync to an iPad, then the other way. Open Settings and read the notes under iCloud, Recordings and Search.
 7. On a Duo with iOS 27.2 or later, write with an Apple Pencil (USB-C), then with a finger, then look at Settings › Input.
-8. On the smallest iPhone you have, ideally an iPhone SE or a mini, go through the library, a notebook, the tool tray, More and Settings, upright and on its side. Select a text box, open the zoom window, and on a fresh install read the tip on the first whiteboard.
+8. On the smallest iPhone you have, ideally an iPhone SE or a mini, go through the library, a notebook, the tool tray, More and Settings, upright and on its side. Select a text box, open the zoom window, and on a fresh install read the tip on the first whiteboard. At the largest text size select tape, a voice note and a text box, crop a picture, do the same in Focus Mode, and follow a link to another page and to another notebook. Rename the voice note, and turn the iPhone with half the name typed. Use Select Ink, Circle and Hold, Present and Replay at that size too, and Select Ink with the iPhone set to French. Move the tray to a side and select tape.
 9. Look at the library's bar at the default text size, at the largest, and with the iPhone set to German. Tap Sort, Select and New each time.
 10. At each of those settings tap Select and choose notebooks, on the small iPhone and a folded Duo too. Use Favourite, Tags, Move, Lock, Export and Delete, upright and on its side. Tap the count and the paper between and beside the buttons, and with the library scrolled, the paper just under the search field.
 
-Expect: a finger draws from the first launch, two fingers never draw, and a resting hand makes no marks. On the small iPhone every control can be reached and nothing is cut off. The library's bar always has Sort, Select and New, with Shelf or List beside them or in Sort's menu as View As. While notebooks are selected, the count and all six actions stand on a strip at the foot of the screen with no "…" button, and the undo slip sits above it. A tap on the count, the strip's paper or the paper under the search field does nothing, and the strip's paper reaches the foot of the screen. After the Pencil's first stroke only the Pencil draws, and Draw With is back in Settings. Nothing in the column sits under the camera or the status bar, and menus open beside it. With Find open, the keyboard stays through every turn and fold. The Tools plate turns mustard while the Ruler, Shapes or Handwriting to Text is on, and the shapes stand beside the rail, or under the band upright. Unfolding keeps the page and shelf you were on. Opened, the editor's buttons and tools stand in the column on the right when sideways and in a row across the top when upright, with the title over the page and the Pages column beside it, and scrolling never freezes. Opened, the library has no sidebar: its tabs stand in the column when sideways and hang from the band when upright. The guide names the column or the band, and the notebook stays open after the tap beside its sheet. The same notebook opens on both devices with its pages and ink. Notes say iPhone, never iPad, and until a Pencil is used Settings has no Draw With, Double-Tap or Squeeze.
+Expect: a finger draws from the first launch, two fingers never draw, and a resting hand makes no marks. On the small iPhone every control can be reached and nothing is cut off, and the half-typed name is still there after the turn. The library's bar always has Sort, Select and New, with Shelf or List beside them or in Sort's menu as View As. While notebooks are selected, the count and all six actions stand on a strip at the foot of the screen with no "…" button, and the undo slip sits above it. A tap on the count, the strip's paper or the paper under the search field does nothing, and the strip's paper reaches the foot of the screen. After the Pencil's first stroke only the Pencil draws, and Draw With is back in Settings. Nothing in the column sits under the camera or the status bar, and menus open beside it. With Find open, the keyboard stays through every turn and fold. The Tools plate turns mustard while the Ruler, Shapes or Handwriting to Text is on, and the shapes stand beside the rail, or under the band upright. Unfolding keeps the page and shelf you were on. Opened, the editor's buttons and tools stand in the column on the right when sideways and in a row across the top when upright, with the title over the page and the Pages column beside it, and scrolling never freezes. Opened, the library has no sidebar: its tabs stand in the column when sideways and hang from the band when upright. The guide names the column or the band, and the notebook stays open after the tap beside its sheet. The same notebook opens on both devices with its pages and ink. Notes say iPhone, never iPad, and until a Pencil is used Settings has no Draw With, Double-Tap or Squeeze.
 
 ## Mac
 

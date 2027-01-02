@@ -3,8 +3,8 @@ import CoreGraphics
 import CoreText
 import ImageIO
 
-// Generates the app icon sets and the Settings previews from Shared/OwlLunaArt.swift, and a sheet of every icon to look over.
-// swiftc -O Scripts/AppIcon/*.swift Shared/OwlLunaArt.swift -o .build/make-icon && .build/make-icon OwlLuna/Assets.xcassets .build
+// Generates the app icon sets and the Settings previews from Shared/DivitArt.swift, and a sheet of every icon to look over.
+// swiftc -O Scripts/AppIcon/*.swift Shared/DivitArt.swift -o .build/make-icon && .build/make-icon Divit/Assets.xcassets .build
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write(Data("make-icon: \(message)\n".utf8))
@@ -31,15 +31,6 @@ func downscale(_ image: CGImage, to size: Int, opaque: Bool = false) -> CGImage 
     }
     let ctx = bitmap(size, size, opaque: opaque)
     ctx.draw(current, in: CGRect(x: 0, y: 0, width: size, height: size))
-    return ctx.makeImage()!
-}
-
-/// The dark Home Screen puts dark icons on a near-black gradient.
-func onDarkBackdrop(_ image: CGImage) -> CGImage {
-    let ctx = bitmap(image.width, image.height)
-    let gradient = CGGradient(colorsSpace: sRGB, colors: [gray(0.2), gray(0.07)] as CFArray, locations: [0, 1])!
-    ctx.drawLinearGradient(gradient, start: CGPoint(x: 0, y: CGFloat(image.height)), end: .zero, options: [])
-    ctx.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
     return ctx.makeImage()!
 }
 
@@ -98,12 +89,12 @@ func text(_ string: String, size: CGFloat, bold: Bool = false, color: CGColor, a
     CTLineDraw(line, ctx)
 }
 
-func sheet(_ icons: [OwlLunaTheme: [OwlLunaAppearance: CGImage]]) -> CGImage {
+func sheet(_ icons: [DivitTheme: [DivitAppearance: CGImage]]) -> CGImage {
     let margin: CGFloat = 56, nameWidth: CGFloat = 180, large: CGFloat = 224, gap: CGFloat = 28
     let small: [CGFloat] = [152, 120, 80, 58, 40]
     let rowHeight = large + 48, header: CGFloat = 132
     let width = margin * 2 + nameWidth + (large + gap) * 3 + small.reduce(0, +) + CGFloat(small.count - 1) * 24
-    let height = margin * 2 + header + rowHeight * CGFloat(OwlLunaTheme.allCases.count)
+    let height = margin * 2 + header + rowHeight * CGFloat(DivitTheme.allCases.count)
     let ctx = bitmap(Int(width), Int(height), opaque: true)
     ctx.setFillColor(rgb(0xF1EDE4))
     ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
@@ -118,7 +109,7 @@ func sheet(_ icons: [OwlLunaTheme: [OwlLunaAppearance: CGImage]]) -> CGImage {
         ctx.restoreGState()
     }
 
-    text("OwlLuna · app icon", size: 40, bold: true, color: ink, at: CGPoint(x: margin, y: height - margin - 40), in: ctx)
+    text("Divit · app icon", size: 40, bold: true, color: ink, at: CGPoint(x: margin, y: height - margin - 40), in: ctx)
     let columns = ["Light", "Dark", "Tinted"]
     for (index, title) in columns.enumerated() {
         text(title.uppercased(), size: 17, color: secondary,
@@ -127,12 +118,12 @@ func sheet(_ icons: [OwlLunaTheme: [OwlLunaAppearance: CGImage]]) -> CGImage {
     text("HOME SCREEN SIZES, LIGHT (PX)", size: 17, color: secondary,
          at: CGPoint(x: margin + nameWidth + (large + gap) * 3, y: height - margin - header + 22), in: ctx)
 
-    for (row, theme) in OwlLunaTheme.allCases.enumerated() {
+    for (row, theme) in DivitTheme.allCases.enumerated() {
         let top = margin + header + rowHeight * CGFloat(row)
         text(theme.name, size: 30, bold: true, color: ink, at: CGPoint(x: margin, y: height - top - large / 2 - 10), in: ctx)
         guard let set = icons[theme] else { continue }
         place(set[.light]!, size: large, x: margin + nameWidth, top: top)
-        place(onDarkBackdrop(set[.dark]!), size: large, x: margin + nameWidth + large + gap, top: top)
+        place(set[.dark]!, size: large, x: margin + nameWidth + large + gap, top: top)
         place(tinted(set[.tinted]!, tint: (0.93, 0.72, 0.36)), size: large, x: margin + nameWidth + (large + gap) * 2, top: top)
         var x = margin + nameWidth + (large + gap) * 3
         for size in small {
@@ -152,11 +143,11 @@ let catalog = URL(fileURLWithPath: arguments[1], isDirectory: true)
 let sheetFolder = URL(fileURLWithPath: arguments[2], isDirectory: true)
 
 let info: [String: Any] = ["author": "xcode", "version": 1]
-var rendered: [OwlLunaTheme: [OwlLunaAppearance: CGImage]] = [:]
-for theme in OwlLunaTheme.allCases {
+var rendered: [DivitTheme: [DivitAppearance: CGImage]] = [:]
+for theme in DivitTheme.allCases {
     let set = folder(catalog.appending(path: "\(theme.setName).appiconset"))
     var images: [[String: Any]] = []
-    for appearance in OwlLunaAppearance.allCases {
+    for appearance in DivitAppearance.allCases {
         let image = icon(theme, appearance)
         rendered[theme, default: [:]][appearance] = image
         let file = appearance == .light ? "\(theme.setName).png" : "\(theme.setName)-\(appearance.rawValue.capitalized).png"
@@ -170,10 +161,10 @@ for theme in OwlLunaTheme.allCases {
     let preview = "IconPreview-\(theme.name)"
     let previews = folder(catalog.appending(path: "\(preview).imageset"))
     write(downscale(rendered[theme]![.light]!, to: 180, opaque: true), to: previews.appending(path: "\(preview).png"))
-    write(downscale(onDarkBackdrop(rendered[theme]![.dark]!), to: 180, opaque: true), to: previews.appending(path: "\(preview)-Dark.png"))
+    write(downscale(rendered[theme]![.dark]!, to: 180, opaque: true), to: previews.appending(path: "\(preview)-Dark.png"))
     writeJSON(["images": [["filename": "\(preview).png", "idiom": "universal"],
                           ["appearances": [["appearance": "luminosity", "value": "dark"]], "filename": "\(preview)-Dark.png", "idiom": "universal"]],
                "info": info], to: previews.appending(path: "Contents.json"))
 }
 write(sheet(rendered), to: folder(sheetFolder).appending(path: "icon-sheet.png"))
-print("make-icon: wrote \(OwlLunaTheme.allCases.count) icon sets, previews and \(sheetFolder.lastPathComponent)/icon-sheet.png")
+print("make-icon: wrote \(DivitTheme.allCases.count) icon sets, previews and \(sheetFolder.lastPathComponent)/icon-sheet.png")

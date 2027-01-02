@@ -1,14 +1,14 @@
 import CoreGraphics
 
-extension OwlLunaTheme {
+extension DivitTheme {
     var name: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
-    var setName: String { self == .cobalt ? "AppIcon" : "AppIcon-\(name)" }
+    var setName: String { self == .mustard ? "AppIcon" : "AppIcon-\(name)" }
 }
 
-/// The light icon is opaque with its ground; dark and tinted are the logo alone, over the system's own backdrop.
-func icon(_ theme: OwlLunaTheme, _ appearance: OwlLunaAppearance, size: Int = 1024) -> CGImage {
-    let ctx = bitmap(size, size, opaque: appearance == .light)
-    OwlLunaArt.draw(in: ctx, size: CGFloat(size), palette: .icon(theme, appearance))
+/// Light and dark are opaque with their ground; tinted is the logo alone, over the system's own backdrop.
+func icon(_ theme: DivitTheme, _ appearance: DivitAppearance, size: Int = 1024) -> CGImage {
+    let ctx = bitmap(size, size, opaque: appearance != .tinted)
+    DivitArt.draw(in: ctx, size: CGFloat(size), palette: .icon(theme, appearance))
     return ctx.makeImage()!
 }
 
@@ -17,7 +17,7 @@ func icon(_ theme: OwlLunaTheme, _ appearance: OwlLunaAppearance, size: Int = 10
 let sRGB = CGColorSpace(name: CGColorSpace.sRGB)!
 
 func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
-    OwlLunaRGBA(hex: hex, alpha: alpha).cgColor
+    DivitRGBA(hex: hex, alpha: alpha).cgColor
 }
 
 func gray(_ white: CGFloat, _ alpha: CGFloat = 1) -> CGColor {
