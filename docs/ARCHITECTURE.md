@@ -254,7 +254,7 @@ A PDF shared to the app, opened from Files or dropped on its icon arrives throug
 
 The storage and logic are built, but no screen uses them yet. `OfficeImport.prepare` copies the file to a temporary folder, checks it (`OfficeFile`), converts it to a PDF and returns an `OfficeDraft` with its page count, page sizes, previews and missing words. Nothing is added until `LibraryStore.importOffice`, which goes the way of a PDF and keeps the original in `assets/`, named by every page made from it (`NotebookPage.original`). `discard()` removes a draft that isn't wanted. What a file is comes from its contents, not its name, so exports from Google Docs and Google Slides take the same path. `OfficeLimits` holds the limits: 200 MB, 1 GB unpacked and 500 pages.
 
-`OfficeRenderer` loads the file in a hidden web view that can't reach the web and captures parts of it ([why](../.kalfa/decisions/0000-office-files-are-converted-by-the-web-view.md)). A slide is one capture, scaled to the slide size in the file. A Word file comes as one long page, in which the system leaves things out. `WordParts` reads them from the file, and a script puts them back:
+`OfficeRenderer` loads the file in a hidden web view that can't reach the web and captures parts of it ([why](../.kalfa/decisions/0050-office-files-are-converted-by-the-web-view.md)). A slide is one capture, scaled to the slide size in the file. A Word file comes as one long page, in which the system leaves things out. `WordParts` reads them from the file, and a script puts them back:
 
 - The size and font of text that names none, from the file's defaults.
 - The lines of tables, when the table or its style has them. Tables are matched by their order. If the web view has another number of them, none gets lines.
