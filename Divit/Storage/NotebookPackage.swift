@@ -288,7 +288,7 @@ actor NotebookPackage {
             if let hash = hashes[manifest.pages[index].id] { manifest.pages[index].inkHash = hash }
         }
         // Before the manifest lets go of them. One that can't be kept doesn't hold up the save.
-        try NotebookHistory(root: root, id: id).keepPages(snapshot.removed)
+        try NotebookHistory(root: root, id: id).keepPages(snapshot.removed, at: snapshot.takenAt)
         #if DEBUG
         SaveInterruption.reached(.beforeManifest, package: url)
         #endif

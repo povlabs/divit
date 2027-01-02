@@ -17,7 +17,7 @@ struct StorageRoot: Sendable, Hashable {
     var deleting: URL { url.appending(path: "Deleting", directoryHint: .isDirectory) }
     /// Where a notebook coming in from the synced copy is assembled before it is swapped into the library.
     var arriving: URL { url.appending(path: "Arriving", directoryHint: .isDirectory) }
-    /// Notebooks' earlier versions, kept on this device only. See `NotebookHistory`.
+    /// Notebooks' earlier versions and deleted pages, kept on this device only. See `NotebookHistory`.
     var history: URL { url.appending(path: "History", directoryHint: .isDirectory) }
     var stickers: URL { url.appending(path: "Stickers", directoryHint: .isDirectory) }
     var papers: URL { url.appending(path: "Papers", directoryHint: .isDirectory) }
@@ -31,12 +31,14 @@ struct StorageRoot: Sendable, Hashable {
         arriving.appending(path: "\(id.uuidString)-\(UUID().uuidString)", directoryHint: .isDirectory)
     }
 
-    /// Moves a notebook's package into `Deleting/` under a name of its own, which a quit leaves to be swept. Returns where it went.
+    /// Moves a notebook's package into `Deleting/` under a name of its own, which a quit leaves to be swept. Its earlier
+    /// versions and deleted pages go along; any that can't are cleared away at launch. Returns where it went.
     func moveToDeleting(_ id: UUID) throws -> URL {
         let fileManager = FileManager.default
         let tombstone = deleting.appending(path: "\(id.uuidString)-\(UUID().uuidString)", directoryHint: .isDirectory)
         try fileManager.createDirectory(at: deleting, withIntermediateDirectories: true)
         try fileManager.moveItem(at: package(id), to: tombstone)
+        try? fileManager.moveItem(at: NotebookHistory(root: self, id: id).directory, to: tombstone.appending(path: "History", directoryHint: .isDirectory))
         return tombstone
     }
 

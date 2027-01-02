@@ -378,7 +378,7 @@ final class LibraryStore {
     }
 
     /// Permanently removes notebooks from the library. Only offered for notebooks already in Recently Deleted.
-    /// Each package is renamed into `Deleting/` (one cheap move on the main thread) and removed in the background;
+    /// Each package is renamed into `Deleting/` with its history (two cheap moves on the main thread) and removed in the background;
     /// anything left there is swept at the next launch. `expiring` is this device's Recently Deleted running out.
     func deletePermanently(_ records: [NotebookRecord], expiring: Bool = false) {
         guard noteExpiry(of: records, expiring: expiring) else { return }

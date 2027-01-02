@@ -13,29 +13,28 @@ import os
 /// assets/<name>            their PDFs, pictures, recordings and transcripts, under the names they have in the package
 /// ```
 ///
-/// The record goes last, so a save cut short leaves only files nothing names. Everything here reads and writes files,
-/// so none of it is for the main thread.
+/// The record goes last, so a save cut short leaves only files nothing names. `HistoryCleanup` takes those away, and what
+/// has been kept long enough. Everything here reads and writes files, so none of it is for the main thread.
 struct NotebookHistory: Sendable {
     /// Five minutes, less the five seconds an edit may wait for its save (`NotebookDocument.maxSaveLatency`).
     static let interval: TimeInterval = 5 * 60 - 5
 
-    /// How long a deleted page can be put back.
-    static let pageLifetime: TimeInterval = 30 * 24 * 3600
-
     private static let log = Logger(category: "history")
     /// Held for every change to history, as a save and a sync reach a notebook through packages of their own.
-    private static let lock = NSLock()
+    static let lock = NSLock()
 
-    private struct Record: Codable {
+    struct Record: Codable {
         let version: NotebookVersion
         /// Counts up with each version, so a clock set back never puts a new one behind an old one.
         let number: Int
         let modifiedAt: Date
         /// The hash that names its manifest.
         let manifest: String
+        /// The ink and assets it needs, by their paths in the notebook's history, so clean-up has no manifest to read.
+        let files: [String]
     }
 
-    private struct PageRecord: Codable {
+    struct PageRecord: Codable {
         /// Counts up with each deleted page, for the same reason.
         let number: Int
         let deleted: DeletedPage
@@ -51,16 +50,22 @@ struct NotebookHistory: Sendable {
         package = NotebookPackage(root: root, id: id)
     }
 
-    private var directory: URL { root.history.appending(path: id.uuidString, directoryHint: .isDirectory) }
+    var directory: URL { root.history.appending(path: id.uuidString, directoryHint: .isDirectory) }
     private var manifestsDirectory: URL { directory.appending(path: "manifests", directoryHint: .isDirectory) }
     private var deletedDirectory: URL { directory.appending(path: "deleted", directoryHint: .isDirectory) }
     private var inkDirectory: URL { directory.appending(path: "ink", directoryHint: .isDirectory) }
     private var assetsDirectory: URL { directory.appending(path: "assets", directoryHint: .isDirectory) }
 
-    private func recordURL(_ version: UUID) -> URL { directory.appending(path: "\(version.uuidString).json") }
-    private func manifestURL(_ hash: String) -> URL { manifestsDirectory.appending(path: "\(hash).json") }
-    func inkURL(_ hash: String) -> URL { inkDirectory.appending(path: "\(hash).pkdrawing") }
-    func assetURL(_ file: String) -> URL { assetsDirectory.appending(path: file) }
+    private static func recordPath(_ version: UUID) -> String { "\(version.uuidString).json" }
+    private static func manifestPath(_ hash: String) -> String { "manifests/\(hash).json" }
+    private static func pageRecordPath(_ page: UUID) -> String { "deleted/\(page.uuidString).json" }
+    private static func inkPath(_ hash: String) -> String { "ink/\(hash).pkdrawing" }
+    private static func assetPath(_ file: String) -> String { "assets/\(file)" }
+
+    private func recordURL(_ version: UUID) -> URL { directory.appending(path: Self.recordPath(version)) }
+    private func manifestURL(_ hash: String) -> URL { directory.appending(path: Self.manifestPath(hash)) }
+    func inkURL(_ hash: String) -> URL { directory.appending(path: Self.inkPath(hash)) }
+    func assetURL(_ file: String) -> URL { directory.appending(path: Self.assetPath(file)) }
 
     // MARK: Reading
 
@@ -75,25 +80,33 @@ struct NotebookHistory: Sendable {
         return VersionContents(manifest: manifest, history: self)
     }
 
-    /// Newest first. A record that can't be read is left out, and stays where it is.
-    private func records() throws -> [Record] {
-        try Self.read(Record.self, in: directory).sorted { ($0.number, $0.version.savedAt) > ($1.number, $1.version.savedAt) }
+    /// Newest first. A record that can't be read stays where it is, and is left out or has this throw.
+    func records(skippingDamaged: Bool = true) throws -> [Record] {
+        try Self.read(Record.self, in: directory, skippingDamaged: skippingDamaged).sorted { ($0.number, $0.version.savedAt) > ($1.number, $1.version.savedAt) }
     }
 
-    /// Last deleted first.
-    private func pageRecords() throws -> [PageRecord] {
-        try Self.read(PageRecord.self, in: deletedDirectory).sorted { $0.number > $1.number }
+    /// Last deleted first. The same goes for one that can't be read.
+    func pageRecords(skippingDamaged: Bool = true) throws -> [PageRecord] {
+        try Self.read(PageRecord.self, in: deletedDirectory, skippingDamaged: skippingDamaged).sorted { $0.number > $1.number }
     }
 
-    private static func read<Value: Decodable>(_ type: Value.Type, in directory: URL) throws -> [Value] {
-        let files: [URL]
+    private static func read<Value: Decodable>(_ type: Value.Type, in directory: URL, skippingDamaged: Bool) throws -> [Value] {
+        try listing(of: directory).filter { $0.pathExtension == "json" }.compactMap { file -> Value? in
+            do {
+                return try JSONDecoder().decode(type, from: Data(contentsOf: file))
+            } catch where skippingDamaged {
+                return nil
+            }
+        }
+    }
+
+    /// Nothing when there is no such folder. One that can't be listed throws.
+    private static func listing(of directory: URL, _ keys: [URLResourceKey] = []) throws -> [URL] {
         do {
-            files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            return try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: keys)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return []
         }
-        return files.filter { $0.pathExtension == "json" }
-            .compactMap { file in (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(type, from: $0) } }
     }
 
     /// The pages that can still be put back, last deleted first. `pages` are the notebook's own where it is open; the
@@ -103,7 +116,75 @@ struct NotebookHistory: Sendable {
         let records = try pageRecords()
         // A page deleted again that couldn't be kept since is not what its record says.
         let leftOut = Set(pages.map(\.id) + waitingPages(besides: records).map(\.id))
-        return records.map(\.deleted).filter { !leftOut.contains($0.id) && now.timeIntervalSince($0.deletedAt) < Self.pageLifetime }
+        return records.map(\.deleted).filter { !leftOut.contains($0.id) && !HistoryCleanup.isExpired($0, at: now) }
+    }
+
+    // MARK: Cleaning up
+
+    /// The history of every notebook that has one.
+    static func all(in root: StorageRoot) throws -> [NotebookHistory] {
+        try listing(of: root.history).compactMap { UUID(uuidString: $0.lastPathComponent) }.map { NotebookHistory(root: root, id: $0) }
+    }
+
+    /// Whether the notebook is in the library.
+    var hasNotebook: Bool { Self.exists(package.url) }
+
+    /// Every file here, by its path in this folder, and its size.
+    func files() throws -> [String: Int] {
+        let keys: [URLResourceKey] = [.isRegularFileKey, .fileSizeKey]
+        var sizes: [String: Int] = [:]
+        let folders = [("", directory), ("manifests/", manifestsDirectory), ("deleted/", deletedDirectory), ("ink/", inkDirectory), ("assets/", assetsDirectory)]
+        for (path, folder) in folders {
+            for file in try Self.listing(of: folder, keys) {
+                let values = try file.resourceValues(forKeys: Set(keys))
+                if values.isRegularFile == true { sizes[path + file.lastPathComponent] = values.fileSize ?? 0 }
+            }
+        }
+        return sizes
+    }
+
+    /// Every file a version needs, its record among them.
+    static func files(of record: Record) -> [String] {
+        record.files + [recordPath(record.version.id), manifestPath(record.manifest)]
+    }
+
+    /// The same for a deleted page. Every string in it may name an asset, as where a notebook clears away its own.
+    static func files(of record: PageRecord) -> [String] {
+        var files = [pageRecordPath(record.deleted.id)]
+        if let hash = record.deleted.page.inkHash { files.append(inkPath(hash)) }
+        for name in NotebookPackage.strings(in: record.deleted.content) { files += [name, assetPath(name)] }
+        return files
+    }
+
+    /// Takes the record out first, so a clean-up cut short never leaves one without its files.
+    func removeRecord(of version: UUID) -> Bool { remove(Self.recordPath(version)) }
+    func removeRecord(ofPage page: UUID) -> Bool { remove(Self.pageRecordPath(page)) }
+
+    /// Whether the file is gone.
+    func remove(_ path: String) -> Bool {
+        let file = directory.appending(path: path)
+        try? FileManager.default.removeItem(at: file)
+        return !Self.exists(file)
+    }
+
+    /// Those of `files` the notebook has itself, which take no room of their own. All its ink counts while its manifest
+    /// can't be read, as that is no time to let versions go.
+    func heldByNotebook(_ files: some Sequence<String>) -> Set<String> {
+        let named = (try? JSONValue.parse(Data(contentsOf: package.manifestURL))).map(NotebookPackage.strings)
+        return Set(files.filter { file in
+            let name = URL(filePath: file).lastPathComponent
+            if file.hasPrefix("ink/") { return named?.contains(String(name.prefix(while: { $0 != "." }))) ?? true }
+            return file.hasPrefix("assets/") && Self.exists(package.assetURL(name))
+        })
+    }
+
+    /// Run once a new record is in place and the lock is let go. What can't be cleaned up now is tried again next time.
+    private func cleanUp(at now: Date) {
+        do {
+            try HistoryCleanup.run(root: root, now: now)
+        } catch {
+            Self.log.error("history couldn't be cleaned up: \(error.localizedDescription)")
+        }
     }
 
     // MARK: Saving
@@ -132,7 +213,7 @@ struct NotebookHistory: Sendable {
     func requireVersion(for reason: NotebookVersion.Reason, at now: Date) throws {
         do {
             // Their files are in the package, which is about to be replaced.
-            guard try keepPages() else { throw HistoryError.notKept }
+            guard try keepPages(at: now) else { throw HistoryError.notKept }
             try saveVersion(for: reason, at: now)
         } catch {
             Self.log.error("no version of \(id) could be saved: \(error.localizedDescription)")
@@ -151,10 +232,15 @@ struct NotebookHistory: Sendable {
     }
 
     private func save(_ current: NotebookManifest, for reason: NotebookVersion.Reason, at now: Date) throws {
+        if try addVersion(of: current, for: reason, at: now) { cleanUp(at: now) }
+    }
+
+    /// Returns whether there was a version to save.
+    private func addVersion(of current: NotebookManifest, for reason: NotebookVersion.Reason, at now: Date) throws -> Bool {
         try Self.lock.withLock {
             let last = try records().first
             // A last version from long after now was saved under a clock since put right.
-            if reason == .editing, let last, abs(now.timeIntervalSince(last.version.savedAt)) < Self.interval { return }
+            if reason == .editing, let last, abs(now.timeIntervalSince(last.version.savedAt)) < Self.interval { return false }
 
             var manifest = current
             var ink: [String: URL] = [:]
@@ -162,7 +248,7 @@ struct NotebookHistory: Sendable {
                 if let file = try inkFile(of: &manifest.pages[index]), let hash = manifest.pages[index].inkHash { ink[hash] = file }
             }
             let content = manifest.versionContent, data = try content.serialized(pretty: false), hash = NotebookPackage.hash(data)
-            guard hash != last?.manifest else { return }
+            guard hash != last?.manifest else { return false }
 
             try makeDirectories()
             for (hash, file) in ink { try keep(file, at: inkURL(hash)) }
@@ -172,8 +258,12 @@ struct NotebookHistory: Sendable {
             SaveInterruption.reached(.beforeVersionRecord, package: package.url)
             #endif
             let version = NotebookVersion(id: UUID(), notebookID: id, savedAt: now, reason: reason, title: manifest.title, pageCount: manifest.pages.count)
-            let record = Record(version: version, number: (last?.number ?? 0) + 1, modifiedAt: manifest.modifiedAt, manifest: hash)
+            // Read back from here, as an asset the package has lost may be here from an earlier version.
+            let assets = try Self.assets(in: assetsDirectory, namedIn: content).map { Self.assetPath($0.lastPathComponent) }
+            let record = Record(version: version, number: (last?.number ?? 0) + 1, modifiedAt: manifest.modifiedAt, manifest: hash,
+                                files: manifest.pages.compactMap(\.inkHash).map(Self.inkPath) + assets)
             try JSONEncoder().encode(record).write(to: recordURL(version.id), options: .atomic)
+            return true
         }
     }
 
@@ -228,11 +318,17 @@ struct NotebookHistory: Sendable {
     /// While they can't be, they are noted in the package, whose clean-up then leaves its files alone. Returns whether
     /// every one is kept, and throws only when they can't even be noted.
     @discardableResult
-    func keepPages(_ removed: [DeletedPage] = []) throws -> Bool {
+    func keepPages(_ removed: [DeletedPage] = [], at now: Date = .now) throws -> Bool {
         let hasWaiting = Self.exists(package.removedPagesURL)
         guard root.keepsHistory else { return !hasWaiting }
         guard hasWaiting || !removed.isEmpty else { return true }
-        return try Self.lock.withLock {
+        let areKept = try addPages(removed, hasWaiting: hasWaiting)
+        if areKept { cleanUp(at: now) }
+        return areKept
+    }
+
+    private func addPages(_ removed: [DeletedPage], hasWaiting: Bool) throws -> Bool {
+        try Self.lock.withLock {
             let again = Set(removed.map(\.id))
             do {
                 var records = try pageRecords()
@@ -273,7 +369,7 @@ struct NotebookHistory: Sendable {
         if let ink, let hash = page.inkHash { try keep(ink, at: inkURL(hash)) }
         for file in try Self.assets(in: package.assetsDirectory, namedIn: kept.content) { try keep(file, at: assetURL(file.lastPathComponent)) }
         let record = PageRecord(number: (records.first?.number ?? 0) + 1, deleted: kept)
-        try JSONEncoder().encode(record).write(to: deletedDirectory.appending(path: "\(page.id.uuidString).json"), options: .atomic)
+        try JSONEncoder().encode(record).write(to: directory.appending(path: Self.pageRecordPath(page.id)), options: .atomic)
         return record
     }
 
