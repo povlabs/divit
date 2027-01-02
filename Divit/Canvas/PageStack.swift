@@ -3519,14 +3519,10 @@ final class PageStackController: UIViewController, UIScrollViewDelegate, PKCanva
     func catchInk(inside outline: [CGPoint]) {
         guard inkLasso != nil, outline.count >= 3 else { return }
         settleInkTrial()
-        var caught: InkSelection = [:]
-        let box = ShapeRecognizer.bounds(of: outline)
-        for (id, frame) in stackFrames where frame.intersects(box) {
-            guard let ink = document.loadedInk(id), !ink.strokes.isEmpty else { continue }
-            let local = outline.map { CGPoint(x: $0.x - frame.minX, y: $0.y - frame.minY) }
-            caught[id] = InkLasso.strokes(in: ink, inside: local)
-        }
-        setInkSelection(caught)
+        let frames = stackFrames
+        var drawings: [UUID: PKDrawing] = [:]
+        for id in frames.keys { drawings[id] = document.loadedInk(id) }
+        setInkSelection(PageLasso.caught(inside: outline, pages: pages, drawings: drawings, frames: frames, picking: .ink).ink)
         let count = session.inkSelectionCount
         AccessibilityNotification.Announcement(count == 0 ? String(localized: "No ink selected") : String(localized: "\(count) strokes selected")).post()
     }

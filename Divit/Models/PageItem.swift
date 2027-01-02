@@ -412,11 +412,16 @@ struct PageItem: Sendable, Hashable, Identifiable {
 
     /// Scaled about its centre, a text box with its type, as far as `scales(limit:)` allows.
     func scaled(by factor: CGFloat, limit: CGFloat) -> PageItem {
-        let scales = scales(limit: limit), clamped = min(max(factor, scales.lowerBound), scales.upperBound)
+        let scales = scales(limit: limit)
+        return grown(by: min(max(factor, scales.lowerBound), scales.upperBound))
+    }
+
+    /// Scaled about its centre by a factor that `scales(limit:)` allows.
+    func grown(by factor: CGFloat) -> PageItem {
         var copy = self
-        copy.size = CGSize(width: size.width * clamped, height: size.height * clamped)
+        copy.size = CGSize(width: size.width * factor, height: size.height * factor)
         if case .text(var box) = content {
-            box.fontSize = min(max(box.fontSize * clamped, TextBox.fontSizes.lowerBound), TextBox.fontSizes.upperBound)
+            box.fontSize = min(max(box.fontSize * factor, TextBox.fontSizes.lowerBound), TextBox.fontSizes.upperBound)
             copy.content = .text(box)
             copy.size = CGSize(width: copy.size.width, height: box.height(width: copy.size.width))
         }
@@ -424,7 +429,7 @@ struct PageItem: Sendable, Hashable, Identifiable {
     }
 
     /// No smaller than a fingertip can grab or larger than `limit` on its long side. A text box is held by its type size and width instead.
-    private func scales(limit: CGFloat) -> ClosedRange<CGFloat> {
+    func scales(limit: CGFloat) -> ClosedRange<CGFloat> {
         guard let text else {
             let long = max(size.width, size.height), short = max(min(size.width, size.height), 1)
             return Self.minimumSide / short...max(limit / long, Self.minimumSide / short)

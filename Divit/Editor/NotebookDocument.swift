@@ -93,6 +93,13 @@ final class NotebookDocument {
         var isDirty: Bool { version != savedVersion }
     }
 
+    /// What one undo step replaces on the pages it names.
+    private struct PageParts {
+        var ink: [UUID: PKDrawing] = [:]
+        /// The stored list of objects, unreadable entries included. Nil for a page with none.
+        var items: [UUID: JSONValue?] = [:]
+    }
+
     private struct StepRun {
         var inked: [UUID] = []
         var restructured = false
@@ -354,16 +361,38 @@ final class NotebookDocument {
     /// its ink in memory; one that hasn't leaves the whole change undone.
     @discardableResult
     func updateInk(_ changes: [UUID: PKDrawing], actionName: String) -> Bool {
-        let before = inks.filter { changes[$0.key] != nil }.mapValues(\.drawing)
-        guard !isReadOnly, !changes.isEmpty, before.count == changes.count, changes.keys.allSatisfy({ index(of: $0) != nil }) else { return false }
-        applyInk(changes, replacing: before, actionName: actionName)
+        updateParts(ink: changes, items: [:], actionName: actionName)
+    }
+
+    /// Replaces the ink and the objects of several pages as one undo step. A page named for its ink must have it in
+    /// memory; one that hasn't, or a page that is gone, leaves the whole change undone.
+    @discardableResult
+    func updateParts(ink: [UUID: PKDrawing], items: [UUID: [PageItem]], actionName: String) -> Bool {
+        guard !isReadOnly, !ink.isEmpty || !items.isEmpty else { return false }
+        var before = PageParts(ink: inks.filter { ink[$0.key] != nil }.mapValues(\.drawing)), after = PageParts(ink: ink)
+        guard before.ink.count == ink.count, ink.keys.allSatisfy({ index(of: $0) != nil }) else { return false }
+        for (pageID, items) in items {
+            guard let index = index(of: pageID) else { return false }
+            var page = manifest.pages[index]
+            before.items.updateValue(page.extra["items"], forKey: pageID)
+            page.items = items
+            after.items.updateValue(page.extra["items"], forKey: pageID)
+        }
+        applyParts(after, replacing: before, actionName: actionName)
         return true
     }
 
     /// The step carries both sides, since the ink may be out of memory by the time it is undone or redone.
-    private func applyInk(_ changes: [UUID: PKDrawing], replacing before: [UUID: PKDrawing], actionName: String) {
-        for (pageID, drawing) in changes { replaceInk(pageID, with: drawing) }
-        undoManager.registerUndo(withTarget: self) { $0.applyInk(before, replacing: changes, actionName: actionName) }
+    private func applyParts(_ parts: PageParts, replacing before: PageParts, actionName: String) {
+        // Before the canvas hears of the ink, so it never shows a page's new ink with its old objects.
+        for (pageID, items) in parts.items {
+            guard let index = index(of: pageID) else { continue }
+            manifest.pages[index].extra["items"] = items
+            stepRun?.page = pageID
+        }
+        for (pageID, drawing) in parts.ink { replaceInk(pageID, with: drawing) }
+        if !parts.items.isEmpty { structureChanged() }
+        undoManager.registerUndo(withTarget: self) { $0.applyParts(before, replacing: parts, actionName: actionName) }
         undoManager.setActionName(actionName)
     }
 
