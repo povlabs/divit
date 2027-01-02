@@ -188,14 +188,27 @@ final class LassoEditingTests: XCTestCase {
 
     // MARK: Undo
 
+    /// Changes a selection, with the frames of the pages, and tells whether anything was changed.
+    private typealias Change = @MainActor (NotebookDocument, LassoSelection, [UUID: CGRect]) -> Bool
+
     func testEachChangeIsOneUndoStep() async throws {
-        let changes: [(name: String, change: @MainActor (NotebookDocument, LassoSelection, [UUID: CGRect]) -> Bool)] = [
-            ("moved", { $0.changeLasso($1, by: CGAffineTransform(translationX: 30, y: -20), frames: $2) != nil }),
-            ("moved on a page", { $0.changeLasso($1, by: CGAffineTransform(translationX: 0, y: 808), frames: $2) != nil }),
-            ("resized", { $0.changeLasso($1, by: CGAffineTransform(scaleX: 1.1, y: 1.1), frames: $2) != nil }),
-            ("turned", { $0.changeLasso($1, by: InkBox.turning(by: 0.3, about: CGPoint(x: 316, y: 800)), frames: $2) != nil }),
-            ("duplicated", { $0.changeLasso($1, by: CGAffineTransform(translationX: 18, y: 18), copying: true, frames: $2) != nil }),
-            ("deleted", { $0.deleteLasso($1) })
+        let changes: [(name: String, change: Change)] = [
+            ("moved", { document, selection, frames in
+                document.changeLasso(selection, by: CGAffineTransform(translationX: 30, y: -20), frames: frames) != nil
+            }),
+            ("moved on a page", { document, selection, frames in
+                document.changeLasso(selection, by: CGAffineTransform(translationX: 0, y: 808), frames: frames) != nil
+            }),
+            ("resized", { document, selection, frames in
+                document.changeLasso(selection, by: CGAffineTransform(scaleX: 1.1, y: 1.1), frames: frames) != nil
+            }),
+            ("turned", { document, selection, frames in
+                document.changeLasso(selection, by: InkBox.turning(by: 0.3, about: CGPoint(x: 316, y: 800)), frames: frames) != nil
+            }),
+            ("duplicated", { document, selection, frames in
+                document.changeLasso(selection, by: CGAffineTransform(translationX: 18, y: 18), copying: true, frames: frames) != nil
+            }),
+            ("deleted", { document, selection, _ in document.deleteLasso(selection) })
         ]
         for (name, change) in changes {
             let document = try await open([page([picture, sticker], unreadable: true), page([label]), page([])], ink: [0: [line(y: 200), line(y: 500)], 1: [line(y: 300)]])
