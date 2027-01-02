@@ -82,7 +82,7 @@ actor HandwritingIndexer {
     /// Nil for a page with text of its own.
     private nonisolated func picture(of page: NotebookPage, in package: NotebookPackage, pdf: OpenPDF) async -> UIImage? {
         if page.hasPDFText, case .pdf(let file, let index) = page.background, let sheet = pdf.page(index, of: package.assetURL(file)),
-           PDFText.isPicture(withText: sheet.string) {
+           page.isPicture(withText: sheet.string) {
             return PDFText.picture(of: sheet)
         }
         guard page.hasPicture, case .image(let file) = page.background else { return nil }
@@ -120,14 +120,15 @@ actor HandwritingIndexer {
     }
 
     /// Rendering and Vision run off the actor, so an edit's `cancel(page:)` gets through while they work.
-    /// A PDF page with next to no text of its own is a picture of a page, and is read as a scan is.
+    /// A PDF page with next to no text of its own is a picture of a page, and is read as a scan is, unless it was made
+    /// from a Word or PowerPoint file.
     private nonisolated func recognize(_ page: NotebookPage, in package: NotebookPackage, pdf: OpenPDF) async {
         let interval = signposter.beginInterval("OCR page")
         defer { signposter.endInterval("OCR page", interval) }
         var chunks: [String] = []
         if page.hasPDFText, case .pdf(let file, let index) = page.background, let sheet = pdf.page(index, of: package.assetURL(file)) {
             let text = sheet.string
-            if PDFText.isPicture(withText: text), let picture = PDFText.picture(of: sheet) {
+            if page.isPicture(withText: text), let picture = PDFText.picture(of: sheet) {
                 guard !Task.isCancelled, let lines = await Self.recognizeTextInBackground(in: picture) else { return }
                 chunks += lines
             } else if let text {
@@ -209,6 +210,13 @@ extension NotebookPage {
     var hasPDFText: Bool {
         if case .pdf = background, paperID == nil { return true }
         return false
+    }
+
+    /// Whether the page's PDF is read as a picture. A page made from a Word or PowerPoint file has the words that were
+    /// typed in it, however few, so it is only when it has none.
+    fileprivate func isPicture(withText text: String?) -> Bool {
+        if original != nil, let text, text.contains(where: { !$0.isWhitespace }) { return false }
+        return PDFText.isPicture(withText: text)
     }
 
     /// A scanned sheet or a photo fills the page: its printed words are read for search.

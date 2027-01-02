@@ -786,11 +786,11 @@ extension PageItem {
 
 extension NotebookPage {
     /// Every file in `assets/` its objects and layers name: pictures, voice notes and object ink, that of a layer or a
-    /// cell that can't otherwise be read included.
+    /// cell that can't otherwise be read included. Also the file the page was made from.
     var objectFiles: [String] {
         let items = extra["items"]?.arrayValue ?? []
         return items.flatMap { PageItem(json: $0)?.files ?? PageItem.inkFiles(namedIn: $0.objectValue ?? [:]) }
-            + layerEntries.compactMap { $0["ink"]?.inkName }
+            + layerEntries.compactMap { $0["ink"]?.inkName } + [original?.file].compactMap { $0 }
     }
 
     /// Back to front. Entries this version can't read stay in the manifest untouched, behind the rest.

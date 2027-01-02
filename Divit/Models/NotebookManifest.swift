@@ -119,6 +119,25 @@ extension NotebookPage {
     }
 }
 
+/// The Word or PowerPoint file that pages were made from, kept with the notebook.
+struct OriginalFile: Sendable, Hashable {
+    /// Its name in assets/.
+    let file: String
+    /// Its name as it was imported, with the extension.
+    let name: String
+}
+
+extension NotebookPage {
+    /// Named by every page made from it, so it stays as long as one of them does. Older builds keep it as an unknown key.
+    var original: OriginalFile? {
+        get {
+            guard let file = extra["original"]?["file"]?.stringValue, !file.isEmpty else { return nil }
+            return OriginalFile(file: file, name: extra["original"]?["name"]?.stringValue ?? file)
+        }
+        set { extra["original"] = newValue.map { .object(["file": .string($0.file), "name": .string($0.name)]) } }
+    }
+}
+
 /// One layer of a page's ink and objects. Objects name theirs (`PageItem.layer`); ink is kept in one file per layer.
 struct PageLayer: Sendable, Hashable, Identifiable {
     var id: UUID

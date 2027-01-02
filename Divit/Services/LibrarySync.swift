@@ -803,8 +803,8 @@ enum LibrarySync {
         return lacking
     }
 
-    /// The pictures, voice notes and object ink a package's manifest names, as paths in it. A name that leads out of
-    /// `assets/` is none of them.
+    /// The pictures, voice notes, object ink and original files a package's manifest names, as paths in it. A name that
+    /// leads out of `assets/` is none of them.
     private static func itemFiles(ofPackage package: URL) -> Set<String> {
         let names = readManifest(ofPackage: package)?.pages.flatMap(\.objectFiles) ?? []
         return Set(names.filter { !$0.isEmpty && !$0.hasPrefix(".") && !$0.contains("/") }.map { "assets/\($0)" })

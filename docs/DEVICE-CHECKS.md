@@ -420,6 +420,29 @@ Sharing from Files to Divit on the iPad Pro 11-inch simulator (iOS 27.0) made th
 
 For [issue 26](https://github.com/owaisazmal/OwlLuna/issues/26), also try an iCloud PDF whose download was removed, the same offline, and a retry once it can be reached.
 
+## Word and PowerPoint files
+
+Do this before the import screen ships. Until then no button opens these files, so it needs the branch that adds the screen.
+
+Use real files, not ones made for a test:
+
+- From Word: a handout of ten pages or more with a header, a footer, page numbers, lists, pictures, and a table with lines and one without. Also one with two sections, columns, a text box, footnotes, an equation, and Arabic or Hebrew.
+- From PowerPoint: a deck with a dark background, pictures, a chart, a table, a hidden slide and speaker notes. Also one over 100 MB, full of photos.
+- From Google Docs and Google Slides: a document and a deck, each downloaded as `.docx` or `.pptx`.
+- Each of them exported as a PDF from the app it was made in, to compare with.
+- A file with a password, one cut short, and an `.xlsx`.
+
+1. Import each file. Compare the page count and the preview with the PDF, then import it and go through the pages.
+2. Search the library for a word from the first page, one from the last, and one from a slide with a single word.
+3. Write on a page, close the notebook and open it again.
+4. Import the large deck and the longest Word file on the oldest iPad you have. Write down the time and the memory in Xcode.
+5. Turn on Airplane Mode and import one Word and one PowerPoint file again.
+6. Import the file with a password, the one cut short and the `.xlsx`.
+
+Expect: every slide that isn't hidden is a page that looks like the PDF, with its background to the edges and no notes. Word pages have their margins, lines on the right table only, no line cut in two or shown twice, and a new page at each page break. What differs is in the known limits in [ARCHITECTURE.md](ARCHITECTURE.md#word-and-powerpoint-files), and words that no page shows are listed before importing. Search finds all the words. Nothing changes without a connection. The three bad files each say what is wrong and suggest a PDF. The app never closes by itself.
+
+Keep: each file that looks wrong, if it may be shared, with a screenshot of the page beside the PDF.
+
 ## SVG export
 
 Use a notebook with a ruled page of handwriting in every ink, some of it highlighted, an imported PDF page, a page with a photo, a sticker, a text box and study tape, and a whiteboard.

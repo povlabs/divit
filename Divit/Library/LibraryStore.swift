@@ -162,6 +162,21 @@ final class LibraryStore {
         }
     }
 
+    /// A notebook of the pages made from a Word or PowerPoint file, with the file itself kept in it. The draft's files go
+    /// once it is in, and stay after a failure, so it can be tried again.
+    @discardableResult
+    func importOffice(_ draft: OfficeDraft, folder: FolderRecord?) async throws -> UUID {
+        let id = try await importPages(folder: folder) { package in
+            let file = try await package.importAsset(from: draft.pdf, ext: "pdf")
+            var pages = try await PDFImport.pages(in: package, file: file, password: nil, progress: nil)
+            let kept = try await package.importAsset(from: draft.original, ext: draft.original.pathExtension)
+            for index in pages.indices { pages[index].original = OriginalFile(file: kept, name: draft.original.lastPathComponent) }
+            return (draft.name, pages)
+        }
+        draft.discard()
+        return id
+    }
+
     /// A new notebook whose pages are sheets scanned with the camera.
     @discardableResult
     func importScan(_ images: [UIImage], folder: FolderRecord?) async throws -> UUID {

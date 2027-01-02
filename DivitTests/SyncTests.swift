@@ -1633,6 +1633,32 @@ final class SyncTests: XCTestCase {
         }
     }
 
+    func testAnImportedNotebookWaitsForItsOriginalFileOnADeviceThatNeverHadIt() async throws {
+        let talk = try await makeNotebook("Talk", on: a)
+        let package = NotebookPackage(root: a, id: talk.id)
+        let contents = Data("a presentation".utf8)
+        let name = try await package.writeAsset(contents, ext: "pptx")
+        var manifest = try await package.readManifest().manifest
+        for page in manifest.pages.indices { manifest.pages[page].original = OriginalFile(file: name, name: "Talk.pptx") }
+        try await package.writeManifest(manifest)
+        try await sync(a)
+        let synced = cloud.package(talk.id).appending(path: "assets/\(name)")
+        try FileManager.default.removeItem(at: synced)
+
+        let early = try await sync(b)
+        XCTAssertEqual(early.waiting, [talk.id])
+        XCTAssertEqual(early.pulled, [])
+        XCTAssertEqual(b.packageIDs(), [], "it doesn't come in without the file")
+
+        try arrive(contents, at: synced)
+        let later = try await sync(b)
+        XCTAssertEqual(later.pulled, [talk.id])
+        let arrived = NotebookPackage(root: b, id: talk.id)
+        let pages = try await arrived.readManifest().manifest.pages
+        XCTAssertEqual(pages.map(\.original), Array(repeating: OriginalFile(file: name, name: "Talk.pptx"), count: 2))
+        XCTAssertEqual(try Data(contentsOf: arrived.assetURL(name)), contents)
+    }
+
     /// A voice note or a picture put on the first page as the editor saves it. Returns where its file lies in a package.
     private func place(voice: Bool, in id: UUID, on root: StorageRoot, after seconds: TimeInterval) async throws -> String {
         let package = NotebookPackage(root: root, id: id)
