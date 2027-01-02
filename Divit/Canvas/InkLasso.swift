@@ -44,7 +44,7 @@ enum InkLasso {
                 total += 1
                 if contains(polygon, sample.location.applying(stroke.transform)) { inside += 1 }
             }
-            return total > 0 && Double(inside) >= 0.6 * Double(total) ? index : nil
+            return total > 0 && Double(inside) >= PageLasso.leastShare * Double(total) ? index : nil
         }
     }
 
