@@ -59753,6 +59753,74 @@
         }
       }
     },
+    "This file couldn't be read. It may be damaged or not fully downloaded yet. If it opens in Word or PowerPoint, export it as a PDF there, then import the PDF." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei konnte nicht gelesen werden. Vielleicht ist sie beschädigt oder noch nicht vollständig geladen. Wenn sie sich in Word oder PowerPoint öffnen lässt, exportiere sie dort als PDF und importiere dann das PDF."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer este archivo. Puede que esté dañado o que aún no se haya descargado del todo. Si se abre en Word o PowerPoint, expórtalo allí como PDF y luego importa el PDF."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’a pas pu être lu. Il est peut-être endommagé ou pas encore entièrement téléchargé. S’il s’ouvre dans Word ou PowerPoint, exportez-le en PDF depuis l’app, puis importez le PDF."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取此文件。它可能已损坏或尚未完全下载。如果能在 Word 或 PowerPoint 中打开，请在其中将它导出为 PDF，然后导入该 PDF。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取此檔案。它可能已損毀，或尚未完整下載。如果能在 Word 或 PowerPoint 中打開，請在其中將它匯出為 PDF，然後匯入該 PDF。"
+          }
+        }
+      }
+    },
+    "This file couldn't be turned into pages. Export it as a PDF from Word or PowerPoint, then import the PDF." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei konnte nicht in Seiten umgewandelt werden. Exportiere sie in Word oder PowerPoint als PDF und importiere dann das PDF."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo convertir este archivo en páginas. Expórtalo como PDF desde Word o PowerPoint y luego importa el PDF."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’a pas pu être converti en pages. Exportez-le en PDF depuis Word ou PowerPoint, puis importez le PDF."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将此文件转换为页面。请在 Word 或 PowerPoint 中将它导出为 PDF，然后导入该 PDF。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法將此檔案轉換為頁面。請在 Word 或 PowerPoint 中將它匯出為 PDF，然後匯入該 PDF。"
+          }
+        }
+      }
+    },
     "This file is a backup of a whole library. Restore it in Settings › Backup." : {
       "localizations" : {
         "de" : {
@@ -59783,6 +59851,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此檔案是整個書庫的備份。請在「設定」›「備份」中回復。"
+          }
+        }
+      }
+    },
+    "This file is password protected. Remove the password in Word or PowerPoint, or export it as a PDF there, then import it again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist passwortgeschützt. Entferne das Passwort in Word oder PowerPoint oder exportiere sie dort als PDF und importiere sie dann erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo está protegido con contraseña. Quita la contraseña en Word o PowerPoint, o expórtalo allí como PDF, y vuelve a importarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est protégé par un mot de passe. Supprimez le mot de passe dans Word ou PowerPoint, ou exportez-le en PDF depuis l’app, puis importez-le à nouveau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件受密码保护。请在 Word 或 PowerPoint 中移除密码，或在其中将它导出为 PDF，然后重新导入。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此檔案受密碼保護。請在 Word 或 PowerPoint 中移除密碼，或在其中將它匯出為 PDF，然後再匯入一次。"
+          }
+        }
+      }
+    },
+    "This file is too large to import. Export it as a PDF from Word or PowerPoint, then import the PDF." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist zu groß zum Importieren. Exportiere sie in Word oder PowerPoint als PDF und importiere dann das PDF."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo es demasiado grande para importarlo. Expórtalo como PDF desde Word o PowerPoint y luego importa el PDF."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est trop volumineux pour être importé. Exportez-le en PDF depuis Word ou PowerPoint, puis importez le PDF."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件太大，无法导入。请在 Word 或 PowerPoint 中将它导出为 PDF，然后导入该 PDF。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此檔案太大，無法匯入。請在 Word 或 PowerPoint 中將它匯出為 PDF，然後匯入該 PDF。"
           }
         }
       }
@@ -60647,6 +60783,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這是來自其他裝置的較新版本。你的版本已保留在書庫中，名為「%@」。"
+          }
+        }
+      }
+    },
+    "This isn't a Word (.docx) or PowerPoint (.pptx) file. Export it as a PDF from Word or PowerPoint, or from the app it was made in, then import the PDF." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist keine Word-Datei (.docx) oder PowerPoint-Datei (.pptx). Exportiere sie in Word oder PowerPoint oder in der App, mit der sie erstellt wurde, als PDF und importiere dann das PDF."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este no es un archivo de Word (.docx) ni de PowerPoint (.pptx). Expórtalo como PDF desde Word o PowerPoint, o desde la app con la que se creó, y luego importa el PDF."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’est pas un fichier Word (.docx) ni PowerPoint (.pptx). Exportez-le en PDF depuis Word ou PowerPoint, ou depuis l’app qui l’a créé, puis importez le PDF."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不是 Word (.docx) 或 PowerPoint (.pptx) 文件。请在 Word、PowerPoint 或制作它的 App 中将它导出为 PDF，然后导入该 PDF。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這不是 Word (.docx) 或 PowerPoint (.pptx) 檔案。請在 Word、PowerPoint 或製作它的 App 中將它匯出為 PDF，然後匯入該 PDF。"
           }
         }
       }
