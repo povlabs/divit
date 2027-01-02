@@ -365,7 +365,7 @@ On close, after a successful save, files nothing references are removed. The und
 
 ### Earlier versions and deleted pages
 
-`NotebookHistory` keeps both in `History/<notebook id>/`, beside the library and on this device only ([why](../.kalfa/decisions/0000-history-stays-beside-the-library.md)):
+`NotebookHistory` keeps both in `History/<notebook id>/`, beside the library and on this device only ([why](../.kalfa/decisions/0042-history-stays-beside-the-library.md)):
 
 ```
 <version id>.json             one record per version: when, why, title, and the files it needs
