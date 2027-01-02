@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 /// Why a Word or PowerPoint file can't come in. Each message names the way that always works: a PDF.
 enum OfficeImportError: LocalizedError, Equatable, CaseIterable {
@@ -34,6 +35,8 @@ struct OfficeFile: Sendable {
     let text: String
     /// How many slides are not hidden. Nil for a Word file.
     let shownSlides: Int?
+    /// In points. Nil for a Word file, and when the file gives no size that PowerPoint allows.
+    let slideSize: CGSize?
 
     static func read(_ url: URL, limits: OfficeLimits = .standard) throws -> OfficeFile {
         let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
@@ -49,10 +52,11 @@ struct OfficeFile: Sendable {
         try package.archive.checkUnpackedSize(limit: limits.unpackedBytes)
         switch kind {
         case .word:
-            return OfficeFile(kind: kind, text: try OfficeText(contents).text, shownSlides: nil)
+            return OfficeFile(kind: kind, text: try OfficeText(contents).text, shownSlides: nil, slideSize: nil)
         case .powerPoint:
             let shown = try package.slides(of: main, contents).map { try OfficeText(package.part($0)) }.filter { !$0.isHidden }
-            return OfficeFile(kind: kind, text: shown.map(\.text).joined(separator: "\n"), shownSlides: shown.count)
+            return OfficeFile(kind: kind, text: shown.map(\.text).joined(separator: "\n"), shownSlides: shown.count,
+                              slideSize: try package.slideSize(contents))
         }
     }
 }
@@ -97,6 +101,18 @@ private struct OfficePackage {
             guard let target = targets[id] else { throw OfficeImportError.damaged }
             return target
         }
+    }
+
+    /// The file gives it in units of 1/12,700 of a point. PowerPoint allows 1 to 56 inches.
+    func slideSize(_ contents: Data) throws -> CGSize? {
+        let allowed = 914_400.0...51_206_400.0
+        var size: CGSize?
+        try OfficeXML.read(contents, start: { name, attributes in
+            guard name == "sldSz", let width = attributes["cx"].flatMap(Double.init), let height = attributes["cy"].flatMap(Double.init),
+                  allowed.contains(width), allowed.contains(height) else { return }
+            size = CGSize(width: width / 12_700, height: height / 12_700)
+        })
+        return size
     }
 
     /// A part has the type given for its own name, or else the one for its extension. Either way is valid for the main

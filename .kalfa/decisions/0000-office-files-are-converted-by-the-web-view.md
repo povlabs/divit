@@ -1,0 +1,3 @@
+# Word and PowerPoint files are converted by the system's web view
+
+Word and PowerPoint files are turned into pages on the iPad, by loading them in a hidden `WKWebView` with web addresses blocked and capturing parts of it with `pdf(configuration:)`. Files must never leave the iPad and only Apple frameworks are allowed, which rules out a server and other converters; printing the web view was tried first and loses backgrounds, colours, size and margins. The price is that the result depends on the iPadOS version and is not exact, so the original stays with the notebook and messages suggest exporting a PDF from Word or PowerPoint.

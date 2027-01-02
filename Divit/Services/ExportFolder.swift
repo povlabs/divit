@@ -1,9 +1,10 @@
 import Foundation
 
-/// The folders in tmp that exports and backups are written into, one each. A folder goes once the sheet offering it
-/// has closed and every share or print of it has finished; what a quit left behind goes at the next launch.
+/// The folders in tmp that exports and backups are written into, and Word and PowerPoint files are converted in, one
+/// each. An export's or a backup's goes once the sheet offering it has closed and every share or print of it has
+/// finished, a converted file's with its draft; what a quit left behind goes at the next launch.
 enum ExportFolder {
-    enum Kind: String, CaseIterable { case export, backup }
+    enum Kind: String, CaseIterable { case export, backup, office }
 
     /// What earlier versions wrote into a folder named only by a UUID, which a cancelled export left empty.
     private static let legacyExtensions: Set<String> = ["pdf", "png", "mp4"]
@@ -57,7 +58,7 @@ enum ExportFolder {
         }
     }
 
-    /// Removes the export and backup folders in `parent` made before `date`, and nothing else.
+    /// Removes the folders of these kinds in `parent` made before `date`, and nothing else.
     @discardableResult
     static func sweep(_ parent: URL = FileManager.default.temporaryDirectory, madeBefore date: Date) -> Int {
         let keys: Set<URLResourceKey> = [.isDirectoryKey, .isSymbolicLinkKey, .creationDateKey]

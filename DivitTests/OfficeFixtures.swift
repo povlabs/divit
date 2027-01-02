@@ -1,6 +1,7 @@
 import Foundation
 
-/// Word and PowerPoint files made in code, with only the parts a reader needs.
+/// Word and PowerPoint files made in code. A Word file has only the parts a reader needs, a presentation all that the
+/// system needs to draw it.
 enum OfficeFixtures {
     enum Packing {
         /// As Word and PowerPoint write a part: its sizes, then its data.
@@ -20,6 +21,27 @@ enum OfficeFixtures {
     struct Slide {
         var text: String
         var isHidden = false
+        /// Colours are six hex digits.
+        var background = "FFFFFF"
+        var color = "000000"
+        /// A web address that the slide takes a picture from.
+        var linkedPicture: String?
+        var notes: String?
+    }
+
+    private struct Relation {
+        var id: String
+        var type: String
+        var target: String
+        var isExternal = false
+    }
+
+    /// A part beside the main one, with its full name in the file.
+    private struct Part {
+        var name: String
+        var type: String
+        var contents: String
+        var relations: [Relation] = []
     }
 
     // MARK: Files
@@ -40,22 +62,32 @@ enum OfficeFixtures {
     }
 
     /// The slides' parts are numbered from last to first, as nothing promises that their names follow their order.
-    static func powerPoint(_ slides: [Slide], packing: Packing = .usual, typing: Typing = .byName) throws -> Data {
+    /// `size` is in units of 1/12,700 of a point. PowerPoint always lists the master of the notes, and the system refuses
+    /// a file with notes that doesn't.
+    static func powerPoint(_ slides: [Slide], packing: Packing = .usual, typing: Typing = .byName,
+                           size: (width: Int, height: Int) = (12_192_000, 6_858_000), listsNotesMaster: Bool = true) throws -> Data {
+        let hasNotes = slides.contains { $0.notes != nil }, listsNotes = hasNotes && listsNotesMaster
         let numbers = slides.indices.map { slides.count - $0 }
         let list = numbers.map { "<p:sldId id=\"\(255 + $0)\" r:id=\"rId\($0)\"/>" }.joined()
-        var parts = basicParts(main: "ppt/presentation.xml", type: "presentationml.presentation", typing: typing, contents: """
-            <p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" \
-            xmlns:r="\(relationships)"><p:sldIdLst>\(list)</p:sldIdLst></p:presentation>
-            """)
-        let slideRelations = numbers.map { (id: "rId\($0)", type: "slide", target: "slides/slide\($0).xml") }
-        parts.append((name: "ppt/_rels/presentation.xml.rels", data: relations(slideRelations)))
+        let notesList = listsNotes ? "<p:notesMasterIdLst><p:notesMasterId r:id=\"rIdNotes\"/></p:notesMasterIdLst>" : ""
+        let contents = """
+            <p:presentation \(slideNames)>\
+            <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdMaster"/></p:sldMasterIdLst>\(notesList)\
+            <p:sldIdLst>\(list)</p:sldIdLst><p:sldSz cx="\(size.width)" cy="\(size.height)"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>
+            """
+        var relations = numbers.map { Relation(id: "rId\($0)", type: "slide", target: "slides/slide\($0).xml") }
+        relations.append(Relation(id: "rIdMaster", type: "slideMaster", target: "slideMasters/slideMaster1.xml"))
+        relations.append(Relation(id: "rIdTheme", type: "theme", target: "theme/theme1.xml"))
+        if listsNotes { relations.append(Relation(id: "rIdNotes", type: "notesMaster", target: "notesMasters/notesMaster1.xml")) }
+
+        var others = [theme(1), slideMaster, slideLayout]
+        if hasNotes { others += [theme(2), notesMaster] }
         for (slide, number) in Swift.zip(slides, numbers) {
-            parts.append((name: "ppt/slides/slide\(number).xml", data: xml("""
-                <p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" \
-                xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"\(slide.isHidden ? " show=\"0\"" : "")>\
-                <p:cSld><p:spTree><p:sp><p:txBody><a:p><a:r><a:t>\(slide.text)</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>
-                """)))
+            others.append(part(for: slide, number: number, size: size))
+            if let notes = slide.notes { others.append(notesPart(notes, number: number)) }
         }
+        var parts = basicParts(main: "ppt/presentation.xml", type: "presentationml.presentation", typing: typing, contents: contents, others: others)
+        parts.append((name: "ppt/_rels/presentation.xml.rels", data: Self.relations(relations)))
         return try zip(parts, packing: packing)
     }
 
@@ -73,23 +105,141 @@ enum OfficeFixtures {
         Data("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n\(contents)".utf8)
     }
 
-    private static func basicParts(main: String, type: String, typing: Typing = .byName, contents: String) -> [(name: String, data: Data)] {
-        let mainType = "application/vnd.openxmlformats-officedocument.\(type).main+xml"
+    private static func basicParts(main: String, type: String, typing: Typing = .byName, contents: String,
+                                   others: [Part] = []) -> [(name: String, data: Data)] {
+        let office = "application/vnd.openxmlformats-officedocument"
+        let mainType = "\(office).\(type).main+xml"
         let types = switch typing {
         case .byName: "<Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/\(main)\" ContentType=\"\(mainType)\"/>"
         case .byExtension: "<Default Extension=\"xml\" ContentType=\"\(mainType)\"/>"
         }
-        return [(name: "[Content_Types].xml", data: xml("""
-            <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\
-            <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\(types)</Types>
-            """)),
-         (name: "_rels/.rels", data: relations([(id: "rId1", type: "officeDocument", target: main)])),
-         (name: main, data: xml(contents))]
+        let otherTypes = others.map { "<Override PartName=\"/\($0.name)\" ContentType=\"\(office).\($0.type)+xml\"/>" }.joined()
+        var parts: [(name: String, data: Data)] = [
+            (name: "[Content_Types].xml", data: xml("""
+                <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\
+                <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\(types)\(otherTypes)</Types>
+                """)),
+            (name: "_rels/.rels", data: relations([Relation(id: "rId1", type: "officeDocument", target: main)])),
+            (name: main, data: xml(contents))
+        ]
+        for part in others {
+            parts.append((name: part.name, data: xml(part.contents)))
+            guard !part.relations.isEmpty, let slash = part.name.lastIndex(of: "/") else { continue }
+            let file = part.name[part.name.index(after: slash)...]
+            parts.append((name: "\(part.name[..<slash])/_rels/\(file).rels", data: relations(part.relations)))
+        }
+        return parts
     }
 
-    private static func relations(_ all: [(id: String, type: String, target: String)]) -> Data {
-        let list = all.map { "<Relationship Id=\"\($0.id)\" Type=\"\(relationships)/\($0.type)\" Target=\"\($0.target)\"/>" }.joined()
+    private static func relations(_ all: [Relation]) -> Data {
+        let list = all.map { relation in
+            let mode = relation.isExternal ? " TargetMode=\"External\"" : ""
+            return "<Relationship Id=\"\(relation.id)\" Type=\"\(relationships)/\(relation.type)\" Target=\"\(relation.target)\"\(mode)/>"
+        }.joined()
         return xml("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\(list)</Relationships>")
+    }
+
+    // MARK: Parts of a presentation
+
+    private static let slideNames = """
+        xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" \
+        xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="\(relationships)"
+        """
+
+    private static let colorMap = """
+        <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" \
+        accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+        """
+
+    private static func fill(_ color: String) -> String { "<a:solidFill><a:srgbClr val=\"\(color)\"/></a:solidFill>" }
+
+    private static func background(_ color: String) -> String {
+        "<p:bg><p:bgPr>\(fill(color))<a:effectLst/></p:bgPr></p:bg>"
+    }
+
+    private static func shapes(_ contents: String) -> String {
+        """
+        <p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm>\
+        <a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>\(contents)</p:spTree>
+        """
+    }
+
+    private static func place(x: Int, y: Int, width: Int, height: Int) -> String {
+        """
+        <a:xfrm><a:off x="\(x)" y="\(y)"/><a:ext cx="\(width)" cy="\(height)"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+        """
+    }
+
+    private static func part(for slide: Slide, number: Int, size: (width: Int, height: Int)) -> Part {
+        let box = place(x: size.width / 10, y: size.height / 10, width: size.width * 8 / 10, height: size.height / 2)
+        var contents = """
+            <p:sp><p:nvSpPr><p:cNvPr id="2" name="Text"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>\(box)<a:noFill/></p:spPr>\
+            <p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="4400">\(fill(slide.color))\
+            <a:latin typeface="Calibri"/></a:rPr><a:t>\(slide.text)</a:t></a:r></a:p></p:txBody></p:sp>
+            """
+        var relations = [Relation(id: "rId1", type: "slideLayout", target: "../slideLayouts/slideLayout1.xml")]
+        if let address = slide.linkedPicture {
+            let corner = place(x: 0, y: size.height * 7 / 10, width: size.width / 5, height: size.height / 5)
+            contents += """
+                <p:pic><p:nvPicPr><p:cNvPr id="3" name="Picture"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr>\
+                <p:blipFill><a:blip r:link="rId2"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>\(corner)</p:spPr></p:pic>
+                """
+            relations.append(Relation(id: "rId2", type: "image", target: address, isExternal: true))
+        }
+        if slide.notes != nil {
+            relations.append(Relation(id: "rId3", type: "notesSlide", target: "../notesSlides/notesSlide\(number).xml"))
+        }
+        return Part(name: "ppt/slides/slide\(number).xml", type: "presentationml.slide", contents: """
+            <p:sld \(slideNames)\(slide.isHidden ? " show=\"0\"" : "")><p:cSld>\(background(slide.background))\(shapes(contents))</p:cSld>\
+            <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>
+            """, relations: relations)
+    }
+
+    private static func notesPart(_ notes: String, number: Int) -> Part {
+        let box = """
+            <p:sp><p:nvSpPr><p:cNvPr id="2" name="Notes"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr/>\
+            <p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US"/><a:t>\(notes)</a:t></a:r></a:p></p:txBody></p:sp>
+            """
+        return Part(name: "ppt/notesSlides/notesSlide\(number).xml", type: "presentationml.notesSlide", contents: """
+            <p:notes \(slideNames)><p:cSld>\(shapes(box))</p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>
+            """, relations: [Relation(id: "rId1", type: "notesMaster", target: "../notesMasters/notesMaster1.xml"),
+                             Relation(id: "rId2", type: "slide", target: "../slides/slide\(number).xml")])
+    }
+
+    private static let slideMaster = Part(name: "ppt/slideMasters/slideMaster1.xml", type: "presentationml.slideMaster", contents: """
+        <p:sldMaster \(slideNames)><p:cSld>\(background("FFFFFF"))\(shapes(""))</p:cSld>\(colorMap)\
+        <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>\
+        <p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>
+        """, relations: [Relation(id: "rId1", type: "slideLayout", target: "../slideLayouts/slideLayout1.xml"),
+                         Relation(id: "rId2", type: "theme", target: "../theme/theme1.xml")])
+
+    private static let slideLayout = Part(name: "ppt/slideLayouts/slideLayout1.xml", type: "presentationml.slideLayout", contents: """
+        <p:sldLayout \(slideNames) type="blank"><p:cSld name="Blank">\(shapes(""))</p:cSld>\
+        <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>
+        """, relations: [Relation(id: "rId1", type: "slideMaster", target: "../slideMasters/slideMaster1.xml")])
+
+    private static let notesMaster = Part(name: "ppt/notesMasters/notesMaster1.xml", type: "presentationml.notesMaster", contents: """
+        <p:notesMaster \(slideNames)><p:cSld>\(background("FFFFFF"))\(shapes(""))</p:cSld>\(colorMap)</p:notesMaster>
+        """, relations: [Relation(id: "rId1", type: "theme", target: "../theme/theme2.xml")])
+
+    private static func theme(_ number: Int) -> Part {
+        let colors = ["dk1": "000000", "lt1": "FFFFFF", "dk2": "44546A", "lt2": "E7E6E6", "accent1": "4472C4", "accent2": "ED7D31",
+                      "accent3": "A5A5A5", "accent4": "FFC000", "accent5": "5B9BD5", "accent6": "70AD47", "hlink": "0563C1", "folHlink": "954F72"]
+        // The order is part of the format.
+        let order = ["dk1", "lt1", "dk2", "lt2", "accent1", "accent2", "accent3", "accent4", "accent5", "accent6", "hlink", "folHlink"]
+        let scheme = order.map { "<a:\($0)><a:srgbClr val=\"\(colors[$0] ?? "000000")\"/></a:\($0)>" }.joined()
+        let font = "<a:latin typeface=\"Calibri\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/>"
+        let fills = String(repeating: "<a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>", count: 3)
+        let line = "<a:ln w=\"6350\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill></a:ln>"
+        let effects = String(repeating: "<a:effectStyle><a:effectLst/></a:effectStyle>", count: 3)
+        return Part(name: "ppt/theme/theme\(number).xml", type: "theme", contents: """
+            <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office"><a:themeElements>\
+            <a:clrScheme name="Office">\(scheme)</a:clrScheme>\
+            <a:fontScheme name="Office"><a:majorFont>\(font)</a:majorFont><a:minorFont>\(font)</a:minorFont></a:fontScheme>\
+            <a:fmtScheme name="Office"><a:fillStyleLst>\(fills)</a:fillStyleLst><a:lnStyleLst>\(line)\(line)\(line)</a:lnStyleLst>\
+            <a:effectStyleLst>\(effects)</a:effectStyleLst><a:bgFillStyleLst>\(fills)</a:bgFillStyleLst></a:fmtScheme>\
+            </a:themeElements></a:theme>
+            """)
     }
 
     // MARK: ZIP
