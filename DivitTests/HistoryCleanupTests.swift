@@ -206,10 +206,13 @@ final class HistoryCleanupTests: XCTestCase {
         await save(document, at: start.addingTimeInterval(-32 * day))
         let written = try await package.readManifest().manifest
         let expiredInk = try XCTUnwrap(written.pages[0].inkHash), keptInk = try XCTUnwrap(written.pages[1].inkHash)
-        document.removePages([pages[0]])
-        await save(document, at: start.addingTimeInterval(-31 * day))
-        document.removePages([pages[1]])
-        await save(document, at: start.addingTimeInterval(-29 * day))
+        // A page is dated as it is taken out, not as that is saved.
+        for (page, age) in [(pages[0], 31.0), (pages[1], 29.0)] {
+            let deletedAt = start.addingTimeInterval(-age * day)
+            document.historyClock = { deletedAt }
+            document.removePages([page])
+            await save(document, at: deletedAt)
+        }
         await document.collectGarbage()
 
         let history = historyOf(id, in: store)
