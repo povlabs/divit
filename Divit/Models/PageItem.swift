@@ -303,8 +303,8 @@ struct PageItem: Sendable, Hashable, Identifiable {
         case tape(TapeColor)
         /// Plays when it is tapped.
         case voice(VoiceNote)
-        /// A table, a piece of handwriting, or something made by a newer version: kept as read and not drawn. The first
-        /// two are read through `table` and `ink`.
+        /// A table, a piece of handwriting, or something made by a newer version: kept as read. The first two are read
+        /// through `table` and `ink`. Of these only a table is drawn, and not yet on the editor's page.
         case unknown
     }
 
@@ -749,6 +749,9 @@ extension PageItem {
             newValue.write(to: &raw)
         }
     }
+
+    /// Whether exports draw it: content this version knows, or a table it can read.
+    var isDrawn: Bool { content != .unknown || table != nil }
 
     /// Nil for any other kind, and for handwriting whose file or own size can't be read. Setting it follows the same rule as `table`.
     var ink: PageInk? {

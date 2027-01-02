@@ -110,7 +110,8 @@ enum NotebookExporter {
                         let page = Whiteboard.whole(page, ink: ink)
                         let bounds = CGRect(origin: .zero, size: page.size)
                         context.beginPage(withBounds: bounds, pageInfo: [:])
-                        PageRenderer.drawBackground(page, assets: assets, in: context.cgContext, size: page.size, links: links, paper: options.paper)
+                        PageRenderer.drawBackground(page, assets: assets, in: context.cgContext, size: page.size, links: links, paper: options.paper,
+                                                    inkScale: options.inkScale, evenHighlights: options.evenHighlights)
                         // Destinations are placed in the PDF's own space, which runs up the page.
                         if linked.contains(page.id) { context.addDestination(withName: page.id.uuidString, at: CGPoint(x: 0, y: page.size.height)) }
                         if page.hasItems {

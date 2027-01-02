@@ -174,6 +174,9 @@ final class PagePaperView: UIView {
     /// One piece as an opaque image. Safe on any thread: it touches no layer.
     nonisolated static func image(of page: NotebookPage, assets: URL, unit: CGFloat, density: CGFloat, pixels: CGRect, night: Bool = false,
                                   items: Bool = false, links: LinkTitles? = nil) -> CGImage? {
+        // The zoom window leaves tables out, as the page it writes on still does.
+        var page = page
+        if items, page.hasItems, page.items.contains(where: { $0.table != nil }) { page.items.removeAll { $0.table != nil } }
         let width = Int(pixels.width), height = Int(pixels.height)
         let deep = items && page.hasItems || PageRenderer.isPaperSeeThrough(page, assets: assets)
         let format = CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue

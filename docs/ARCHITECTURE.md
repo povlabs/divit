@@ -88,7 +88,7 @@ A stroke Draw and Hold straightens is judged as drawn and not reshaped. Strokes 
 
 ## Pictures, stickers and bookmarks
 
-A page's `items` (back to front, in page points) and its `bookmark` are extra fields on the page in the manifest, so older builds keep them as unknown fields. An item of an unknown kind is kept and not drawn.
+A page's `items` (back to front, in page points) and its `bookmark` are extra fields on the page in the manifest, so older builds keep them as unknown fields. An item of an unknown kind is kept and not drawn, except a table in exports and thumbnails.
 
 `PageItemRenderer` draws items between the paper and the ink, so a sticker stays vector in a PDF. In the editor they are live views between the paper and the canvas, and the paper tiles skip them (`drawBackground(items: false)`), so moving one never redraws paper or touches the canvas. Each change is one undo step through `NotebookDocument.updateItems`.
 
@@ -112,13 +112,15 @@ A link's `destination` is a page, another notebook or a web address, stored unde
 
 ## Locks, groups, layers, tables and handwriting objects
 
-The format has a place for these, and no screen makes or draws one yet. [The decision record](../.kalfa/decisions/0047-new-page-parts-are-extra-keys.md) has the keys and the rules for the features that will.
+The format has a place for these. No screen makes one yet, and only tables are drawn, in exports and thumbnails. [The decision record](../.kalfa/decisions/0047-new-page-parts-are-extra-keys.md) has the keys and the rules for the features that will.
 
 - Any item takes `locked`, `group` and `layer` (`PageItem.isLocked`, `group`, `layer`).
 - A page's `layers` are `PageLayer`s, back to front.
-- `PageItem.table` and `PageItem.ink` read a table and a piece of handwriting. Their `content` stays `.unknown`, so screens and exports pass over them.
+- `PageItem.table` and `PageItem.ink` read a table and a piece of handwriting. Their `content` stays `.unknown`, so the editor's page passes over them. `PageItem.isDrawn` says what exports draw: everything known, and a table that can be read.
 
 Tables can be changed in code, though no screen does it yet. The edits are methods on `PageTable` (`Models/PageTableEdits.swift`): insert, remove, move and resize rows and columns, and set a cell's words or ink. The last row and the last column can't be removed. A row is always tall enough for its words and grows to the bottom of new ink, and it never shrinks by itself. `PageItem.updateTable` keeps the table's scale and its top left corner on the page. `NotebookDocument.updateTable` and `setCellInk` make each change one undo step, and `duplicateItem` copies any item.
+
+`TableArt` draws a table inside `PageItemRenderer`, so PDFs, images, thumbnails, time-lapses and the SVG's pictures all show it, and a whiteboard's sheet takes it in. It has one scale both ways, from the table's top left corner. Each cell is cut at its border: ink wider than its cell is not squashed, and stays whole in the file. Cell ink goes through `InkVectors` in the page's own ink style, and is read with `NotebookPackage.objectInk`, which checks names as `readObjectInk` does. Missing or damaged ink leaves the rest of the table drawn. `appearanceKey` has a mark for pages with a table, so thumbnails from before are made again. `PageTable.spokenCell` gives VoiceOver's words for a cell; no view uses it yet. The editor's page and the zoom window don't show tables until they can be selected.
 
 They are extra keys at schema 2, so older builds keep them. Each type holds its entry as read in `raw` and writes only what changed over it. Layers and cells that can't be read stay in the file, but a row or column that is removed takes all its cells with it, readable or not. A table with a row or column that can't be read is kept whole.
 
@@ -268,7 +270,7 @@ A page range is `Input.narrowed(to:)`, which keeps the whole notebook so links u
 
 ## SVG export
 
-`NotebookExporter.exportSVG` writes one file a page from `PageSVG`: a `paper` group (the colour as a `<rect>`, and ruling, an imported page or a photo as one picture), an `items` group with each picture, sticker, text box and link as an `<image>` of it alone placed by a `transform`, the `ink` group, and a `tape` group over it for study tape and voice notes. Pictures are base64 in `xlink:href`, PNG where see-through and JPEG for opaque photos, at 2 pixels a point for paper and 3 for items, and never over 4096 pixels. A text box keeps its words in a `<desc>`.
+`NotebookExporter.exportSVG` writes one file a page from `PageSVG`: a `paper` group (the colour as a `<rect>`, and ruling, an imported page or a photo as one picture), an `items` group with each picture, sticker, text box, table and link as an `<image>` of it alone placed by a `transform`, the `ink` group, and a `tape` group over it for study tape and voice notes. Pictures are base64 in `xlink:href`, PNG where see-through and JPEG for opaque photos, at 2 pixels a point for paper and 3 for items, and never over 4096 pixels. A text box or a table keeps its words in a `<desc>`.
 
 `InkSVG` writes one child of the `ink` group for each stroke, `ink-1` onwards in the order written. Pen, fineliner and fountain pen use the geometry `InkVectors` gives the PDF (`round`, `oval`, `swept`), and the fountain pen's hulls are merged into one outline with `CGPath.normalized`. The inks the PDF draws as pictures are flat shapes here: what their tip sweeps and one opacity, fitted to PencilKit's own pictures. The highlighter has `mix-blend-mode: multiply`, which only reaches the paper while no group above `ink` has an opacity, a clip or a filter. A stroke rubbed out in part carries a `<clipPath>`, and one stretched unevenly a `matrix`. `InkSVGTests` and `PageSVGTests` draw what was written with a small reader and compare it with `InkVectors` and `PageRenderer`.
 

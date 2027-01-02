@@ -20,7 +20,7 @@ enum Whiteboard {
     static func contentBounds(of page: NotebookPage, ink: PKDrawing) -> CGRect? {
         var bounds = ink.strokes.isEmpty ? CGRect.null : ink.bounds
         if page.hasItems {
-            for item in page.items where item.content != .unknown { bounds = bounds.union(item.boundingBox) }
+            for item in page.items where item.isDrawn { bounds = bounds.union(item.boundingBox) }
         }
         return bounds.isNull || bounds.isEmpty ? nil : bounds
     }
