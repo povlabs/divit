@@ -17,7 +17,7 @@ enum HistoryCleanup {
     static func run(root: StorageRoot, now: Date = .now, byteLimit: Int = HistoryCleanup.byteLimit) throws {
         try NotebookHistory.lock.withLock {
             let notebooks = Set(try root.listPackageIDs())
-            var shelves: [Shelf] = [], total = 0
+            var shelves: [HistoryShelf] = [], total = 0
             for history in try NotebookHistory.all(in: root) {
                 // Looked for twice, in case a sync was swapping the notebook while the library was listed.
                 guard notebooks.contains(history.id) || history.hasNotebook else {
@@ -25,7 +25,7 @@ enum HistoryCleanup {
                     continue
                 }
                 do {
-                    var shelf = try Shelf(history)
+                    var shelf = try HistoryShelf(history)
                     shelf.thin(at: now)
                     shelves.append(shelf)
                     total += shelf.files.values.reduce(0, +)
@@ -71,7 +71,7 @@ enum HistoryCleanup {
     }
 
     /// The oldest go first, whichever notebook they are of, but never a notebook's newest.
-    private static func makeRoom(in shelves: inout [Shelf], taking bytes: Int, byteLimit: Int) {
+    private static func makeRoom(in shelves: inout [HistoryShelf], taking bytes: Int, byteLimit: Int) {
         var used = bytes
         guard used > byteLimit else { return }
         let oldest = shelves.indices
@@ -89,7 +89,7 @@ enum HistoryCleanup {
 }
 
 /// One notebook's history as it is cleaned up, every record read. It can't be made while one can't be.
-private struct Shelf {
+private struct HistoryShelf {
     let history: NotebookHistory
     /// Newest first.
     private(set) var versions: [NotebookHistory.Record]
