@@ -291,9 +291,10 @@ final class LibraryStore {
         let newID = UUID()
         let source = root.package(sourceID)
         let copy = try await assemble(newID) { package in
-            let destination = package.url
+            let destination = package.url, removedPages = package.removedPagesURL
             try await Task.detached(priority: .userInitiated) {
                 try FileManager.default.copyItem(at: source, to: destination)
+                try? FileManager.default.removeItem(at: removedPages)
                 try CardFiles.renew(in: destination)
             }.value
             return try await package.updateManifest { manifest in

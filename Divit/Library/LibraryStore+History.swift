@@ -1,6 +1,6 @@
 import Foundation
 
-/// A notebook's earlier versions, kept behind the same lock as the notebook.
+/// A notebook's earlier versions and deleted pages, kept behind the same lock as the notebook.
 extension LibraryStore {
     /// Newest first. Saves an open notebook first.
     func versions(of notebook: UUID) async throws -> [NotebookVersion] {
@@ -59,6 +59,36 @@ extension LibraryStore {
         index(written)
         indexHandwriting(package: NotebookPackage(root: root, id: newID), pages: written.pages)
         return newID
+    }
+
+    /// Last deleted first. Leaves out pages that are back in the notebook. Saves an open notebook first.
+    func deletedPages(of notebook: UUID, now: Date = .now) async throws -> [DeletedPage] {
+        let history = try await unlockedHistory(of: notebook)
+        let pages = DocumentRegistry.shared.document(for: notebook)?.pages
+        return try await Task.detached(priority: .userInitiated) { try history.deletedPages(missingFrom: pages, at: now) }.value
+    }
+
+    /// Puts the page where it was and returns its index. One undo step when the notebook is open.
+    @discardableResult
+    func putBackPage(_ pageID: UUID, in notebook: UUID, now: Date = .now) async throws -> Int {
+        guard let deleted = try await deletedPages(of: notebook, now: now).first(where: { $0.id == pageID }) else { throw HistoryError.missing }
+        guard record(notebook)?.isReadOnly != true else { throw HistoryError.readOnly }
+        let registry = DocumentRegistry.shared
+        await registry.whenReleased(notebook)
+        if let document = registry.document(for: notebook) { return try await document.putBack(deleted) }
+        guard registry.take(notebook) else { throw HistoryError.busy }
+        // As for a restore: a sync leaves a notebook the library is changing.
+        registry.willChange(notebook)
+        defer {
+            registry.didChange(notebook)
+            registry.release(notebook)
+        }
+        let package = NotebookPackage(root: root, id: notebook)
+        let manifest = try await package.putBack(deleted, at: now)
+        index(manifest)
+        indexHandwriting(package: package, pages: manifest.pages)
+        guard let place = manifest.pages.firstIndex(where: { $0.id == pageID }) else { throw HistoryError.missing }
+        return place
     }
 
     /// The only way to a notebook's history from the library. Today's lock covers versions from before it too.

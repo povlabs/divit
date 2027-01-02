@@ -571,8 +571,10 @@ enum LibrarySync {
     // MARK: Copying notebooks
 
     /// Thumbnails are made again where they're needed, and a file set aside as damaged, or the note telling of it, stays on the device it was found on.
+    /// So does the note of deleted pages still to be kept there.
     private static func travels(_ relative: String) -> Bool {
-        !relative.hasPrefix("thumbs/") && relative != "thumbs" && !relative.contains(".corrupt") && relative != NotebookPackage.recoveryNoteFile
+        !relative.hasPrefix("thumbs/") && relative != "thumbs" && !relative.contains(".corrupt")
+            && relative != NotebookPackage.recoveryNoteFile && relative != NotebookPackage.removedPagesFile
     }
 
     private static func path(of url: URL, in package: URL) -> String {

@@ -44,7 +44,10 @@ struct RecoveryNote: Codable, Sendable {
 
 struct SaveSnapshot: Sendable {
     var manifest: NotebookManifest
+    /// Of the pages taken out too, where theirs isn't saved yet.
     var ink: [UUID: PKDrawing]
+    /// Pages taken out since the last save.
+    var removed: [DeletedPage] = []
     /// The time an earlier version saved by this save goes by.
     var takenAt = Date.now
 }
@@ -72,9 +75,12 @@ actor NotebookPackage {
 
     static let manifestFile = "manifest.json"
     static let recoveryNoteFile = "recovery.json"
+    static let removedPagesFile = "removed-pages.json"
 
     nonisolated var manifestURL: URL { url.appending(path: Self.manifestFile) }
     nonisolated var recoveryNoteURL: URL { url.appending(path: Self.recoveryNoteFile) }
+    /// Names the pages taken out that history couldn't keep yet. While it is there, no files but thumbnails are cleared away.
+    nonisolated var removedPagesURL: URL { url.appending(path: Self.removedPagesFile) }
     nonisolated var previousManifestURL: URL { url.appending(path: "manifest.prev.json") }
     nonisolated var inkDirectory: URL { url.appending(path: "ink", directoryHint: .isDirectory) }
     nonisolated var assetsDirectory: URL { url.appending(path: "assets", directoryHint: .isDirectory) }
@@ -281,6 +287,8 @@ actor NotebookPackage {
         for index in manifest.pages.indices {
             if let hash = hashes[manifest.pages[index].id] { manifest.pages[index].inkHash = hash }
         }
+        // Before the manifest lets go of them. One that can't be kept doesn't hold up the save.
+        try NotebookHistory(root: root, id: id).keepPages(snapshot.removed)
         #if DEBUG
         SaveInterruption.reached(.beforeManifest, package: url)
         #endif
@@ -342,6 +350,24 @@ actor NotebookPackage {
         keepVersion(before: manifest)
         try replaceManifest(with: manifest)
         return manifest
+    }
+
+    /// Brings a deleted page's files back from history, for a manifest about to name it again.
+    func bringBack(_ deleted: DeletedPage) throws {
+        try NotebookHistory(root: root, id: id).putFiles(of: deleted)
+        for recording in deleted.recordings {
+            if let transcript = recording.transcriptFile { try restoreTranscriptText(recording.id, from: transcript) }
+        }
+    }
+
+    /// Puts a deleted page back in a notebook that isn't open.
+    func putBack(_ deleted: DeletedPage, at now: Date) throws -> NotebookManifest {
+        try bringBack(deleted)
+        return try updateManifest { manifest in
+            manifest.putBack(deleted)
+            // Later than what it replaces even by a clock that runs behind, as for a restore.
+            manifest.modifiedAt = max(now, manifest.modifiedAt.addingTimeInterval(0.01))
+        }
     }
 
     /// Rewrites how the notebook is filed and leaves every other key as it was, so a manifest saved by a newer
@@ -500,7 +526,8 @@ actor NotebookPackage {
     /// Removes ink, text, thumbnails and assets that the saved manifest no longer references.
     /// Only call once the manifest is on disk and no undo history can bring those pages back.
     /// Nothing but stale thumbnails is removed while a damaged manifest is set aside or the manifest was
-    /// rebuilt, since the files may be all that's left of what the damaged copy listed.
+    /// rebuilt, since the files may be all that's left of what the damaged copy listed, or while history couldn't keep
+    /// a deleted page, whose only copy they are.
     func collectGarbage(keeping manifest: NotebookManifest) {
         let fileManager = FileManager.default
         let currentThumbs = Set(manifest.pages.flatMap { page in PageThumbnailer.keys(for: page).map { thumbURL(page.id, key: $0).lastPathComponent } })
@@ -508,7 +535,8 @@ actor NotebookPackage {
         where !currentThumbs.contains(file.lastPathComponent) {
             try? fileManager.removeItem(at: file)
         }
-        guard manifest.extra[Self.rebuiltKey] == nil, !hasQuarantinedManifest() else { return }
+        guard manifest.extra[Self.rebuiltKey] == nil, !hasQuarantinedManifest(),
+              (try? NotebookHistory(root: root, id: id).keepPages()) == true else { return }
 
         let manifestDate = manifestURL.contentModificationDate ?? .distantPast
         var keep = Set(manifest.pages.map(\.id.uuidString))
