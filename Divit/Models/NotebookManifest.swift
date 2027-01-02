@@ -60,6 +60,7 @@ struct NotebookPage: Sendable, Hashable, Identifiable {
         copy.id = UUID()
         copy.day = nil
         copy.extra["bookmark"] = nil
+        copy.plannerEntry?.isCopy = true
         return copy
     }
 
