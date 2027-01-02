@@ -250,6 +250,29 @@ A sheet that large can't stand in a stack fitted to the widest page, so `PageSta
 
 A PDF shared to the app, opened from Files or dropped on its icon arrives through `onOpenURL` as a copy in an inbox (`IncomingPDFs`). `LibraryRootView` holds it until the app is ready and the splash has gone, then `IncomingPDFDesk` asks where it goes on a card. `IncomingPDFOffer` picks the notebooks offered, those `LibraryStore.takesPages` allows, opened last first. New Notebook hands the PDFs to the shelf's import as before; a notebook takes them through `LibraryStore.addPDF`. The card has no button to hang from, so it hangs from the foot of the bar, centred on what is on show, and waits for anything already presented over the screen to go. The editor's full-screen cover carries the same stage as the library. `-sharePDF <name>` (with `-sharePDFAfter <seconds>`) stands in for a share.
 
+## Word and PowerPoint files
+
+The storage and logic are built, but no screen uses them yet. `OfficeImport.prepare` copies the file to a temporary folder, checks it (`OfficeFile`), converts it to a PDF and returns an `OfficeDraft` with its page count, page sizes, previews and missing words. Nothing is added until `LibraryStore.importOffice`, which goes the way of a PDF and keeps the original in `assets/`, named by every page made from it (`NotebookPage.original`). `discard()` removes a draft that isn't wanted. What a file is comes from its contents, not its name, so exports from Google Docs and Google Slides take the same path. `OfficeLimits` holds the limits: 200 MB, 1 GB unpacked and 500 pages.
+
+`OfficeRenderer` loads the file in a hidden web view that can't reach the web and captures parts of it ([why](../.kalfa/decisions/0000-office-files-are-converted-by-the-web-view.md)). A slide is one capture, scaled to the slide size in the file. A Word file comes as one long page, in which the system leaves things out. `WordParts` reads them from the file, and a script puts them back:
+
+- The size and font of text that names none, from the file's defaults.
+- The lines of tables, when the table or its style has them. Tables are matched by their order. If the web view has another number of them, none gets lines.
+- Page breaks, which are form feeds in the text.
+
+The script then shrinks tables and pictures wider than the text and measures every line, picture and table row. `WordPages` cuts above whatever would cross the foot of a page, and each slice is drawn between the margins of a page of its own. It is captured at four times its size, as only whole pixels can be captured and a line can start at a part of one.
+
+The copy is never exact. Known limits:
+
+- A Word header shows once, at the start, and a footer once, at the end.
+- Page breaks can differ from Word's. A new section always starts a page, and a paragraph set to start on a new page doesn't.
+- All pages take the paper and margins of the first section. Columns become one.
+- List indents are lost, and column widths may differ.
+- Fonts the iPad doesn't have are replaced.
+- Footnotes, endnotes and equations aren't shown. Their words are in the draft's `missingWords`, as are any others that no page has.
+- Links are shown but can't be tapped.
+- No real file from Word, PowerPoint, Google Docs or Google Slides has been tried: the tests make theirs in code. Files with several sections, columns, text boxes, footnotes, equations or right-to-left text have only been tried in one small made-up file. [DEVICE-CHECKS.md](DEVICE-CHECKS.md#word-and-powerpoint-files) has the check.
+
 ## Locked notebooks
 
 The lock is a flag, not encryption: `library.locked` in the manifest and `isLocked` in the index. Locking stamps `library.changedAt.locked` instead of dating the notebook, so sync settles it as library state. `NotebookLock` asks with `LAContext` and keeps unlocked notebooks in memory only. The library asks before opening one, and `EditorScreen` lays `LockedNotebookView` over every other way in and whenever the scene isn't active, so pages never show in the app switcher. An editor on screen keeps its notebook open as it is locked (`divitKeepOpen`) and locks it again when it goes, so a notebook without one must never be left unlocked. `-fakeUnlock` and its variants stand in for Face ID.

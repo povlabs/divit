@@ -31,12 +31,14 @@ struct OfficeLimits: Sendable {
 /// not its name or its maker, so an export from Google Docs or Google Slides is read the same way.
 struct OfficeFile: Sendable {
     let kind: OfficeKind
-    /// The words of the Word body, or of the slides that are not hidden.
+    /// The words of the Word body and its notes, or of the slides that are not hidden.
     let text: String
     /// How many slides are not hidden. Nil for a Word file.
     let shownSlides: Int?
     /// In points. Nil for a Word file, and when the file gives no size that PowerPoint allows.
     let slideSize: CGSize?
+    /// What the system leaves out of a Word file. Nil for a PowerPoint file.
+    let word: WordParts?
 
     static func read(_ url: URL, limits: OfficeLimits = .standard) throws -> OfficeFile {
         let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
@@ -52,11 +54,16 @@ struct OfficeFile: Sendable {
         try package.archive.checkUnpackedSize(limit: limits.unpackedBytes)
         switch kind {
         case .word:
-            return OfficeFile(kind: kind, text: try OfficeText(contents).text, shownSlides: nil, slideSize: nil)
+            // The system shows no notes, so their words are only here to be noticed as missing.
+            let notes = try ["footnotes", "endnotes"].compactMap { try package.part(ofType: $0, namedBy: main) }
+            let text = try ([contents] + notes).map { try OfficeText($0).text }.filter { !$0.isEmpty }.joined(separator: "\n")
+            let word = try WordParts(document: contents, styles: package.part(ofType: "styles", namedBy: main),
+                                     theme: package.part(ofType: "theme", namedBy: main))
+            return OfficeFile(kind: kind, text: text, shownSlides: nil, slideSize: nil, word: word)
         case .powerPoint:
             let shown = try package.slides(of: main, contents).map { try OfficeText(package.part($0)) }.filter { !$0.isHidden }
             return OfficeFile(kind: kind, text: shown.map(\.text).joined(separator: "\n"), shownSlides: shown.count,
-                              slideSize: try package.slideSize(contents))
+                              slideSize: try package.slideSize(contents), word: nil)
         }
     }
 }
@@ -77,6 +84,13 @@ private struct OfficePackage {
     func part(_ name: String) throws -> Data {
         guard let part = try archive.part(name, limit: limit) else { throw OfficeImportError.damaged }
         return part
+    }
+
+    /// The first part of a type that another one names, such as a document's styles. Nil when there is none.
+    func part(ofType type: String, namedBy part: String) throws -> Data? {
+        guard try archive.part(Self.relationshipsName(of: part), limit: limit) != nil,
+              let target = try relationships(of: part).first(where: { $0.type.hasSuffix("/\(type)") })?.target else { return nil }
+        return try archive.part(target, limit: limit)
     }
 
     /// The part the file starts from, and its kind. A whole ZIP file without one is another kind of file, as is one whose
@@ -139,13 +153,22 @@ private struct OfficePackage {
 
     /// The parts that one part names. The file as a whole, with no name, names its main part.
     private func relationships(of part: String) throws -> [Relationship] {
-        let folder = part.split(separator: "/").dropLast().map { $0 + "/" }.joined()
+        let folder = Self.folder(of: part)
         var all: [Relationship] = []
-        try OfficeXML.read(self.part("\(folder)_rels/\(part.dropFirst(folder.count)).rels"), start: { name, attributes in
+        try OfficeXML.read(self.part(Self.relationshipsName(of: part)), start: { name, attributes in
             guard name == "Relationship", let id = attributes["Id"], let type = attributes["Type"], let target = attributes["Target"] else { return }
             all.append(Relationship(id: id, type: type, target: Self.path(target, from: folder)))
         })
         return all
+    }
+
+    private static func folder(of part: String) -> String {
+        part.split(separator: "/").dropLast().map { $0 + "/" }.joined()
+    }
+
+    private static func relationshipsName(of part: String) -> String {
+        let folder = Self.folder(of: part)
+        return "\(folder)_rels/\(part.dropFirst(folder.count)).rels"
     }
 
     /// The name of a part in the archive. One that starts with a slash counts from the top, any other from `folder`.
@@ -160,7 +183,7 @@ private struct OfficePackage {
 
 // MARK: Words
 
-/// The words of a Word body or of one slide, a line for each paragraph.
+/// The words of a Word body, of its notes or of one slide, a line for each paragraph.
 private struct OfficeText {
     let text: String
     let isHidden: Bool
@@ -208,7 +231,7 @@ private struct OfficeText {
 }
 
 /// Reads XML from start to end, with the names of elements without their prefix. XML that breaks off is a damaged file.
-private final class OfficeXML: NSObject, XMLParserDelegate {
+final class OfficeXML: NSObject, XMLParserDelegate {
     private let start: (String, [String: String]) -> Void
     private let end: (String) -> Void
     private let text: (String) -> Void

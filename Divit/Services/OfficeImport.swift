@@ -13,18 +13,17 @@ enum OfficeImport {
                 return try OfficeFile.read(original, limits: limits)
             }
             let pdf = folder.appending(path: "pages.pdf")
-            switch file.kind {
-            case .word:
-                throw OfficeImportError.notConverted
-            case .powerPoint:
+            // The system goes by the extension, which the file's own name may not have.
+            let source = folder.appending(path: file.word == nil ? "source.pptx" : "source.docx")
+            try await inBackground { try FileManager.default.copyItem(at: original, to: source) }
+            if let word = file.word {
+                try await OfficeRenderer.convertDocument(source, parts: word, pageLimit: limits.pages, to: pdf)
+            } else {
                 let count = file.shownSlides ?? 0
                 guard count <= limits.pages else { throw OfficeImportError.tooLarge }
-                // The system goes by the extension, which the file's own name may not have.
-                let source = folder.appending(path: "slides.pptx")
-                try await inBackground { try FileManager.default.copyItem(at: original, to: source) }
                 try await OfficeRenderer.convertSlides(of: source, count: count, size: file.slideSize, to: pdf)
-                try? FileManager.default.removeItem(at: source)
             }
+            try? FileManager.default.removeItem(at: source)
             return try await inBackground {
                 guard let pages = PDFDocument(url: pdf) else { throw OfficeImportError.notConverted }
                 let sheets = (0..<pages.pageCount).compactMap(pages.page(at:))

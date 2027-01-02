@@ -1,7 +1,6 @@
 import Foundation
 
-/// Word and PowerPoint files made in code. A Word file has only the parts a reader needs, a presentation all that the
-/// system needs to draw it.
+/// Word and PowerPoint files made in code, with the parts that a reader and the system need.
 enum OfficeFixtures {
     enum Packing {
         /// As Word and PowerPoint write a part: its sizes, then its data.
@@ -53,6 +52,54 @@ enum OfficeFixtures {
 
     static func word(body: String, packing: Packing = .usual) throws -> Data {
         try zip(wordParts(body: body), packing: packing)
+    }
+
+    /// A Word file with the parts beside its text that Word and Google Docs write too. `styles` go inside `w:styles`,
+    /// `notes` are footnotes, numbered from 1, `textFont` is the theme's, and `picture` is a PNG that `picture(width:height:)`
+    /// shows.
+    static func word(body: String, styles: String, textFont: String? = nil, notes: [String] = [], picture: Data? = nil,
+                     packing: Packing = .usual) throws -> Data {
+        var others = [Part(name: "word/styles.xml", type: "wordprocessingml.styles", contents: "<w:styles \(wordNames)>\(styles)</w:styles>")]
+        var relations = [Relation(id: "rIdStyles", type: "styles", target: "styles.xml")]
+        if let textFont {
+            others.append(theme(1, name: "word/theme/theme1.xml", textFont: textFont))
+            relations.append(Relation(id: "rIdTheme", type: "theme", target: "theme/theme1.xml"))
+        }
+        if !notes.isEmpty {
+            let list = Swift.zip(1..., notes).map { "<w:footnote w:id=\"\($0)\"><w:p><w:r><w:t>\($1)</w:t></w:r></w:p></w:footnote>" }.joined()
+            others.append(Part(name: "word/footnotes.xml", type: "wordprocessingml.footnotes", contents: "<w:footnotes \(wordNames)>\(list)</w:footnotes>"))
+            relations.append(Relation(id: "rIdNotes", type: "footnotes", target: "footnotes.xml"))
+        }
+        var parts = basicParts(main: "word/document.xml", type: "wordprocessingml.document", contents: """
+            <w:document \(wordNames)><w:body>\(body)</w:body></w:document>
+            """, others: others)
+        if let picture {
+            parts.append((name: "word/media/image1.png", data: picture))
+            relations.append(Relation(id: "rIdPicture", type: "image", target: "media/image1.png"))
+        }
+        parts.append((name: "word/_rels/document.xml.rels", data: Self.relations(relations)))
+        return try zip(parts, packing: packing)
+    }
+
+    /// A paragraph with the file's picture, its size in points.
+    static func picture(width: Int, height: Int) -> String {
+        let extent = "cx=\"\(width * 12_700)\" cy=\"\(height * 12_700)\"", drawing = "http://schemas.openxmlformats.org/drawingml/2006"
+        return """
+            <w:p><w:r><w:drawing><wp:inline xmlns:wp="\(drawing)/wordprocessingDrawing"><wp:extent \(extent)/><wp:docPr id="1" name="Picture"/>\
+            <a:graphic xmlns:a="\(drawing)/main"><a:graphicData uri="\(drawing)/picture"><pic:pic xmlns:pic="\(drawing)/picture">\
+            <pic:nvPicPr><pic:cNvPr id="1" name="Picture"/><pic:cNvPicPr/></pic:nvPicPr>\
+            <pic:blipFill><a:blip r:embed="rIdPicture"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>\
+            <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext \(extent)/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>\
+            </pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>
+            """
+    }
+
+    /// The paper and margins of a section, in twentieths of a point, with the same margin on all sides.
+    static func section(width: Int = 11_906, height: Int = 16_838, margin: Int = 1440, more: String = "") -> String {
+        """
+        <w:sectPr><w:pgSz w:w="\(width)" w:h="\(height)"/><w:pgMar w:top="\(margin)" w:right="\(margin)" w:bottom="\(margin)" \
+        w:left="\(margin)" w:header="708" w:footer="708" w:gutter="0"/>\(more)</w:sectPr>
+        """
     }
 
     static func wordParts(body: String, typing: Typing = .byName) -> [(name: String, data: Data)] {
@@ -117,7 +164,8 @@ enum OfficeFixtures {
         var parts: [(name: String, data: Data)] = [
             (name: "[Content_Types].xml", data: xml("""
                 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\
-                <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\(types)\(otherTypes)</Types>
+                <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\
+                <Default Extension="png" ContentType="image/png"/>\(types)\(otherTypes)</Types>
                 """)),
             (name: "_rels/.rels", data: relations([Relation(id: "rId1", type: "officeDocument", target: main)])),
             (name: main, data: xml(contents))
@@ -138,6 +186,8 @@ enum OfficeFixtures {
         }.joined()
         return xml("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\(list)</Relationships>")
     }
+
+    private static let wordNames = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"\(relationships)\""
 
     // MARK: Parts of a presentation
 
@@ -222,17 +272,17 @@ enum OfficeFixtures {
         <p:notesMaster \(slideNames)><p:cSld>\(background("FFFFFF"))\(shapes(""))</p:cSld>\(colorMap)</p:notesMaster>
         """, relations: [Relation(id: "rId1", type: "theme", target: "../theme/theme2.xml")])
 
-    private static func theme(_ number: Int) -> Part {
+    private static func theme(_ number: Int, name: String? = nil, textFont: String = "Calibri") -> Part {
         let colors = ["dk1": "000000", "lt1": "FFFFFF", "dk2": "44546A", "lt2": "E7E6E6", "accent1": "4472C4", "accent2": "ED7D31",
                       "accent3": "A5A5A5", "accent4": "FFC000", "accent5": "5B9BD5", "accent6": "70AD47", "hlink": "0563C1", "folHlink": "954F72"]
         // The order is part of the format.
         let order = ["dk1", "lt1", "dk2", "lt2", "accent1", "accent2", "accent3", "accent4", "accent5", "accent6", "hlink", "folHlink"]
         let scheme = order.map { "<a:\($0)><a:srgbClr val=\"\(colors[$0] ?? "000000")\"/></a:\($0)>" }.joined()
-        let font = "<a:latin typeface=\"Calibri\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/>"
+        let font = "<a:latin typeface=\"\(textFont)\"/><a:ea typeface=\"\"/><a:cs typeface=\"\"/>"
         let fills = String(repeating: "<a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>", count: 3)
         let line = "<a:ln w=\"6350\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill></a:ln>"
         let effects = String(repeating: "<a:effectStyle><a:effectLst/></a:effectStyle>", count: 3)
-        return Part(name: "ppt/theme/theme\(number).xml", type: "theme", contents: """
+        return Part(name: name ?? "ppt/theme/theme\(number).xml", type: "theme", contents: """
             <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office"><a:themeElements>\
             <a:clrScheme name="Office">\(scheme)</a:clrScheme>\
             <a:fontScheme name="Office"><a:majorFont>\(font)</a:majorFont><a:minorFont>\(font)</a:minorFont></a:fontScheme>\
