@@ -104,6 +104,8 @@ Reading checks the version first, then the paper, the size and the ink, and thro
 
 A page made from a template has its own copy of the paper and the ink (`EditorSession.addPage(after:saved:)`), so changing or deleting the template leaves it whole. The copy is marked with the template's ID, as custom paper is. A template can change and keep its ID, so the notebook uses an earlier copy again only when the contents match too. `PaperChoice.list` is the order for choosing paper: templates, custom papers, then the built-in ones. No screen uses templates yet, and backup and iCloud sync leave `Templates/` out.
 
+A template is shared in the same format (`TemplateFile`): one file named after it in an `export-` folder, without the ID it has on the sender's iPad. Opening a file checks it as above and gives a `PendingTemplate` to preview, and nothing is added until `PendingTemplate.add(to:)`. The pending template gets a new ID when it is opened, so it never replaces one already there, and adding it twice adds it once.
+
 ## Text boxes and links
 
 `TextBox` and `PageLink` are entries in the same `items` list, so they behave like pictures. `TextBox.height(width:)` and `TextBox.draw` share one attributed string (`typeset`), so a box wraps the same in the editor, a thumbnail and a PDF, where it stays real text. Typing happens in a `UITextView` over the box, scaled to the baked zoom so it wraps where the page does.

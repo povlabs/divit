@@ -48,15 +48,16 @@ struct PageTemplate: Sendable, Identifiable {
 }
 
 extension PageTemplate {
-    func encoded() throws -> Data {
+    /// A file to send leaves out the ID, which only means something on this iPad.
+    func encoded(keepingID: Bool = true) throws -> Data {
         var object: [String: JSONValue] = [
             "version": .number(Double(Self.currentVersion)),
-            "id": .string(id.uuidString),
             "name": .string(name),
             "paper": paper.json,
             "width": .number(Double(size.width)),
             "height": .number(Double(size.height)),
         ]
+        if keepingID { object["id"] = .string(id.uuidString) }
         if let ink, !ink.strokes.isEmpty { object["ink"] = .string(ink.dataRepresentation().base64EncodedString()) }
         return try JSONValue.object(object).serialized()
     }
