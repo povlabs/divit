@@ -81,7 +81,7 @@ final class WordImportTests: XCTestCase {
     /// A picture of a page, `scale` pixels to a point.
     private struct Pixels {
         let width: Int, height: Int
-        private var bytes: [UInt8]
+        private let bytes: [UInt8]
 
         @MainActor init(_ draft: OfficeDraft, page: Int, scale: CGFloat) async throws {
             let preview = await draft.preview(page: page, width: draft.pageSizes[page].width * scale)

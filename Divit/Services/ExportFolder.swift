@@ -28,7 +28,8 @@ enum ExportFolder {
         }
     }
 
-    static func make<T>(_ kind: Kind, filling work: (URL) async throws -> T) async throws -> T {
+    /// The same for work that waits, on whichever actor calls it.
+    nonisolated(nonsending) static func make<T>(_ kind: Kind, filling work: (URL) async throws -> T) async throws -> T {
         let folder = try make(kind)
         do {
             return try await work(folder)
