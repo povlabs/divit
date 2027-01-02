@@ -818,11 +818,11 @@ extension NotebookPage {
 
     var hasItems: Bool { extra["items"] != nil }
 
-    /// Everything typed on the page or in its presenter notes, for search.
+    /// Everything typed on the page, in its tables' cells or in its presenter notes, for search.
     var typedText: String {
         let notes = notes
         guard hasItems else { return notes }
-        let boxes = items.compactMap { $0.text?.string.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let boxes = items.compactMap { ($0.text?.string ?? $0.table?.typedText)?.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         return (boxes + (notes.isEmpty ? [] : [notes])).joined(separator: "\n")
     }
 }

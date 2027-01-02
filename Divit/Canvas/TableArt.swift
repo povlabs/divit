@@ -111,6 +111,76 @@ extension PageTable {
     }
 }
 
+/// A cell's ink on a page: its file in `assets/`, the cell's size in the table's own points, and the way from the cell's
+/// top left corner to the page.
+struct CellInk: Sendable, Hashable {
+    var file: String
+    var size: CGSize
+    var toPage: CGAffineTransform
+
+    /// What the cell's handwriting is read from: its file, which never changes, and how much of it the cell shows.
+    var readingKey: String { "\(file)@\(Double(size.width)),\(Double(size.height))" }
+
+    /// The strokes that show in the cell, put where they lie on the page and cut at the cell's border. None when the file
+    /// is missing or damaged.
+    func strokes(assets: URL) -> [PKStroke] {
+        guard case .ink(let drawing) = NotebookPackage.objectInk(file, in: assets) else { return [] }
+        let cell = CGRect(origin: .zero, size: size)
+        return drawing.strokes.compactMap { stroke -> PKStroke? in
+            guard stroke.renderBounds.intersects(cell) else { return nil }
+            var placed = stroke
+            if !cell.contains(stroke.renderBounds) {
+                // A mask is in the stroke's own space, before its transform.
+                var border = stroke.transform.inverted()
+                var shown = CGPath(rect: cell, transform: &border)
+                if let mask = stroke.mask { shown = mask.cgPath.intersection(shown, using: mask.usesEvenOddFillRule ? .evenOdd : .winding) }
+                guard !shown.isEmpty else { return nil }
+                placed.mask = UIBezierPath(cgPath: shown)
+            }
+            placed.transform = stroke.transform.concatenating(toPage)
+            return placed
+        }
+    }
+}
+
+extension PageItem {
+    /// From the own points of the table it holds to the page's, as `TableArt` draws it: one scale both ways, from the top
+    /// left corner, turned with the item.
+    func placement(of table: PageTable) -> CGAffineTransform {
+        let scale = table.scale(in: size)
+        return CGAffineTransform(scaleX: scale, y: scale).concatenating(placement)
+    }
+
+    /// The ink its table's cells name, row by row from the top. None for anything but a readable table.
+    var cellInk: [CellInk] {
+        guard let table else { return [] }
+        let toPage = placement(of: table)
+        return table.places.compactMap { place -> CellInk? in
+            guard let file = place.cell.ink, !place.rect.isEmpty else { return nil }
+            return CellInk(file: file, size: place.rect.size,
+                           toPage: CGAffineTransform(translationX: place.rect.minX, y: place.rect.minY).concatenating(toPage))
+        }
+    }
+}
+
+extension NotebookPage {
+    /// The ink named by the cells of its tables, whether or not it can be read.
+    var cellInk: [CellInk] { hasItems ? items.flatMap(\.cellInk) : [] }
+
+    /// The page's ink with the ink of its tables' cells added where it lies, in the space the page's ink is in.
+    /// `ink` itself when no cell has any that can be read.
+    func writing(with ink: PKDrawing, assets: URL) -> PKDrawing {
+        // The items of a piece of a whiteboard have moved by its cut, but its ink hasn't.
+        let back = CGAffineTransform(translationX: inkRect.minX, y: inkRect.minY)
+        let added = cellInk.flatMap { cell -> [PKStroke] in
+            var cell = cell
+            cell.toPage = cell.toPage.concatenating(back)
+            return cell.strokes(assets: assets)
+        }
+        return added.isEmpty ? ink : PKDrawing(strokes: ink.strokes + added)
+    }
+}
+
 private extension PageTable.Cell {
     var words: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 }

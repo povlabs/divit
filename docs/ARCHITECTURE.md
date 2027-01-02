@@ -122,6 +122,8 @@ Tables can be changed in code, though no screen does it yet. The edits are metho
 
 `TableArt` draws a table inside `PageItemRenderer`, so PDFs, images, thumbnails, time-lapses and the SVG's pictures all show it, and a whiteboard's sheet takes it in. It has one scale both ways, from the table's top left corner. Each cell is cut at its border: ink wider than its cell is not squashed, and stays whole in the file. Cell ink goes through `InkVectors` in the page's own ink style, and is read with `NotebookPackage.objectInk`, which checks names as `readObjectInk` does. Missing or damaged ink leaves the rest of the table drawn. `appearanceKey` has a mark for pages with a table, so thumbnails from before are made again. `PageTable.spokenCell` gives VoiceOver's words for a cell; no view uses it yet. The editor's page and the zoom window don't show tables until they can be selected.
 
+Tables are searched too. The words typed in cells join the page's `typedText`, row by row, and Find marks the cell that holds them. `NotebookPage.writing(with:assets:)` adds the cells' ink to the page's own where each cell shows it, cut at the cell's border, and the indexer, Find and a PDF's hidden words all read that. On a cut whiteboard it moves cell ink back by the `cut`, because the page's ink stays where it was. The page's text stamp ends in `+cells` and a hash of the cells' ink files and sizes (`CellInk.readingKey`), only on pages that have some. So new ink in a cell, or a cell that shows more or less of it, reads the page again, and moving, turning or scaling a table doesn't.
+
 They are extra keys at schema 2, so older builds keep them. Each type holds its entry as read in `raw` and writes only what changed over it. Layers and cells that can't be read stay in the file, but a row or column that is removed takes all its cells with it, readable or not. A table with a row or column that can't be read is kept whole.
 
 The ink of a layer, a cell or a piece of handwriting is a file in `assets/` that is written once (`NotebookPackage.writeObjectInk`). `readObjectInk` tells a missing file and a damaged one apart from an empty drawing. `NotebookPage.objectFiles` lists every file a page's items and layers name, and sync waits for those files and puts them back as it does pictures ([Copying and downloading](#copying-and-downloading)).
@@ -208,7 +210,7 @@ Nothing extra is stored for the ink. PencilKit dates every stroke, and `ReplayTi
 
 ## Find in a notebook
 
-`NotebookFinder` owns the query and the matches, each a page and a rectangle in page points. PDF pages are searched in their own text; handwriting and scans are read with Vision, whose `boundingBox(for:)` gives a box for any range. A page is skipped while its `text/<page>.txt` stamp still matches its ink and the text lacks the words, and `FindReader` caches each page's lines by ink fingerprint. `FindHighlightView` gives each match its own small layer, because one view over the whole page would be too large at 5×.
+`NotebookFinder` owns the query and the matches, each a page and a rectangle in page points. PDF pages are searched in their own text; handwriting and scans are read with Vision, whose `boundingBox(for:)` gives a box for any range. A page is skipped while its `text/<page>.txt` stamp still matches its ink and the text lacks the words, and `FindReader` caches each page's lines by ink fingerprint, and by the place of any ink in tables' cells. `FindHighlightView` gives each match its own small layer, because one view over the whole page would be too large at 5×.
 
 ## PDF text
 
@@ -356,7 +358,7 @@ manifest.prev.json            the previous manifest, the fallback if the latest 
 ink/<pageID>.pkdrawing        page-local ink, one file per page
 assets/                       imported PDFs, photos, placed pictures, audio, transcripts, ink of layers and objects
 thumbs/                       page thumbnails keyed by ink hash and page appearance
-text/<pageID>.txt             recognised handwriting and PDF text, stamped with the ink hash it came from
+text/<pageID>.txt             recognised handwriting, PDF text and typed words, stamped with the ink hash and the rest they came from
 text/<pageID>.pictures.json   what each placed picture read as
 text/<recording id>.txt       a transcript's words, for search
 cards.json                    flashcards, when each is next due, and which were deleted

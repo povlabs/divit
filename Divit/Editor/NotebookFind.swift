@@ -78,15 +78,22 @@ enum NotebookFind {
         search.terms.contains { search.contains($0, in: text) }
     }
 
-    /// A text box that holds a term is marked whole; presenter notes count toward the page but aren't marked.
+    /// A text box or a table's cell that holds a term is marked whole; presenter notes count toward the page but aren't marked.
     static func typed(_ search: SearchQuery, on page: NotebookPage) -> FindRects {
         var found = FindRects(texts: [SearchQuery.collapsed(page.notes)])
         guard page.hasItems else { return found }
-        for item in page.items {
-            guard let box = item.text else { continue }
-            let text = SearchQuery.collapsed(box.string)
+        func look(in string: String, at rect: CGRect) {
+            let text = SearchQuery.collapsed(string)
             found.texts.append(text)
-            if contains(text, anyOf: search) { found.rects.append(item.boundingBox) }
+            if contains(text, anyOf: search) { found.rects.append(rect) }
+        }
+        for item in page.items {
+            if let box = item.text {
+                look(in: box.string, at: item.boundingBox)
+            } else if let table = item.table {
+                let toPage = item.placement(of: table)
+                for place in table.places where !place.cell.text.isEmpty { look(in: place.cell.text, at: place.rect.applying(toPage)) }
+            }
         }
         return found
     }
@@ -191,13 +198,15 @@ actor FindReader {
     private var lines: [String: [RecognizedLine]] = [:]
     private var pdfs: [String: PDFDocument] = [:]
 
+    /// Where the words are in the page's handwriting and in that of its tables' cells.
     func inkRects(for search: SearchQuery, page: NotebookPage, ink: PKDrawing, assets: URL) async -> FindRects {
-        guard !ink.strokes.isEmpty else { return FindRects() }
         // A whiteboard is read as the part of it that has something on it, and what is found is put back where it lies.
-        let piece = Whiteboard.whole(page, ink: ink)
-        let key = "ink-\(page.id.uuidString)-\(NotebookFind.fingerprint(ink))" + (piece.cut == nil ? "" : "-\(piece.inkRect)")
+        let piece = Whiteboard.whole(page, ink: ink), writing = piece.writing(with: ink, assets: assets), cells = piece.cellInk
+        guard !writing.strokes.isEmpty else { return FindRects() }
+        let key = "ink-\(page.id.uuidString)-\(NotebookFind.fingerprint(writing))" + (piece.cut == nil ? "" : "-\(piece.inkRect)")
+            + (cells.isEmpty ? "" : "-\(cells)")
         var found = await rects(for: search, key: key, pageSize: piece.size) {
-            PageRenderer.image(of: piece, ink: ink, assets: assets, width: Whiteboard.readingWidth(for: piece), includeBackground: false)
+            PageRenderer.image(of: piece, ink: writing, assets: assets, width: Whiteboard.readingWidth(for: piece), includeBackground: false)
         }
         guard let cut = piece.cut else { return found }
         found.rects = found.rects.map { $0.offsetBy(dx: cut.x, dy: cut.y) }
@@ -354,7 +363,7 @@ final class NotebookFinder {
         where read[item.readingKey ?? ""].map({ NotebookFind.contains(SearchQuery.searchable($0.joined(separator: "\n")), anyOf: search) }) ?? true {
             found += await reader.placedPictureRects(for: search, item: item, assets: package.assetsDirectory)
         }
-        if page.inkHash != nil || unsaved {
+        if page.inkHash != nil || unsaved || !page.cellInk.isEmpty {
             let ink = await document.ink(page.id)
             found += await reader.inkRects(for: search, page: page, ink: ink, assets: package.assetsDirectory)
         }

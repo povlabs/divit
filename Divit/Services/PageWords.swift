@@ -2,8 +2,8 @@ import UIKit
 import PencilKit
 import CoreText
 
-/// The words read from a page's handwriting, from the photo or scan it is, and from pictures placed on it, where they lie
-/// on it: a PDF carries them as text no one sees, which a reader can still find and select.
+/// The words read from a page's handwriting, in its tables' cells too, from the photo or scan it is, and from pictures
+/// placed on it, where they lie on it: a PDF carries them as text no one sees, which a reader can still find and select.
 enum PageWords {
     struct Word: Sendable, Equatable {
         var text: String
@@ -19,7 +19,7 @@ enum PageWords {
         var picture: URL?
         if case .image(let file) = page.background { picture = package.assetURL(file) }
         let placed = page.placedPictures
-        guard !ink.strokes.isEmpty || picture != nil || !placed.isEmpty else { return [] }
+        guard !ink.strokes.isEmpty || picture != nil || !placed.isEmpty || !page.cellInk.isEmpty else { return [] }
         if !unsaved, let saved = try? String(contentsOf: package.textURL(page.id), encoding: .utf8), saved.hasPrefix(HandwritingIndexer.header(for: page)),
            StudyGuide.body(ofPageText: saved).allSatisfy(\.isWhitespace) { return [] }
         var words: [Word] = []
@@ -27,8 +27,9 @@ enum PageWords {
             words += self.words(in: lines, size: page.size)
         }
         words += self.words(onPictures: placed, of: page, package: package)
-        if !ink.strokes.isEmpty {
-            let image = PageRenderer.image(of: page, ink: ink, assets: package.assetsDirectory, width: Whiteboard.readingWidth(for: page), includeBackground: false)
+        let writing = page.writing(with: ink, assets: package.assetsDirectory)
+        if !writing.strokes.isEmpty {
+            let image = PageRenderer.image(of: page, ink: writing, assets: package.assetsDirectory, width: Whiteboard.readingWidth(for: page), includeBackground: false)
             words += self.words(in: NotebookFind.read(image) ?? [], size: page.size)
         }
         return words
