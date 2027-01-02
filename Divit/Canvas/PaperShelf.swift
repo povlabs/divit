@@ -69,22 +69,18 @@ enum PaperShelf {
     static func add(pdf source: URL, name: String, to root: StorageRoot, password: String = "") throws -> CustomPaper {
         let accessing = source.startAccessingSecurityScopedResource()
         defer { if accessing { source.stopAccessingSecurityScopedResource() } }
-        return try write(sheet(1, of: source, password: password), name: name, ext: "pdf", to: root)
-    }
-
-    /// Page `number` of a PDF, counted from 1, upright and with what was written on it, as a PDF of that page alone.
-    static func sheet(_ number: Int, of source: URL, password: String = "") throws -> Data {
         guard let document = CGPDFDocument(source as CFURL) else { throw ImportError.unreadable }
         if document.isEncrypted && !document.isUnlocked && !document.unlockWithPassword(password) { throw ImportError.locked }
-        guard let page = document.page(at: number) else { throw ImportError.empty }
+        guard let page = document.page(at: 1) else { throw ImportError.empty }
         let bounds = CGRect(origin: .zero, size: PageRenderer.displaySize(of: page))
         guard bounds.width >= 1, bounds.height >= 1 else { throw ImportError.empty }
         let marked = PDFMarks.has(page) ? PDFDocument(url: source) : nil
         if let marked, marked.isLocked { _ = marked.unlock(withPassword: password) }
-        return UIGraphicsPDFRenderer(bounds: bounds).pdfData { context in
+        let data = UIGraphicsPDFRenderer(bounds: bounds).pdfData { context in
             context.beginPage()
-            PageRenderer.drawPDFPage(page, in: context.cgContext, size: bounds.size, marks: marked?.page(at: number - 1).map { .page($0) })
+            PageRenderer.drawPDFPage(page, in: context.cgContext, size: bounds.size, marks: marked?.page(at: 0).map { .page($0) })
         }
+        return try write(data, name: name, ext: "pdf", to: root)
     }
 
     /// The same for a file chosen in Files. A locked PDF is asked for its password until it opens.
@@ -156,30 +152,13 @@ enum PaperShelf {
     }
 
     private static func size(of url: URL) -> CGSize? {
-        if url.pathExtension == "pdf" { return CGPDFDocument(url as CFURL).flatMap(size(ofPDF:)) }
-        return CGImageSourceCreateWithURL(url as CFURL, nil).flatMap(size(ofPicture:))
-    }
-
-    /// The same for paper that isn't a file of its own. Nil as well when it is locked, or a picture that is cut short.
-    static func size(of data: Data, ext: String) -> CGSize? {
-        guard extensions.contains(ext) else { return nil }
-        if ext == "pdf" {
-            guard let provider = CGDataProvider(data: data as CFData), let document = CGPDFDocument(provider), document.isUnlocked else { return nil }
-            return size(ofPDF: document)
+        if url.pathExtension == "pdf" {
+            guard let page = CGPDFDocument(url as CFURL)?.page(at: 1) else { return nil }
+            let size = PageRenderer.displaySize(of: page)
+            return size.width >= 1 && size.height >= 1 ? size : nil
         }
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil), CGImageSourceCreateImageAtIndex(source, 0, nil) != nil,
-              ![.statusUnexpectedEOF, .statusInvalidData, .statusIncomplete].contains(CGImageSourceGetStatusAtIndex(source, 0)) else { return nil }
-        return size(ofPicture: source)
-    }
-
-    private static func size(ofPDF document: CGPDFDocument) -> CGSize? {
-        guard let page = document.page(at: 1) else { return nil }
-        let size = PageRenderer.displaySize(of: page)
-        return size.width >= 1 && size.height >= 1 ? size : nil
-    }
-
-    private static func size(ofPicture source: CGImageSource) -> CGSize? {
-        guard let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
               let width = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue,
               let height = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue, width >= 1, height >= 1 else { return nil }
         let letter = PageSize.letter.points.width
