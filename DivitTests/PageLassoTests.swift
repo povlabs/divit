@@ -76,7 +76,7 @@ final class PageLassoTests: XCTestCase {
     }
 
     func testAnObjectIsCaughtWithMostOfItsAreaInside() {
-        for turn in [0, CGFloat.pi / 6, .pi / 2, 2.5] {
+        for turn in [0, .pi / 6, .pi / 2, 2.5] as [CGFloat] {
             let picture = item(.image(file: "a.png"), turned: turn)
             // A loop over a part of the picture, from its left side or its top, in stack points.
             func loop(across: CGFloat, down: CGFloat) -> [CGPoint] {
