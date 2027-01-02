@@ -112,7 +112,7 @@ A link's `destination` is a page, another notebook or a web address, stored unde
 
 ## Locks, groups, layers, tables and handwriting objects
 
-The format has a place for these, and no screen makes or draws one yet. [The decision record](../.kalfa/decisions/0000-new-page-parts-are-extra-keys.md) has the keys and the rules for the features that will.
+The format has a place for these, and no screen makes or draws one yet. [The decision record](../.kalfa/decisions/0047-new-page-parts-are-extra-keys.md) has the keys and the rules for the features that will.
 
 - Any item takes `locked`, `group` and `layer` (`PageItem.isLocked`, `group`, `layer`).
 - A page's `layers` are `PageLayer`s, back to front.
