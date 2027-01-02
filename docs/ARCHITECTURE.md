@@ -110,6 +110,18 @@ A box writes `text`, `fs`, `bold`, `color` and `align` as 1.0.0-build.2 does and
 
 A link's `destination` is a page, another notebook or a web address, stored under different fields (`target`, `notebook` and `page`, `url`) so an older build keeps one it can't read instead of showing a missing page. `LinkTitles` names unlabelled links by the target's bookmark or "Page N", so they stay right when pages move.
 
+## Locks, groups, layers, tables and handwriting objects
+
+The format has a place for these, and no screen makes or draws one yet. [The decision record](../.kalfa/decisions/0000-new-page-parts-are-extra-keys.md) has the keys and the rules for the features that will.
+
+- Any item takes `locked`, `group` and `layer` (`PageItem.isLocked`, `group`, `layer`).
+- A page's `layers` are `PageLayer`s, back to front.
+- `PageItem.table` and `PageItem.ink` read a table and a piece of handwriting. Their `content` stays `.unknown`, so screens and exports pass over them.
+
+They are extra keys at schema 2, so older builds keep them. Each type holds its entry as read in `raw` and writes only what changed over it. Layers and cells that can't be read stay in the file, and a table with a row or column that can't be read is kept whole.
+
+The ink of a layer, a cell or a piece of handwriting is a file in `assets/` that is written once (`NotebookPackage.writeObjectInk`). `readObjectInk` tells a missing file and a damaged one apart from an empty drawing. `NotebookPage.objectFiles` lists every file a page's items and layers name.
+
 ## Planners
 
 A planner is a notebook whose year, month, week and day pages link to each other. `Planner` holds its settings: the period, the page types, the locale, the start of the week, the date format, the paper colour and the page size. They are stored under `planner` in the manifest, with the locale and the start of the week as they were when it was made, so a later change of region doesn't reshape it. Each page stores its type and date under its own `planner` key (`PlannerEntry`), apart from the journal's `date`, and a copied page is marked as a copy there. Older builds keep both as unknown fields, so the schema version is unchanged.
@@ -338,7 +350,7 @@ Each notebook is a package at `Application Support/Library/<uuid>.divit/`. OwlLu
 manifest.json                 schemaVersion, title, cover, defaults, pages, recordings, library state
 manifest.prev.json            the previous manifest, the fallback if the latest can't be read
 ink/<pageID>.pkdrawing        page-local ink, one file per page
-assets/                       imported PDFs, photos, placed pictures, audio, transcripts
+assets/                       imported PDFs, photos, placed pictures, audio, transcripts, ink of layers and objects
 thumbs/                       page thumbnails keyed by ink hash and page appearance
 text/<pageID>.txt             recognised handwriting and PDF text, stamped with the ink hash it came from
 text/<pageID>.pictures.json   what each placed picture read as
