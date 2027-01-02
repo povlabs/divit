@@ -17,6 +17,7 @@ struct StorageRoot: Sendable, Hashable {
     var arriving: URL { url.appending(path: "Arriving", directoryHint: .isDirectory) }
     var stickers: URL { url.appending(path: "Stickers", directoryHint: .isDirectory) }
     var papers: URL { url.appending(path: "Papers", directoryHint: .isDirectory) }
+    var templates: URL { url.appending(path: "Templates", directoryHint: .isDirectory) }
 
     func package(_ id: UUID) -> URL {
         library.appending(path: "\(id.uuidString).\(Self.packageExtension)", directoryHint: .isDirectory)

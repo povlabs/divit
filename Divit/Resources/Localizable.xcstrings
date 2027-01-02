@@ -10923,6 +10923,40 @@
         }
       }
     },
+    "A whiteboard can't be saved as a template." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Whiteboard kann nicht als Vorlage gesichert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una pizarra no se puede guardar como plantilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un tableau blanc ne peut pas être enregistré comme modèle."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "白板无法保存为模板。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "白板無法儲存為範本。"
+          }
+        }
+      }
+    },
     "A whiteboard is a page with no edges. Write in any direction and it keeps going." : {
       "localizations" : {
         "de" : {
@@ -60873,6 +60907,40 @@
         }
       }
     },
+    "This page can't be saved as a template." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Seite kann nicht als Vorlage gesichert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta página no se puede guardar como plantilla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette page ne peut pas être enregistrée comme modèle."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此页面无法保存为模板。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此頁面無法儲存為範本。"
+          }
+        }
+      }
+    },
     "This page has no edges." : {
       "localizations" : {
         "de" : {
@@ -61073,6 +61141,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法播放此錄音。"
+          }
+        }
+      }
+    },
+    "This template couldn't be found. It may have been deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Vorlage wurde nicht gefunden. Vielleicht wurde sie gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró esta plantilla. Puede que se haya eliminado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce modèle est introuvable. Il a peut-être été supprimé."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到此模板。它可能已被删除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到此範本。它可能已被刪除。"
+          }
+        }
+      }
+    },
+    "This template couldn't be read. It may be damaged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Vorlage konnte nicht gelesen werden. Vielleicht ist sie beschädigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer esta plantilla. Puede que esté dañada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce modèle n’a pas pu être lu. Il est peut-être endommagé."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取此模板。它可能已损坏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取此範本。它可能已損毀。"
+          }
+        }
+      }
+    },
+    "This template was made by a newer version of Divit. Update the app, then try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Vorlage wurde mit einer neueren Version von Divit erstellt. Aktualisiere die App und versuche es dann erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta plantilla se creó con una versión más reciente de Divit. Actualiza la app y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce modèle a été créé avec une version plus récente de Divit. Mettez l’app à jour, puis réessayez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此模板由较新版本的 Divit 制作。请更新 App 后再试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此範本是由較新版本的 Divit 製作的。請更新 App，然後再試一次。"
           }
         }
       }
