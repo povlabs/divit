@@ -203,7 +203,7 @@ extension JSONValue {
 extension [String: JSONValue] {
     /// Sets a key, or takes it out for nil. One that already reads as `value` is left as it was written, so a value from
     /// a newer version that this one can't read stays until it is changed here.
-    mutating func set<Value: Equatable>(_ key: String, to value: Value?, reading: (JSONValue) -> Value?, writing: (Value) -> JSONValue) {
+    mutating func set<Part: Equatable>(_ key: String, to value: Part?, reading: (JSONValue) -> Part?, writing: (Part) -> JSONValue) {
         guard self[key].flatMap(reading) != value else { return }
         self[key] = value.map(writing)
     }
