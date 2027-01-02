@@ -51,6 +51,8 @@ final class LibraryStore {
     @ObservationIgnored private var smartShelfWrite: Task<Void, Never>?
     /// Backup files made while a notebook was locked: they hold it whatever has happened to it since.
     @ObservationIgnored private var backupsHoldingLocked: Set<URL> = []
+    /// Where the password that seals locked notebooks in a backup is kept.
+    @ObservationIgnored var backupPassword: any BackupPasswordKeeping = KeychainBackupPassword()
     /// Called with the notebooks a permanent delete actually removed.
     @ObservationIgnored var onPermanentlyDeleted: (([UUID]) -> Void)?
     /// Called after every change to the index made on this device, so a sync can follow it.
@@ -971,14 +973,25 @@ extension LibraryStore {
     func finishWriting(_ id: UUID) async { await manifestWrites[id]?.value }
 
     /// Saves what is open, then writes the whole library into one file. Refused while an open notebook can't be saved.
-    func makeBackup(progress: @escaping LibraryBackup.Report = { _ in }) async throws -> URL {
+    /// Locked notebooks go in readable, or with `sealingLocked` encrypted with the backup password, which must be set.
+    func makeBackup(sealingLocked: Bool = false, priority: TaskPriority = .userInitiated,
+                    progress: @escaping LibraryBackup.Report = { _ in }) async throws -> URL {
         var unsaved: [String] = []
         for document in DocumentRegistry.shared.openDocuments where !(await document.flush()) { unsaved.append(document.title) }
         guard unsaved.isEmpty else { throw LibraryBackup.Failure.unsaved(unsaved) }
         await finishWritingShelves()
-        let root = root, journal = dailyJournal?.id, holdsLocked = hasLockedNotebooks
-        let url = try await Task.detached(priority: .userInitiated) { try LibraryBackup.create(root: root, journal: journal, progress: progress) }.value
-        if holdsLocked || hasLockedNotebooks { backupsHoldingLocked.insert(url) }
+        var sealing: BackupSeal.Request?
+        if sealingLocked {
+            // A lock set a moment ago counts, and is in the notebook's file by the time it is sealed.
+            await finishWritingNotebooks()
+            let locked = try context.fetch(FetchDescriptor<NotebookRecord>(predicate: #Predicate { $0.isLocked }))
+            sealing = BackupSeal.Request(locked: Set(locked.map(\.id)), password: backupPassword.password())
+        }
+        let root = root, journal = dailyJournal?.id, holdsLocked = hasLockedNotebooks, request = sealing
+        let url = try await Task.detached(priority: priority) {
+            try LibraryBackup.create(root: root, journal: journal, sealing: request, progress: progress)
+        }.value
+        if !sealingLocked, holdsLocked || hasLockedNotebooks { backupsHoldingLocked.insert(url) }
         return url
     }
 
@@ -1016,11 +1029,13 @@ extension LibraryStore {
     }
 
     /// Adds a backup's notebooks, folders and stickers to the library, then brings the index up to date.
-    func restoreBackup(from url: URL, progress: @escaping LibraryBackup.Report = { _ in }) async throws -> LibraryBackup.Summary {
+    /// `password` is one typed in for its sealed notebooks. Without it the saved one is tried.
+    func restoreBackup(from url: URL, password: String? = nil, progress: @escaping LibraryBackup.Report = { _ in }) async throws -> LibraryBackup.Summary {
         await finishWritingShelves()
         let root = root, keepsHistory = defaults.bool(forKey: SettingsKey.keepsWritingHistory, default: true), indexed = folderEntries()
+        let opening = password.map(BackupSeal.Password.typed) ?? backupPassword.password().map(BackupSeal.Password.saved)
         let summary = try await Task.detached(priority: .userInitiated) {
-            try await LibraryBackup.restore(from: url, into: root, keepsHistory: keepsHistory, indexed: indexed, progress: progress)
+            try await LibraryBackup.restore(from: url, into: root, password: opening, keepsHistory: keepsHistory, indexed: indexed, progress: progress)
         }.value
         progress(LibraryBackup.Progress(step: .reading, done: summary.notebooks, total: summary.notebooks))
         await readAgain()
