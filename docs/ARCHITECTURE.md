@@ -120,6 +120,16 @@ A box writes `text`, `fs`, `bold`, `color` and `align` as 1.0.0-build.2 does and
 
 A link's `destination` is a page, another notebook or a web address, stored under different fields (`target`, `notebook` and `page`, `url`) so an older build keeps one it can't read instead of showing a missing page. `LinkTitles` names unlabelled links by the target's bookmark or "Page N", so they stay right when pages move.
 
+## Planners
+
+A planner is a notebook whose year, month, week and day pages link to each other. `Planner` holds its settings: the period, the page types, the locale, the start of the week, the date format, the paper colour and the page size. They are stored under `planner` in the manifest, with the locale and the start of the week as they were when it was made, so a later change of region doesn't reshape it. Each page stores its type and date under its own `planner` key (`PlannerEntry`), apart from the journal's `date`, and a copied page is marked as a copy there. Older builds keep both as unknown fields, so the schema version is unchanged.
+
+`Planner.notebook(title:)` makes the pages, grouped as years, months, weeks, then days. They are ordinary pages with text boxes and page links, so the editor and PDF export need nothing new. A link holds its target's ID, so it still works when pages move. `Planner.places(on:)` gives each date a fixed place on its page whatever the period, and a date with no page is a text box there.
+
+`NotebookDocument.addPlannerDates(from:through:)` grows a planner to cover its old period, the new one and the days between. `PlannerGrowth` holds only what is new: the period, the pages and the links pages already there gain, each laid over the date printed in its place. Undo takes out exactly those and never puts back a whole old page, so ink saved since keeps its hash. A page the old period called for isn't made again, so one that was deleted stays deleted. A new page goes beside the nearest date of its type, wherever that page now is. Copies are never linked to or changed.
+
+No screen makes a planner or adds dates yet.
+
 ## Study tape
 
 `PageItem.Content.tape` is an item like a sticker, drawn over the ink (`isOverInk`, `PageRenderer.drawOverInk`, `PageSlotView.raiseTape`) as only it and a voice note are. Lifting a strip only changes `EditorSession.liftedTapes`, which never reaches the document, so it has no undo step and a notebook always opens with its tape down.

@@ -650,6 +650,37 @@ final class NotebookDocument {
         undoManager.setActionName(actionName)
     }
 
+    // MARK: Planners
+
+    /// Grows the planner to cover its own period and this one. One undo step. Returns the new pages' IDs in page order;
+    /// empty when nothing is added or the notebook is read-only. Throws PlannerError.
+    @discardableResult
+    func addPlannerDates(from firstDay: String, through lastDay: String) throws -> [UUID] {
+        guard !isReadOnly else { return [] }
+        let growth = try manifest.plannerGrowth(from: firstDay, through: lastDay)
+        guard growth.after != growth.before else { return [] }
+        growPlanner(growth)
+        return growth.pages.map { $0.page.id }
+    }
+
+    private func growPlanner(_ growth: PlannerGrowth) {
+        manifest.add(growth)
+        if let first = growth.pages.first { stepRun?.page = first.page.id }
+        structureChanged()
+        undoManager.registerUndo(withTarget: self) { $0.shrinkPlanner(growth) }
+        undoManager.setActionName(String(localized: "Add Dates"))
+    }
+
+    private func shrinkPlanner(_ growth: PlannerGrowth) {
+        let removed = manifest.remove(growth)
+        if let first = removed.pages.first, !manifest.pages.isEmpty {
+            stepRun?.page = manifest.pages[min(first.offset, manifest.pages.count - 1)].id
+        }
+        structureChanged()
+        undoManager.registerUndo(withTarget: self) { $0.growPlanner(removed) }
+        undoManager.setActionName(String(localized: "Add Dates"))
+    }
+
     // MARK: Notebook
 
     func rename(_ title: String) {
