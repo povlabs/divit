@@ -746,13 +746,8 @@ final class EditorSession {
     }
 
     func duplicateSelection() {
-        guard let selection, let page = document.pages.first(where: { $0.id == selection.pageID }),
-              var copy = page.items.first(where: { $0.id == selection.itemID }) else { return }
-        copy.id = UUID()
-        copy.raw["agenda"] = nil
-        copy.center = CGPoint(x: min(copy.center.x + 24, page.size.width), y: min(copy.center.y + 24, page.size.height))
-        document.updateItems(onPage: selection.pageID, actionName: String(localized: "Duplicate")) { $0.append(copy) }
-        canvas?.select(ItemSelection(pageID: selection.pageID, itemID: copy.id))
+        guard let selection, let copy = document.duplicateItem(selection.itemID, onPage: selection.pageID) else { return }
+        canvas?.select(ItemSelection(pageID: selection.pageID, itemID: copy))
     }
 
     /// One step forward or back in the page's stack of pictures and stickers.

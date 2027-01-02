@@ -118,7 +118,9 @@ The format has a place for these, and no screen makes or draws one yet. [The dec
 - A page's `layers` are `PageLayer`s, back to front.
 - `PageItem.table` and `PageItem.ink` read a table and a piece of handwriting. Their `content` stays `.unknown`, so screens and exports pass over them.
 
-They are extra keys at schema 2, so older builds keep them. Each type holds its entry as read in `raw` and writes only what changed over it. Layers and cells that can't be read stay in the file, and a table with a row or column that can't be read is kept whole.
+Tables can be changed in code, though no screen does it yet. The edits are methods on `PageTable` (`Models/PageTableEdits.swift`): insert, remove, move and resize rows and columns, and set a cell's words or ink. The last row and the last column can't be removed. A row is always tall enough for its words and grows to the bottom of new ink, and it never shrinks by itself. `PageItem.updateTable` keeps the table's scale and its top left corner on the page. `NotebookDocument.updateTable` and `setCellInk` make each change one undo step, and `duplicateItem` copies any item.
+
+They are extra keys at schema 2, so older builds keep them. Each type holds its entry as read in `raw` and writes only what changed over it. Layers and cells that can't be read stay in the file, but a row or column that is removed takes all its cells with it, readable or not. A table with a row or column that can't be read is kept whole.
 
 The ink of a layer, a cell or a piece of handwriting is a file in `assets/` that is written once (`NotebookPackage.writeObjectInk`). `readObjectInk` tells a missing file and a damaged one apart from an empty drawing. `NotebookPage.objectFiles` lists every file a page's items and layers name, and sync waits for those files and puts them back as it does pictures ([Copying and downloading](#copying-and-downloading)).
 

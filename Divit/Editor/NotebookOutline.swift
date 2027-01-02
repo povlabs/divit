@@ -1,5 +1,6 @@
 import SwiftUI
 import PDFKit
+import PencilKit
 
 extension NotebookPage {
     /// The bookmark's name, empty when it hasn't been given one; nil when the page isn't bookmarked.
@@ -24,6 +25,52 @@ extension NotebookDocument {
         change(&items)
         guard items != pages[index].items else { return }
         updatePage(pageID, actionName: actionName, run: run) { $0.items = items }
+    }
+
+    /// Puts a copy of an item a little below and to the right of it, as one undo step. Returns the copy's ID, or nil when
+    /// the item isn't there or the notebook is read-only. The copy of a grouped item gets a group of its own, so it never
+    /// joins the group it was copied from. Ink files are written once, so a table and its copy can name the same ones.
+    @discardableResult
+    func duplicateItem(_ itemID: UUID, onPage pageID: UUID) -> UUID? {
+        guard !isReadOnly, let index = index(of: pageID), var copy = pages[index].items.first(where: { $0.id == itemID }) else { return nil }
+        let size = pages[index].size
+        copy.id = UUID()
+        copy.raw["agenda"] = nil
+        if copy.group != nil { copy.group = UUID() }
+        copy.center = CGPoint(x: min(copy.center.x + 24, size.width), y: min(copy.center.y + 24, size.height))
+        updateItems(onPage: pageID, actionName: String(localized: "Duplicate")) { $0.append(copy) }
+        return copy.id
+    }
+
+    /// One undo step for any change to a table. Nothing happens when the table isn't there or can't be read.
+    func updateTable(_ itemID: UUID, onPage pageID: UUID, actionName: String, _ change: (inout PageTable) -> Void) {
+        updateItems(onPage: pageID, actionName: actionName) { items in
+            guard let index = items.firstIndex(where: { $0.id == itemID }) else { return }
+            items[index].updateTable(change)
+        }
+    }
+
+    /// Writes a cell's ink, in the table's own points from the cell's top left corner, to a new file and then names it in
+    /// the table, as one undo step. An empty drawing takes the ink out. Closing waits for it, and nothing changes when
+    /// the table, the row or the column is gone by then.
+    func setCellInk(_ drawing: PKDrawing, row: UUID, column: UUID, ofTable itemID: UUID, onPage pageID: UUID, actionName: String) async throws {
+        guard !isReadOnly else { throw HistoryError.readOnly }
+        let package = package
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+            perform { [self] in
+                do {
+                    guard !isSetAside else { throw HistoryError.busy }
+                    let file = try await package.writeObjectInk(drawing)
+                    guard !isSetAside else { throw HistoryError.busy }
+                    updateTable(itemID, onPage: pageID, actionName: actionName) {
+                        $0.setInk(file, bottom: drawing.bounds.maxY, row: row, column: column)
+                    }
+                    continuation.resume()
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
     }
 
     /// Whether any page is a page of an imported PDF, whose text can be selected.

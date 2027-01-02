@@ -648,13 +648,23 @@ extension PageTable {
         return lines.count == entries.count ? lines : nil
     }
 
-    /// Writes the table over the one in `object`, whose unreadable cells stay.
+    /// Writes the table over the one in `object`, whose unreadable cells stay. A row or a column that was there and is
+    /// gone takes every cell that names it along, readable or not, so none stays behind with ink nobody can see.
     fileprivate func write(to object: inout [String: JSONValue]) {
+        let goneColumns = Self.ids(in: object["columns"]).subtracting(columns.map(\.id))
+        let goneRows = Self.ids(in: object["rows"]).subtracting(rows.map(\.id))
+        let unreadable = object["cells"]?.arrayValue?.filter { Cell(json: $0) == nil } ?? []
+        let entries: [JSONValue] = unreadable + cells.filter { !$0.isEmpty }.map(\.json)
         object["columns"] = .array(columns.map(\.json))
         object["rows"] = .array(rows.map(\.json))
-        let unreadable = object["cells"]?.arrayValue?.filter { Cell(json: $0) == nil } ?? []
-        object["cells"] = .array(unreadable + cells.filter { !$0.isEmpty }.map(\.json))
+        object["cells"] = .array(entries.filter { cell in
+            if let row = cell["row"]?.uuidValue, goneRows.contains(row) { return false }
+            if let column = cell["column"]?.uuidValue, goneColumns.contains(column) { return false }
+            return true
+        })
     }
+
+    private static func ids(in value: JSONValue?) -> Set<UUID> { Set((lines(value) ?? []).map(\.id)) }
 }
 
 extension PageTable.Line {
@@ -693,7 +703,7 @@ extension PageTable.Cell {
     }
 
     /// Nothing in it, not even a key from a newer version.
-    fileprivate var isEmpty: Bool {
+    var isEmpty: Bool {
         text.isEmpty && ink == nil && raw.keys.allSatisfy { ["row", "column", "text", "ink"].contains($0) }
     }
 }
