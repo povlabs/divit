@@ -41,6 +41,16 @@ private final class Disk: ArchiveByteStreamProtocol {
     func close() throws { try inner.close() }
 }
 
+/// A backup password kept in memory, where the app uses the Keychain.
+private final class SavedPassword: BackupPasswordKeeping {
+    private let saved: OSAllocatedUnfairLock<String?>
+
+    init(_ password: String? = nil) { saved = OSAllocatedUnfairLock(initialState: password) }
+
+    func password() -> String? { saved.withLock { $0 } }
+    func setPassword(_ password: String?) throws { saved.withLock { $0 = password } }
+}
+
 /// Backing up the whole library into one file, restoring it without replacing anything, and exporting pages as images.
 @MainActor
 final class BackupTests: XCTestCase {
@@ -669,6 +679,196 @@ final class BackupTests: XCTestCase {
         XCTAssertEqual(LibraryBackup.Failure.notABackup.localizedDescription, "This file isn't a Divit backup.")
     }
 
+    // MARK: Sealed notebooks
+
+    /// A library with the ordinary notebook "Mechanics" and the locked "Diary", which has words of its own.
+    private func makeLockedLibrary(password: String? = "tulip") async throws -> (store: LibraryStore, notes: NotebookManifest, diary: NotebookManifest) {
+        let store = try makeStore(defaults: ownSettings())
+        store.backupPassword = SavedPassword(password)
+        let notes = try await makeNotebook("Mechanics", in: store), diary = try await makeNotebook("Diary", in: store)
+        try await NotebookPackage(root: store.root, id: diary.id).writeText("#ink:none\nheartbreak", pageID: diary.pages[0].id)
+        store.setLocked(true, for: [try XCTUnwrap(store.record(diary.id))])
+        return (store, notes, diary)
+    }
+
+    private func sealedBackup(of store: LibraryStore) async throws -> URL {
+        let backup = try await store.makeBackup(sealingLocked: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: backup.deletingLastPathComponent()) }
+        return backup
+    }
+
+    private func makeEmptyLibrary(password: String? = nil) throws -> LibraryStore {
+        let store = try makeStore(defaults: ownSettings())
+        store.backupPassword = SavedPassword(password)
+        return store
+    }
+
+    private func filed(_ id: UUID, in store: LibraryStore) async throws -> LibraryState {
+        try await NotebookPackage(root: store.root, id: id).readManifest().manifest.library
+    }
+
+    /// Every file in a backup, by its path, as anyone without the password would unpack it.
+    private func unpacked(_ backup: URL) throws -> [String: Data] {
+        let directory = temporaryRoot(self).url
+        let source = try XCTUnwrap(ArchiveByteStream.fileStream(path: FilePath(backup.path(percentEncoded: false)), mode: .readOnly, options: [],
+                                                                permissions: FilePermissions(rawValue: 0o644)))
+        let decompress = try XCTUnwrap(ArchiveByteStream.decompressionStream(readingFrom: source))
+        let decode = try XCTUnwrap(ArchiveStream.decodeStream(readingFrom: decompress))
+        let extract = try XCTUnwrap(ArchiveStream.extractStream(extractingTo: FilePath(directory.path(percentEncoded: false)), flags: [.ignoreOperationNotPermitted]))
+        _ = try ArchiveStream.process(readingFrom: decode, writingTo: extract)
+        for stream in [extract.close, decode.close, decompress.close, source.close] { try stream() }
+        var files: [String: Data] = [:]
+        for path in try FileManager.default.subpathsOfDirectory(atPath: directory.path(percentEncoded: false)) {
+            let file = directory.appending(path: path)
+            if try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true { files[path] = try Data(contentsOf: file) }
+        }
+        return files
+    }
+
+    func testASealedBackupShowsNothingOfALockedNotebook() async throws {
+        let (store, notes, diary) = try await makeLockedLibrary()
+        let files = try unpacked(try await sealedBackup(of: store))
+        func found(_ text: String) -> [String] { files.filter { $0.value.range(of: Data(text.utf8)) != nil }.map(\.key) }
+
+        XCTAssertFalse(found("Mechanics").isEmpty, "an ordinary notebook stays readable")
+        XCTAssertFalse(found("momentum").isEmpty)
+        XCTAssertEqual(found("Diary"), [])
+        XCTAssertEqual(found("heartbreak"), [])
+        XCTAssertEqual(files.keys.filter { $0.contains(diary.id.uuidString) }, ["Sealed/\(diary.id.uuidString).aea"])
+        XCTAssertFalse(files.keys.filter { $0.hasPrefix("Library/\(notes.id.uuidString)") }.isEmpty)
+        let info = try JSONValue.parse(try XCTUnwrap(files["backup.json"]))
+        XCTAssertEqual(info["version"], .number(2), "an older app refuses it instead of leaving the diary out")
+        XCTAssertEqual(info["notebooks"], .number(2))
+    }
+
+    func testEitherTheIndexOrTheFileSayingLockedSealsANotebook() async throws {
+        let store = try makeEmptyLibrary(password: "tulip")
+        let indexed = try await makeNotebook("Diary", in: store), filedOnly = try await makeNotebook("Letters", in: store)
+        try XCTUnwrap(store.record(indexed.id)).isLocked = true
+        _ = try await NotebookPackage(root: store.root, id: filedOnly.id).updateLibraryState { $0.isLocked = true }
+
+        let backup = try await sealedBackup(of: store)
+        XCTAssertEqual(Set(try unpacked(backup).keys.filter { $0.hasPrefix("Sealed/") }),
+                       ["Sealed/\(indexed.id.uuidString).aea", "Sealed/\(filedOnly.id.uuidString).aea"])
+        let fresh = try makeEmptyLibrary()
+        let summary = try await fresh.restoreBackup(from: backup, password: "tulip")
+        XCTAssertEqual(summary.added, 2)
+        for id in [indexed.id, filedOnly.id] {
+            let library = try await filed(id, in: fresh)
+            XCTAssertTrue(library.isLocked, "both come back locked")
+        }
+    }
+
+    func testASealedBackupBringsTheLockedNotebookBackWithItsPassword() async throws {
+        let (store, _, diary) = try await makeLockedLibrary()
+        let backup = try await sealedBackup(of: store)
+        // One typed in, and one this iPad has saved.
+        for (typed, saved) in [("tulip", nil), (nil, "tulip")] as [(String?, String?)] {
+            let fresh = try makeEmptyLibrary(password: saved)
+            let summary = try await fresh.restoreBackup(from: backup, password: typed)
+            XCTAssertEqual(summary.added, 2)
+            XCTAssertEqual(summary.sealed + summary.unreadable + summary.copies, 0)
+            XCTAssertEqual(fresh.record(diary.id)?.title, "Diary")
+            XCTAssertEqual(fresh.record(diary.id)?.isLocked, true)
+            let library = try await filed(diary.id, in: fresh)
+            XCTAssertTrue(library.isLocked)
+            guard case .ink(let ink, _) = await NotebookPackage(root: fresh.root, id: diary.id).readInk(diary.pages[0].id) else {
+                return XCTFail("the ink didn't come back")
+            }
+            XCTAssertEqual(ink.strokes.count, 1)
+        }
+    }
+
+    func testWithoutThePasswordTheRestComesBackAndTheSealedOnesAreCounted() async throws {
+        let (store, notes, diary) = try await makeLockedLibrary()
+        let backup = try await sealedBackup(of: store)
+        for saved in [nil, "from another iPad"] {
+            let fresh = try makeEmptyLibrary(password: saved)
+            let first = try await fresh.restoreBackup(from: backup)
+            XCTAssertEqual(first.added, 1)
+            XCTAssertEqual(first.sealed, 1)
+            XCTAssertEqual(fresh.root.packageIDs(), [notes.id])
+            XCTAssertTrue(first.message.contains("1 locked notebook is still waiting for the backup password."), first.message)
+
+            let second = try await fresh.restoreBackup(from: backup, password: "tulip")
+            XCTAssertEqual(second.added, 1)
+            XCTAssertEqual(second.unchanged, 1)
+            XCTAssertEqual(second.sealed, 0)
+            XCTAssertEqual(Set(fresh.root.packageIDs()), [notes.id, diary.id])
+        }
+    }
+
+    func testAWrongPasswordTypedInIsRefusedBeforeAnythingIsAdded() async throws {
+        let (store, _, _) = try await makeLockedLibrary()
+        let backup = try await sealedBackup(of: store)
+        for typed in ["tulips", ""] {
+            let fresh = try makeEmptyLibrary(password: "tulip")
+            do {
+                _ = try await fresh.restoreBackup(from: backup, password: typed)
+                XCTFail("a wrong password was taken")
+            } catch {
+                XCTAssertEqual(error as? LibraryBackup.Failure, .wrongBackupPassword)
+            }
+            XCTAssertEqual(fresh.root.packageIDs(), [])
+        }
+    }
+
+    func testASealedBackupNeedsAPasswordOnceANotebookIsLocked() async throws {
+        let (store, notes, _) = try await makeLockedLibrary(password: nil)
+        let before = try backupFolders()
+        do {
+            let backup = try await store.makeBackup(sealingLocked: true)
+            ExportFolder.discard([backup])
+            XCTFail("a backup was made with no password to seal the diary")
+        } catch {
+            XCTAssertEqual(error as? LibraryBackup.Failure, .needsBackupPassword)
+        }
+        XCTAssertEqual(try backupFolders(), before, "no file is left behind")
+
+        let open = try makeEmptyLibrary()
+        try FileManager.default.createDirectory(at: open.root.library, withIntermediateDirectories: true)
+        try FileManager.default.copyItem(at: store.root.package(notes.id), to: open.root.package(notes.id))
+        let files = try unpacked(try await sealedBackup(of: open))
+        XCTAssertEqual(try JSONValue.parse(try XCTUnwrap(files["backup.json"]))["version"], .number(1), "with nothing locked it is a backup like any other")
+    }
+
+    func testASealedNotebookThatChangedSinceComesInBesideTheNewerOne() async throws {
+        let (store, _, diary) = try await makeLockedLibrary()
+        let backup = try await sealedBackup(of: store)
+        let package = NotebookPackage(root: store.root, id: diary.id)
+        let changed = try await package.updateManifest { manifest in
+            manifest.modifiedAt = manifest.modifiedAt.addingTimeInterval(120)
+            manifest.pages.append(manifest.defaults.newPage())
+        }
+        store.index(changed)
+        let before = try Data(contentsOf: package.manifestURL)
+
+        let summary = try await store.restoreBackup(from: backup, password: "tulip")
+        XCTAssertEqual(summary.copies, 1)
+        XCTAssertEqual(summary.added, 0)
+        XCTAssertEqual(try Data(contentsOf: package.manifestURL), before, "the notebook in the library is untouched")
+        let copy = try XCTUnwrap(store.notebooks().first { $0.title == "Diary (from backup)" })
+        XCTAssertNotEqual(copy.id, diary.id)
+        XCTAssertEqual(copy.pageCount, 2)
+        XCTAssertTrue(copy.isLocked)
+    }
+
+    func testAManualBackupHoldsALockedNotebookReadableAndNeedsNoPassword() async throws {
+        let (store, _, diary) = try await makeLockedLibrary(password: nil)
+        await store.finishWritingNotebooks()
+        let backup = try await store.makeBackup()
+        addTeardownBlock { try? FileManager.default.removeItem(at: backup.deletingLastPathComponent()) }
+        XCTAssertEqual(try JSONValue.parse(try XCTUnwrap(try unpacked(backup)["backup.json"]))["version"], .number(1), "an older app still restores it")
+
+        let fresh = try makeEmptyLibrary()
+        let summary = try await fresh.restoreBackup(from: backup)
+        XCTAssertEqual(summary.added, 2)
+        XCTAssertEqual(summary.sealed, 0)
+        let restored = try XCTUnwrap(fresh.record(diary.id))
+        XCTAssertTrue(restored.isLocked)
+        XCTAssertEqual(restored.pageCount, 2)
+    }
+
     func testTheBackupMessagesReadInEveryLanguage() throws {
         let messages: [String.LocalizationValue] = [
             "There isn't enough free space on this iPad. Free some up in Settings › General › iPad Storage, then try again.",
@@ -677,6 +877,9 @@ final class BackupTests: XCTestCase {
             "Your latest changes to \("„Physik“") couldn't be saved, so the backup would be missing them. Try again once they're saved.",
             "\(2) notebooks were already here, and took in flashcards and reviews from the backup.",
             "Flashcards couldn't be saved: \("Disk full")",
+            "This library has locked notebooks. To back them up, set a backup password first.",
+            "This isn't the password the backup was made with. Nothing was restored.",
+            "\(2) locked notebooks are still waiting for the backup password. Restore this backup again with it to add them.",
         ]
         for code in ["de", "es", "fr", "zh-Hans", "zh-Hant"] {
             let bundle = try XCTUnwrap(Bundle.main.path(forResource: code, ofType: "lproj").flatMap(Bundle.init(path:)))

@@ -5573,6 +5573,106 @@
         }
       }
     },
+    "%lld locked notebooks are still waiting for the backup password. Restore this backup again with it to add them." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gesperrtes Notizbuch wartet noch auf das Backup-Passwort. Stelle dieses Backup damit erneut wieder her, um es hinzuzufügen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gesperrte Notizbücher warten noch auf das Backup-Passwort. Stelle dieses Backup damit erneut wieder her, um sie hinzuzufügen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld locked notebook is still waiting for the backup password. Restore this backup again with it to add it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld locked notebooks are still waiting for the backup password. Restore this backup again with it to add them."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cuaderno bloqueado sigue a la espera de la contraseña de la copia de seguridad. Vuelve a restaurar esta copia con ella para añadirlo."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cuadernos bloqueados siguen a la espera de la contraseña de la copia de seguridad. Vuelve a restaurar esta copia con ella para añadirlos."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld carnet verrouillé attend encore le mot de passe de la sauvegarde. Restaurez à nouveau cette sauvegarde avec celui-ci pour l’ajouter."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld carnets verrouillés attendent encore le mot de passe de la sauvegarde. Restaurez à nouveau cette sauvegarde avec celui-ci pour les ajouter."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "有 %lld 本已锁定的笔记本仍需备份密码。请使用该密码再次恢复此备份以添加它们。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "有 %lld 本已鎖定的筆記本仍需要備份密碼。請使用該密碼再次回復此備份，以加入這些筆記本。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld notebooks differ from the ones in your library, so they came back beside them as copies." : {
       "localizations" : {
         "de" : {
@@ -60377,6 +60477,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這是來自其他裝置的較新版本。你的版本已保留在書庫中，名為「%@」。"
+          }
+        }
+      }
+    },
+    "This isn't the password the backup was made with. Nothing was restored." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht das Passwort, mit dem dieses Backup erstellt wurde. Es wurde nichts wiederhergestellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta no es la contraseña con la que se creó la copia de seguridad. No se ha restaurado nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’est pas le mot de passe avec lequel la sauvegarde a été créée. Rien n’a été restauré."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不是制作此备份时使用的密码。未恢复任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這不是製作此備份時使用的密碼。沒有回復任何內容。"
+          }
+        }
+      }
+    },
+    "This library has locked notebooks. To back them up, set a backup password first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Bibliothek enthält gesperrte Notizbücher. Um sie zu sichern, lege zuerst ein Backup-Passwort fest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta biblioteca tiene cuadernos bloqueados. Para incluirlos en una copia de seguridad, define primero una contraseña para las copias."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette bibliothèque contient des carnets verrouillés. Pour les sauvegarder, définissez d’abord un mot de passe de sauvegarde."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此资料库中有已锁定的笔记本。要备份它们，请先设置备份密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此書庫中有已鎖定的筆記本。若要備份這些筆記本，請先設定備份密碼。"
           }
         }
       }

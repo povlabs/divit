@@ -407,6 +407,13 @@ SwiftData holds the index (`LibraryIndexSchemaV6`): notebook records, folders, a
 
 `LibraryBackup.create` writes `Library/`, `Stickers/` and `Papers/` into an LZ4-compressed Apple Archive (`.divitbackup`; backups made up to 1.0 build 9 used LZFSE and restore the same way) with a small `backup.json`, leaving out `thumbs/`. A restore only adds. A notebook the library lacks moves in under its own ID, an identical one is left alone apart from merging its flashcards, and one that differs moves in as "Title (from backup)" under a new ID, so nothing is ever replaced. Unpacking skips absolute paths, `..` and symbolic links. A backup from a newer version is refused, not half-read. Both report each notebook as they reach it (`LibraryBackup.Progress`: writing and checking, or unpacking, adding and reading), which Settings shows as ticks once there are several.
 
+A backup made with `sealingLocked` holds its locked notebooks encrypted (`BackupSeal`); the backup made in Settings doesn't ask for it and holds them readable. See [the decision](../.kalfa/decisions/0000-automatic-backups-seal-locked-notebooks.md).
+
+- **What is sealed.** A notebook that the index or its own file says is locked. Pending changes are written first, so a lock set a moment ago counts. Each goes in as `Sealed/<id>.aea`, an Apple Encrypted Archive of its package under the scrypt profile, and nothing else named after it goes in. The check of the finished file expects each notebook in its right place, sealed or readable.
+- **Version.** `backup.json` says version 2 when anything is sealed, so an older app refuses the file. Every other backup stays version 1.
+- **Password.** `KeychainBackupPassword` keeps it on this device only, readable after the first unlock. Apple's encryption refuses passwords under 20 bytes, so it is given the password's SHA-256 digest as text, after Unicode compatibility composition (NFKC). Changing that would make earlier backups unreadable. With a locked notebook and no password, no backup is made.
+- **Restoring.** Sealed notebooks are opened into the unpacked backup first and then restored like any other, still locked. A wrong password that was typed in stops the restore before anything is added. With none, or a saved one that doesn't fit, the rest is restored and the sealed ones are counted (`Summary.sealed`).
+
 ### iCloud sync
 
 The tests use a plain folder standing in for iCloud: `SyncTests` plays two devices against it, and `SyncUITests` launches the app twice with two storage roots and `-cloudFolder`. The main paths have also run on real iCloud with two iPads on one Apple Account; [DEVICE-CHECKS.md](DEVICE-CHECKS.md#icloud-sync) says which.
