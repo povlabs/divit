@@ -26,7 +26,7 @@ enum OfficeFixtures {
     }
 
     static func wordParts(body: String) -> [(name: String, data: Data)] {
-        package(main: "word/document.xml", type: "wordprocessingml.document", contents: """
+        basicParts(main: "word/document.xml", type: "wordprocessingml.document", contents: """
             <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>\(body)</w:body></w:document>
             """)
     }
@@ -35,7 +35,7 @@ enum OfficeFixtures {
     static func powerPoint(_ slides: [Slide], packing: Packing = .usual) throws -> Data {
         let numbers = slides.indices.map { slides.count - $0 }
         let list = numbers.map { "<p:sldId id=\"\(255 + $0)\" r:id=\"rId\($0)\"/>" }.joined()
-        var parts = package(main: "ppt/presentation.xml", type: "presentationml.presentation", contents: """
+        var parts = basicParts(main: "ppt/presentation.xml", type: "presentationml.presentation", contents: """
             <p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" \
             xmlns:r="\(relationships)"><p:sldIdLst>\(list)</p:sldIdLst></p:presentation>
             """)
@@ -52,7 +52,7 @@ enum OfficeFixtures {
     }
 
     static func excel() throws -> Data {
-        try zip(package(main: "xl/workbook.xml", type: "spreadsheetml.sheet", contents: """
+        try zip(basicParts(main: "xl/workbook.xml", type: "spreadsheetml.sheet", contents: """
             <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheets/></workbook>
             """))
     }
@@ -65,7 +65,7 @@ enum OfficeFixtures {
         Data("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n\(contents)".utf8)
     }
 
-    private static func package(main: String, type: String, contents: String) -> [(name: String, data: Data)] {
+    private static func basicParts(main: String, type: String, contents: String) -> [(name: String, data: Data)] {
         [(name: "[Content_Types].xml", data: xml("""
             <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\
             <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\
