@@ -113,3 +113,123 @@ enum PageLasso {
         return inside + 0.5 >= CGFloat(leastShare) * count
     }
 }
+
+// MARK: Changing it
+
+extension PageLasso {
+    /// The box round ink and objects, in stack points. Nil for an empty selection.
+    static func box(of selection: LassoSelection, turn: CGFloat = 0, pages: [NotebookPage], drawings: [UUID: PKDrawing], frames: [UUID: CGRect]) -> InkBox? {
+        let ink = InkLasso.box(of: selection.ink, turn: turn, drawings: drawings, frames: frames)
+        let upright = CGAffineTransform(rotationAngle: -turn)
+        var corners: [CGPoint] = []
+        for page in pages {
+            guard let ids = selection.objects[page.id], !ids.isEmpty, let frame = frames[page.id] else { continue }
+            let inStack = CGAffineTransform(translationX: frame.minX, y: frame.minY).concatenating(upright)
+            for item in page.items where ids.contains(item.id) {
+                let toUpright = item.placement.concatenating(inStack), size = item.size
+                corners += [CGPoint.zero, CGPoint(x: size.width, y: 0), CGPoint(x: size.width, y: size.height), CGPoint(x: 0, y: size.height)].map { $0.applying(toUpright) }
+            }
+        }
+        guard !corners.isEmpty else { return ink }
+        var bounds = ShapeRecognizer.bounds(of: corners)
+        if let ink {
+            let middle = ink.center.applying(upright)
+            bounds = bounds.union(CGRect(x: middle.x - ink.size.width / 2, y: middle.y - ink.size.height / 2, width: ink.size.width, height: ink.size.height))
+        }
+        return InkBox(center: CGPoint(x: bounds.midX, y: bounds.midY).applying(CGAffineTransform(rotationAngle: turn)), size: bounds.size, turn: turn)
+    }
+
+    /// The change held back so that no object passes its own limits; the point it is made about stays still.
+    /// Objects can't be stretched one way, so with one in the selection such a change is held back altogether.
+    static func allowed(_ change: CGAffineTransform, for selection: LassoSelection, pages: [NotebookPage]) -> CGAffineTransform {
+        guard selection.hasObjects else { return change }
+        guard change.isEven else { return .identity }
+        let factor = change.factor
+        var least: CGFloat = 0, most = CGFloat.infinity
+        for page in pages {
+            guard let ids = selection.objects[page.id], !ids.isEmpty else { continue }
+            for item in page.items where ids.contains(item.id) {
+                let scales = item.scales(limit: max(page.size.width, page.size.height) * 1.5)
+                // An object already past a limit can stay as it is.
+                least = max(least, min(scales.lowerBound, 1))
+                most = min(most, max(scales.upperBound, 1))
+            }
+        }
+        let held = min(max(factor, least), most)
+        guard abs(held - factor) > 1e-9 * factor else { return change }
+        // The point p it is made about has p = Lp + t, where L turns and resizes.
+        let x = 1 - change.a, y = change.b, length = x * x + y * y
+        let still = CGPoint(x: (x * change.tx - y * change.ty) / length, y: (y * change.tx + x * change.ty) / length)
+        let turn = change.angle
+        let linear = CGAffineTransform(a: held * cos(turn), b: held * sin(turn), c: -held * sin(turn), d: held * cos(turn), tx: 0, ty: 0)
+        let moved = still.applying(linear)
+        return linear.concatenating(CGAffineTransform(translationX: still.x - moved.x, y: still.y - moved.y))
+    }
+
+    /// Changes the selected objects by an even `change` in stack points that `allowed` lets through, or copies them
+    /// changed. One whose middle lands on another page goes on top there if that page is in `loaded`, and its middle
+    /// always stays on a page. Returns the lists of objects that changed and where the selected ones are now.
+    static func changed(_ objects: [UUID: Set<UUID>], by change: CGAffineTransform, copying: Bool = false, pages: [NotebookPage],
+                        loaded: Set<UUID>, frames: [UUID: CGRect]) -> (items: [UUID: [PageItem]], objects: [UUID: Set<UUID>]) {
+        let sizes = Dictionary(pages.map { ($0.id, $0.size) }, uniquingKeysWith: { first, _ in first })
+        var lists: [UUID: [PageItem]] = [:], arrivals: [UUID: [PageItem]] = [:], groups: [UUID: UUID] = [:]
+        var result: [UUID: Set<UUID>] = [:]
+        for page in pages {
+            guard let ids = objects[page.id], !ids.isEmpty, let frame = frames[page.id] else { continue }
+            var kept: [PageItem] = []
+            for item in page.items {
+                guard ids.contains(item.id) else { kept.append(item); continue }
+                let middle = CGPoint(x: frame.minX + item.center.x, y: frame.minY + item.center.y).applying(change)
+                var target = InkLasso.page(at: middle, frames: frames) ?? page.id
+                if !loaded.contains(target) || sizes[target] == nil { target = page.id }
+                let origin = frames[target] ?? frame, size = sizes[target] ?? page.size
+                var part = item.reshaped(by: change)
+                part.center = CGPoint(x: min(max(middle.x - origin.minX, 0), size.width), y: min(max(middle.y - origin.minY, 0), size.height))
+                if copying {
+                    kept.append(item)
+                    part = part.copied(groups: &groups)
+                }
+                if copying || target != page.id { arrivals[target, default: []].append(part) } else { kept.append(part) }
+                result[target, default: []].insert(part.id)
+            }
+            lists[page.id] = kept
+        }
+        for page in pages {
+            guard let arriving = arrivals[page.id] else { continue }
+            lists[page.id] = (lists[page.id] ?? page.items) + arriving
+        }
+        return (lists, result)
+    }
+}
+
+private extension PageItem {
+    /// As large and as far turned as an even change leaves it, about its own middle.
+    func reshaped(by change: CGAffineTransform) -> PageItem {
+        // Turning leaves a factor a hair off 1, which must not lay text out again.
+        var copy = abs(change.factor - 1) > 1e-9 ? grown(by: change.factor) : self
+        if abs(change.angle) > 1e-9 { copy.rotation = remainder(rotation + change.angle, 2 * .pi) }
+        return copy
+    }
+
+    /// An object of its own. `groups` has the new group of each group copied so far.
+    func copied(groups: inout [UUID: UUID]) -> PageItem {
+        var copy = self
+        copy.id = UUID()
+        copy.raw["agenda"] = nil
+        if let group {
+            let new = groups[group] ?? UUID()
+            groups[group] = new
+            copy.group = new
+        }
+        return copy
+    }
+}
+
+extension CGAffineTransform {
+    /// How many times larger an even change makes things.
+    var factor: CGFloat { max(a * d - b * c, 0).squareRoot() }
+    /// How far an even change turns things.
+    var angle: CGFloat { atan2(b, a) }
+    /// Whether nothing is turned, resized or stretched.
+    var isMove: Bool { [a - 1, b, c, d - 1].allSatisfy { abs($0) <= 1e-9 } }
+}
