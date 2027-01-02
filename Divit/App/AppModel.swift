@@ -110,6 +110,8 @@ final class AppModel {
             LibraryStore.sweepDeleted(root: root)
             LibrarySync.sweepArriving(root: root, untouchedSince: launched)
             LibraryStore.sweepUnfinished(root: root, untouchedSince: launched)
+            // After the others, whose notebooks leave their history behind if a quit came between.
+            try? HistoryCleanup.run(root: root)
         }
         // Read while the index is brought up to date and taken in together, so the library is laid out once with all of it.
         let held = flashcards.held

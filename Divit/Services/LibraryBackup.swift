@@ -154,10 +154,10 @@ enum LibraryBackup {
             guard let encode = ArchiveStream.encodeStream(writingTo: compress, selectUsing: written) else { throw Failure.archive }
             streams.insert(encode.close, at: 0)
 
-            // Thumbnails are a cache, and a half-deleted notebook isn't part of the library.
+            // Thumbnails are a cache, a half-deleted notebook isn't part of the library, and deleted pages stay on this device.
             let filter: ArchiveHeader.EntryFilter = { message, path, _ in
                 guard message == .searchPruneDirectory || message == .searchExclude else { return .ok }
-                return path.lastComponent?.string == "thumbs" ? .skip : .ok
+                return ["thumbs", NotebookPackage.removedPagesFile].contains(path.lastComponent?.string) ? .skip : .ok
             }
             try encode.writeDirectoryContents(archiveFrom: FilePath(staging.path(percentEncoded: false)), keySet: keys)
             if chosen != nil {

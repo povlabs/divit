@@ -326,7 +326,7 @@ Saves are debounced by 1.2 s but always start within 5 s of the first unsaved ed
 
 ## Launch
 
-`AppModel.start` runs once and later callers wait for it. It adopts `.scribe` packages, sweeps `Deleting/`, refreshes the index and loads shelves, history and flashcards, then sets `phase` to `.ready`.
+`AppModel.start` runs once and later callers wait for it. It adopts `.scribe` packages, sweeps `Deleting/`, cleans up `History/` in the background, refreshes the index and loads shelves, history and flashcards, then sets `phase` to `.ready`.
 
 `LaunchAnimation.isEnabled` is false under tests, with `-storageRoot` or `-skipLaunchAnimation`, and for any scene but the first. The splash is also skipped when the launch is about to open something (`DivitRoot.opensSomething`). Otherwise `LaunchOverlay` plays the splash over the hidden library ([DESIGN.md › Launch](DESIGN.md#launch) has the choreography), and `LaunchCurtain` holds whatever the library would present meanwhile. `BentoSplash` keeps no state and draws whatever a `SplashClock` says, so `BentoSplashTests` can check any frame without waiting.
 
@@ -347,7 +347,7 @@ cards.json                    flashcards, when each is next due, and which were 
 cards/                        clippings shown on flashcards (PNG)
 ```
 
-`Library/` also holds `folders.json`, `smart-shelves.json` and `activity.json`. Beside it in Application Support are the SwiftData index (`LibraryIndex.store`), `Stickers/`, `Papers/`, `Arriving/`, `Deleting/`, `sync-state.json` and `device-id`.
+`Library/` also holds `folders.json`, `smart-shelves.json` and `activity.json`. Beside it in Application Support are the SwiftData index (`LibraryIndex.store`), `Stickers/`, `Papers/`, `Arriving/`, `Deleting/`, `History/`, `sync-state.json` and `device-id`.
 
 ### Writing
 
@@ -361,7 +361,39 @@ A file that fails to decode is renamed to `.corrupt` and never overwritten. Penc
 
 ### Garbage collection and deletes
 
-On close, after a successful save, files nothing references are removed. The undo history is cleared first, because a step could bring a deleted page back without its ink. An asset is kept if its name appears anywhere in the manifest, including fields this build can't read. Only stale thumbnails are removed while a damaged manifest is set aside or after one was rebuilt from ink, since the damaged copy may be all that lists those files. Background jobs never recreate a deleted package. A permanent delete renames the package into `Deleting/` and removes it in the background; leftovers are swept at launch.
+On close, after a successful save, files nothing references are removed. The undo history is cleared first, because a step could bring a deleted page back without its ink. An asset is kept if its name appears anywhere in the manifest, including fields this build can't read. Only stale thumbnails are removed while a damaged manifest is set aside or after one was rebuilt from ink, since the damaged copy may be all that lists those files. Background jobs never recreate a deleted package. Nor is anything but those removed while history couldn't keep a deleted page (`removed-pages.json` in the package names it). A permanent delete renames the package into `Deleting/`, with its history, and removes it in the background; leftovers are swept at launch.
+
+### Earlier versions and deleted pages
+
+`NotebookHistory` keeps both in `History/<notebook id>/`, beside the library and on this device only ([why](../.kalfa/decisions/0042-history-stays-beside-the-library.md)):
+
+```
+<version id>.json             one record per version: when, why, title, and the files it needs
+manifests/<hash>.json         the manifests those records name, without filing and date
+deleted/<page id>.json        one record per deleted page: the page, the page order and its recordings
+ink/<hash>.pkdrawing          ink, once however many versions and pages share it
+assets/<name>                 PDFs, pictures, audio and transcripts, under their names in the package
+```
+
+Files are copied with `copyItem`, which makes a clone: it takes no room until the notebook changes or drops its own. Files go first and the record last, and one lock covers every change. Nothing in `History/` is in a sync, a backup, an export or the iPad's own backup.
+
+**Saving a version.** `NotebookPackage` saves one from what is on disk just before a save changes it, when the last is five minutes old. One is always saved before a sync swaps a notebook in, before a restore, before a save that takes pages out and before a move to Recently Deleted. None is saved when the content is that of the last one; filing doesn't count as content. If history can't be written, an ordinary save goes on, a restore is refused and a sync leaves that notebook for its next pass.
+
+**Restoring.** The notebook is taken in hand as a sync does (`DocumentRegistry.takeOpen`), put together in `Arriving/` and swapped in whole, with a new date so sync sends it on. Folder, tags, favourite, lock and flashcards stay as they are.
+
+**Deleted pages.** The save that takes a page out writes its record before the manifest. Putting it back places it after the nearest page that stood before it and is still there. A page that is back in the notebook isn't listed.
+
+**Locked notebooks.** `LibraryStore` refuses every call while the notebook is locked and not opened, whichever of the index and the file says it is locked.
+
+**Cleaning up.** `HistoryCleanup.run` goes over all notebooks at launch and after each new version or deleted page:
+
+- Every version stays for an hour, then the last of each clock hour for a day, then the last of each day for 30 days. Versions saved before a restore stay the whole 30 days. A notebook's newest version always stays.
+- Deleted pages stay 30 days.
+- History may take 1 GB on the whole iPad, not counting files the notebooks still hold. Over that, the oldest versions go first, whichever notebook they belong to. Deleted pages and each notebook's newest version are never removed for room, so they alone can go over the limit. A file the notebook drops counts from the next clean-up.
+- A file goes once no record left names it. If a record can't be read, that notebook's history is left alone.
+- History without a notebook goes. A library that can't be listed stops the clean-up before anything is removed.
+
+**Expected size**, an estimate that is still to be checked against real notebooks: a version adds only the pages that changed. In a 100-page notebook, 66 versions with two heavy pages (2.4 MB of ink) changed in each come to about 320 MB, and with ordinary pages of about 0.3 MB to about 40 MB.
 
 ### Writing history
 

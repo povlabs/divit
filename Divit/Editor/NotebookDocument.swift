@@ -60,6 +60,8 @@ final class NotebookDocument {
     @ObservationIgnored var saveDelay: Duration = .seconds(1.2)
     /// However often edits push the debounce back, a pending save starts within this long.
     @ObservationIgnored var maxSaveLatency: Duration = .seconds(5)
+    /// The time earlier versions go by.
+    @ObservationIgnored var historyClock: @Sendable () -> Date = { .now }
 
     @ObservationIgnored private var inks: [UUID: Ink] = [:]
     @ObservationIgnored private var loading: [UUID: Load] = [:]
@@ -67,6 +69,8 @@ final class NotebookDocument {
     @ObservationIgnored private var pinned: Set<UUID> = []
     @ObservationIgnored private var editedSinceOpen: Set<UUID> = []
     @ObservationIgnored private var inkModifiedAt: Date?
+    /// Pages taken out that no save has handed to history yet. One that has come back since isn't handed on.
+    @ObservationIgnored private var removals: [DeletedPage] = []
     @ObservationIgnored private var manifestVersion = 0
     @ObservationIgnored private var savedManifestVersion = 0
     @ObservationIgnored private var pendingSave: Task<Void, Never>?
@@ -173,7 +177,8 @@ final class NotebookDocument {
     var pages: [NotebookPage] { manifest.pages }
     var title: String { manifest.title }
 
-    /// Ink left behind by a removed page doesn't count: it's kept in memory for redo and saved if the page comes back.
+    /// Ink left behind by a removed page doesn't count: history gets it with the save that takes the page out, and it's
+    /// kept in memory for redo and saved again if the page comes back.
     var hasUnsavedChanges: Bool {
         manifestVersion != savedManifestVersion || inkModifiedAt != nil
             || inks.contains { $0.value.isDirty && index(of: $0.key) != nil }
@@ -427,6 +432,7 @@ final class NotebookDocument {
     /// included, so later redo steps still find the pages they refer to.
     private func applyRemoval(_ removed: [(offset: Int, page: NotebookPage)], placeholder: NotebookPage?, actionName: String) {
         let ids = Set(removed.map(\.page.id))
+        noteRemoval(of: ids)
         manifest.pages.removeAll { ids.contains($0.id) }
         if let placeholder, manifest.pages.isEmpty { manifest.pages = [placeholder] }
         if let offset = removed.first?.offset, !manifest.pages.isEmpty {
@@ -440,7 +446,10 @@ final class NotebookDocument {
     }
 
     private func undoRemoval(_ removed: [(offset: Int, page: NotebookPage)], placeholder: NotebookPage?, actionName: String) {
-        if let placeholder { manifest.pages.removeAll { $0.id == placeholder.id } }
+        if let placeholder {
+            if !isBlank(placeholder.id) { noteRemoval(of: [placeholder.id]) }
+            manifest.pages.removeAll { $0.id == placeholder.id }
+        }
         for (offset, page) in removed {
             manifest.pages.insert(page, at: min(offset, manifest.pages.count))
         }
@@ -450,6 +459,60 @@ final class NotebookDocument {
             document.applyRemoval(removed, placeholder: placeholder, actionName: actionName)
         }
         undoManager.setActionName(actionName)
+    }
+
+    /// Before the pages go, so what is noted is the notebook with them in it.
+    private func noteRemoval(of ids: Set<UUID>) {
+        removals.removeAll { ids.contains($0.id) }
+        removals += manifest.deleting(ids, at: historyClock())
+    }
+
+    private func isBlank(_ pageID: UUID) -> Bool {
+        guard let index = index(of: pageID) else { return true }
+        let page = manifest.pages[index]
+        return !page.hasItems && (inks[pageID]?.drawing.strokes.isEmpty ?? (page.inkHash == nil))
+    }
+
+    /// Puts a deleted page back where it was, with its recordings, as one undo step. Returns its index. Closing waits
+    /// for its files to be in the package again.
+    func putBack(_ deleted: DeletedPage) async throws -> Int {
+        guard !isReadOnly else { throw HistoryError.readOnly }
+        let package = package
+        return try await withCheckedThrowingContinuation { continuation in
+            perform { [self] in
+                do {
+                    guard !isSetAside else { throw HistoryError.busy }
+                    try await package.bringBack(deleted)
+                    guard index(of: deleted.id) == nil else { throw HistoryError.missing }
+                    insertAgain(deleted)
+                    continuation.resume(returning: index(of: deleted.id) ?? 0)
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+
+    private func insertAgain(_ deleted: DeletedPage) {
+        let recordings = manifest.putBack(deleted)
+        stepRun?.page = deleted.id
+        structureChanged()
+        for recording in recordings { recorder?.recordingRestored(recording) }
+        undoManager.registerUndo(withTarget: self) { $0.removeAgain(deleted, with: Set(recordings.map(\.id))) }
+        undoManager.setActionName(String(localized: "Put Page Back"))
+    }
+
+    private func removeAgain(_ deleted: DeletedPage, with recordings: Set<UUID>) {
+        guard let index = index(of: deleted.id) else { return }
+        noteRemoval(of: [deleted.id])
+        let page = manifest.pages.remove(at: index), gone = manifest.recordings.filter { recordings.contains($0.id) }
+        manifest.recordings.removeAll { recordings.contains($0.id) }
+        if !manifest.pages.isEmpty { stepRun?.page = manifest.pages[min(index, manifest.pages.count - 1)].id }
+        structureChanged()
+        for recording in gone { recorder?.recordingRemoved(recording) }
+        let again = DeletedPage(page: page, deletedAt: deleted.deletedAt, order: deleted.order, recordings: deleted.recordings)
+        undoManager.registerUndo(withTarget: self) { $0.insertAgain(again) }
+        undoManager.setActionName(String(localized: "Put Page Back"))
     }
 
     func movePage(from source: Int, to destination: Int) {
@@ -941,7 +1004,7 @@ final class NotebookDocument {
         let inkModifiedAt: Date?
     }
 
-    /// The main-thread part of a save: value snapshots of the manifest and the dirty pages' ink.
+    /// The main-thread part of a save: value snapshots of the manifest, the dirty pages' ink and the pages taken out.
     func makePendingSave() -> PendingSave {
         var versions: [UUID: Int] = [:]
         var dirtyInk: [UUID: PKDrawing] = [:]
@@ -949,9 +1012,14 @@ final class NotebookDocument {
             dirtyInk[pageID] = ink.drawing
             versions[pageID] = ink.version
         }
+        // Their ink stays dirty, so it is written again if they come back.
+        let removed = removals.filter { index(of: $0.id) == nil }
+        for page in removed {
+            if let ink = inks[page.id], ink.isDirty { dirtyInk[page.id] = ink.drawing }
+        }
         var snapshot = manifest
         if let inkModifiedAt { snapshot.modifiedAt = max(snapshot.modifiedAt, inkModifiedAt) }
-        return PendingSave(snapshot: SaveSnapshot(manifest: snapshot, ink: dirtyInk), versions: versions,
+        return PendingSave(snapshot: SaveSnapshot(manifest: snapshot, ink: dirtyInk, removed: removed, takenAt: historyClock()), versions: versions,
                            manifestVersion: manifestVersion, inkModifiedAt: inkModifiedAt)
     }
 
@@ -969,6 +1037,7 @@ final class NotebookDocument {
         do {
             let receipt = try await package.write(pending.snapshot)
             takeLaterFiling(receipt.manifest.library)
+            removals.removeAll { pending.snapshot.removed.contains($0) || index(of: $0.id) != nil }
             for (pageID, version) in pending.versions {
                 inks[pageID]?.savedVersion = version
                 if inks[pageID]?.version == version, let hash = receipt.inkHashes[pageID], let index = index(of: pageID) {
@@ -1037,7 +1106,7 @@ final class NotebookDocument {
     /// Removes files of pages that are gone for good. Call after a successful flush when the editor closes.
     /// The undo steps go too: one could bring a page back without its ink.
     func collectGarbage() async {
-        guard !hasUnsavedChanges, !isReadOnly, !isSetAside else { return }
+        guard !hasUnsavedChanges, pendingWork.isEmpty, !isReadOnly, !isSetAside else { return }
         undoManager.removeAllActions()
         await package.collectGarbage(keeping: manifest)
     }

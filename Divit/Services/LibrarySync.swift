@@ -56,6 +56,19 @@ enum LibrarySync {
         try rewriteManifest(id, inPackage: url) { $0.library.adopt(library) }
     }
 
+    /// The same for the notebook here. One that goes into Recently Deleted is saved as an earlier version first. It goes
+    /// all the same if that fails, as its pages stay whole there.
+    private static func refileHere(_ id: UUID, from filed: LibraryState, as library: LibraryState, root: StorageRoot, at now: Date) throws -> Bool {
+        if filed.deletedAt == nil, library.deletedAt != nil {
+            do {
+                try NotebookHistory(root: root, id: id).saveVersion(for: .delete, at: now)
+            } catch {
+                log.error("no version of \(id) could be saved: \(error.localizedDescription)")
+            }
+        }
+        return try refile(id, as: library, inPackage: root.package(id))
+    }
+
     /// Whether a file is in the synced copy, on the device or only in iCloud.
     private static func isListed(_ url: URL) -> Bool {
         [url, CloudFiles.placeholder(of: url)].contains { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) }
@@ -362,7 +375,7 @@ enum LibrarySync {
                         let wanted = LibraryState.settled(here: local.library, there: remote.library, written: (!unchangedHere, !unchangedThere), now: now)
                         var hereHolds = local.library, thereHolds = remote.library
                         func takeRemote() throws {
-                            let lacking = try pull(id, from: cloud, into: root, filedAs: wanted, waitingForItems: state.waitsForItems(of: id, at: now))
+                            let lacking = try pull(id, from: cloud, into: root, filedAs: wanted, waitingForItems: state.waitsForItems(of: id, at: now), at: now)
                             state.took(id, lacking: lacking)
                             hereHolds = wanted ?? remote.library
                             state.notebooks[id] = remote.modifiedAt
@@ -404,7 +417,7 @@ enum LibrarySync {
                         }
                         if let wanted {
                             // A stamp raised with nothing filed differently isn't a change worth reporting.
-                            if hereHolds.trails(wanted), try refile(id, as: wanted, inPackage: root.package(id)), !hereHolds.agrees(with: wanted) {
+                            if hereHolds.trails(wanted), try refileHere(id, from: hereHolds, as: wanted, root: root, at: now), !hereHolds.agrees(with: wanted) {
                                 report.stateReceived.append(id)
                             }
                             if thereHolds.trails(wanted) {
@@ -430,7 +443,7 @@ enum LibrarySync {
                                 var trashed = local.library
                                 trashed.deletedAt = now
                                 trashed.setChangedAt(LibraryState.stamp(after: marker?.trashStamp, at: now), for: .deleted)
-                                guard try refile(id, as: trashed, inPackage: root.package(id)) else { throw PackageError.readOnly }
+                                guard try refileHere(id, from: local.library, as: trashed, root: root, at: now) else { throw PackageError.readOnly }
                                 report.removedHere.append(id)
                             } else if !isTrashedSince(local.library, marker) {
                                 try root.removePackage(id)
@@ -461,7 +474,7 @@ enum LibrarySync {
                         } else {
                             // New there, or written in or restored there since this device last saw it: that wins over a delete.
                             try? fileManager.removeItem(at: cloud.tombstone(id))
-                            let lacking = try pull(id, from: cloud, into: root, waitingForItems: state.waitsForItems(of: id, at: now))
+                            let lacking = try pull(id, from: cloud, into: root, waitingForItems: state.waitsForItems(of: id, at: now), at: now)
                             state.took(id, lacking: lacking)
                             state.agree(on: id, remote)
                             report.pulled.append(id)
@@ -558,8 +571,10 @@ enum LibrarySync {
     // MARK: Copying notebooks
 
     /// Thumbnails are made again where they're needed, and a file set aside as damaged, or the note telling of it, stays on the device it was found on.
+    /// So does the note of deleted pages still to be kept there.
     private static func travels(_ relative: String) -> Bool {
-        !relative.hasPrefix("thumbs/") && relative != "thumbs" && !relative.contains(".corrupt") && relative != NotebookPackage.recoveryNoteFile
+        !relative.hasPrefix("thumbs/") && relative != "thumbs" && !relative.contains(".corrupt")
+            && relative != NotebookPackage.recoveryNoteFile && relative != NotebookPackage.removedPagesFile
     }
 
     private static func path(of url: URL, in package: URL) -> String {
@@ -743,8 +758,8 @@ enum LibrarySync {
 
     /// The notebook is assembled beside the library and swapped in whole, so a pull that stops halfway changes nothing.
     /// `library` is how it should be filed once here, when that isn't how the synced copy files it. Returns whether
-    /// it came without a picture or voice note it names.
-    private static func pull(_ id: UUID, from cloud: CloudFolder, into root: StorageRoot, filedAs library: LibraryState? = nil, waitingForItems: Bool) throws -> Bool {
+    /// it came without a picture or voice note it names. What is here is saved as an earlier version first, or stays.
+    private static func pull(_ id: UUID, from cloud: CloudFolder, into root: StorageRoot, filedAs library: LibraryState? = nil, waitingForItems: Bool, at now: Date) throws -> Bool {
         let fileManager = FileManager.default
         let staging = root.staging(id)
         try fileManager.createDirectory(at: staging.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -778,6 +793,7 @@ enum LibrarySync {
         try? fileManager.removeItem(at: staging.appending(path: "thumbs"))
         try fileManager.setAttributes([.modificationDate: Date.now], ofItemAtPath: manifestURL(of: staging).path(percentEncoded: false))
         if fileManager.fileExists(atPath: target.path(percentEncoded: false)) {
+            try NotebookHistory(root: root, id: id).requireVersion(for: .sync, at: now)
             _ = try fileManager.replaceItemAt(target, withItemAt: staging)
         } else {
             try fileManager.moveItem(at: staging, to: target)
@@ -905,7 +921,7 @@ enum LibrarySync {
             }
             _ = try settleCards(id, root: root, cloud: cloud)
             let wanted = LibraryState.settled(here: taken.library, there: remote.library, written: (false, true), now: now)
-            let lacking = try pull(id, from: cloud, into: root, filedAs: wanted, waitingForItems: state.waitsForItems(of: id, at: now))
+            let lacking = try pull(id, from: cloud, into: root, filedAs: wanted, waitingForItems: state.waitsForItems(of: id, at: now), at: now)
             state.took(id, lacking: lacking)
             state.notebooks[id] = remote.modifiedAt
             state.trashStamps[id] = (wanted ?? remote.library).changedAt(.deleted)
@@ -1009,7 +1025,7 @@ enum LibrarySync {
                 let filing = LibraryState.settled(here: here.library, there: there.library, written: (true, true), now: now)
                 var thereHolds = there.library
                 if remoteIsNewer {
-                    let lacking = try pull(id, from: cloud, into: root, filedAs: filing, waitingForItems: state.waitsForItems(of: id, at: now))
+                    let lacking = try pull(id, from: cloud, into: root, filedAs: filing, waitingForItems: state.waitsForItems(of: id, at: now), at: now)
                     state.took(id, lacking: lacking)
                     state.notebooks[id] = there.modifiedAt
                 } else {

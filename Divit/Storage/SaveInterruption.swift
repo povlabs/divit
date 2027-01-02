@@ -6,11 +6,15 @@ import os
 /// Debug only: named points in a save where the saving benchmarks kill the app, as iPadOS ends one, or copy the files.
 enum SaveInterruption {
     enum Point: String, CaseIterable, Sendable {
+        /// A version's files are written and its record is not.
+        case beforeVersionRecord = "before-version-record"
         case beforeInk = "before-ink"
         case afterFirstInk = "after-first-ink"
         case beforeManifest = "before-manifest"
         case afterManifestBackup = "after-manifest-backup"
         case afterManifest = "after-manifest"
+        /// A restored notebook is put together beside the library and not yet swapped in.
+        case beforeRestoreSwap = "before-restore-swap"
     }
 
     private struct State {

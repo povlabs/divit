@@ -1,6 +1,7 @@
 import Foundation
 import PencilKit
 import CryptoKit
+import os
 
 enum PackageError: LocalizedError, Equatable {
     case missing
@@ -43,7 +44,12 @@ struct RecoveryNote: Codable, Sendable {
 
 struct SaveSnapshot: Sendable {
     var manifest: NotebookManifest
+    /// Of the pages taken out too, where theirs isn't saved yet.
     var ink: [UUID: PKDrawing]
+    /// Pages taken out since the last save.
+    var removed: [DeletedPage] = []
+    /// The time an earlier version saved by this save goes by.
+    var takenAt = Date.now
 }
 
 struct SaveReceipt: Sendable {
@@ -55,6 +61,8 @@ struct SaveReceipt: Sendable {
 /// All file IO for one `<uuid>.divit` package. Ink files are written before the manifest,
 /// every write is atomic, and nothing that fails to decode is ever overwritten.
 actor NotebookPackage {
+    private static let log = Logger(category: "storage")
+
     nonisolated let id: UUID
     nonisolated let url: URL
     nonisolated let root: StorageRoot
@@ -67,9 +75,12 @@ actor NotebookPackage {
 
     static let manifestFile = "manifest.json"
     static let recoveryNoteFile = "recovery.json"
+    static let removedPagesFile = "removed-pages.json"
 
     nonisolated var manifestURL: URL { url.appending(path: Self.manifestFile) }
     nonisolated var recoveryNoteURL: URL { url.appending(path: Self.recoveryNoteFile) }
+    /// Names the pages taken out that history couldn't keep yet. While it is there, no files but thumbnails are cleared away.
+    nonisolated var removedPagesURL: URL { url.appending(path: Self.removedPagesFile) }
     nonisolated var previousManifestURL: URL { url.appending(path: "manifest.prev.json") }
     nonisolated var inkDirectory: URL { url.appending(path: "ink", directoryHint: .isDirectory) }
     nonisolated var assetsDirectory: URL { url.appending(path: "assets", directoryHint: .isDirectory) }
@@ -247,6 +258,8 @@ actor NotebookPackage {
     /// callers keep those pages dirty and retry.
     func write(_ snapshot: SaveSnapshot) throws -> SaveReceipt {
         guard !snapshot.manifest.isNewerThanSupported else { throw PackageError.readOnly }
+        // Before the first ink file is touched, so the version holds the notebook as the last save left it.
+        keepVersion(before: snapshot.manifest, changingInk: !snapshot.ink.isEmpty, at: snapshot.takenAt)
         try makeDirectories()
         var manifest = snapshot.manifest
         var hashes: [UUID: String?] = [:]
@@ -274,10 +287,12 @@ actor NotebookPackage {
         for index in manifest.pages.indices {
             if let hash = hashes[manifest.pages[index].id] { manifest.pages[index].inkHash = hash }
         }
+        // Before the manifest lets go of them. One that can't be kept doesn't hold up the save.
+        try NotebookHistory(root: root, id: id).keepPages(snapshot.removed, at: snapshot.takenAt)
         #if DEBUG
         SaveInterruption.reached(.beforeManifest, package: url)
         #endif
-        manifest = try writeManifest(manifest)
+        manifest = try replaceManifestKeepingFiling(with: manifest)
         return SaveReceipt(manifest: manifest, inkHashes: hashes, inkBytes: bytes)
     }
 
@@ -285,10 +300,25 @@ actor NotebookPackage {
     /// written never undoes it. Returns what was written.
     @discardableResult
     func writeManifest(_ manifest: NotebookManifest) throws -> NotebookManifest {
+        keepVersion(before: manifest)
+        return try replaceManifestKeepingFiling(with: manifest)
+    }
+
+    private func replaceManifestKeepingFiling(with manifest: NotebookManifest) throws -> NotebookManifest {
         var manifest = manifest
         if let filed = LibrarySync.filing(ofPackage: url) { manifest.library.takeLaterChanges(from: filed) }
         try replaceManifest(with: manifest)
         return manifest
+    }
+
+    /// Saves the notebook as it is on disk as an earlier version, if one is due, before `next` takes its place. A version
+    /// that can't be written never holds up the save: the next save tries again.
+    private func keepVersion(before next: NotebookManifest, changingInk: Bool = false, at now: Date = .now) {
+        do {
+            try NotebookHistory(root: root, id: id).saveVersion(before: next, changingInk: changingInk, at: now)
+        } catch {
+            Self.log.error("no version of \(self.id) could be saved: \(error.localizedDescription)")
+        }
     }
 
     private func replaceManifest(with manifest: NotebookManifest) throws {
@@ -317,8 +347,27 @@ actor NotebookPackage {
         noteRecovery(load)
         var manifest = load.manifest
         change(&manifest)
+        keepVersion(before: manifest)
         try replaceManifest(with: manifest)
         return manifest
+    }
+
+    /// Brings a deleted page's files back from history, for a manifest about to name it again.
+    func bringBack(_ deleted: DeletedPage) throws {
+        try NotebookHistory(root: root, id: id).putFiles(of: deleted)
+        for recording in deleted.recordings {
+            if let transcript = recording.transcriptFile { try restoreTranscriptText(recording.id, from: transcript) }
+        }
+    }
+
+    /// Puts a deleted page back in a notebook that isn't open.
+    func putBack(_ deleted: DeletedPage, at now: Date) throws -> NotebookManifest {
+        try bringBack(deleted)
+        return try updateManifest { manifest in
+            manifest.putBack(deleted)
+            // Later than what it replaces even by a clock that runs behind, as for a restore.
+            manifest.modifiedAt = max(now, manifest.modifiedAt.addingTimeInterval(0.01))
+        }
     }
 
     /// Rewrites how the notebook is filed and leaves every other key as it was, so a manifest saved by a newer
@@ -477,7 +526,8 @@ actor NotebookPackage {
     /// Removes ink, text, thumbnails and assets that the saved manifest no longer references.
     /// Only call once the manifest is on disk and no undo history can bring those pages back.
     /// Nothing but stale thumbnails is removed while a damaged manifest is set aside or the manifest was
-    /// rebuilt, since the files may be all that's left of what the damaged copy listed.
+    /// rebuilt, since the files may be all that's left of what the damaged copy listed, or while history couldn't keep
+    /// a deleted page, whose only copy they are.
     func collectGarbage(keeping manifest: NotebookManifest) {
         let fileManager = FileManager.default
         let currentThumbs = Set(manifest.pages.flatMap { page in PageThumbnailer.keys(for: page).map { thumbURL(page.id, key: $0).lastPathComponent } })
@@ -485,7 +535,8 @@ actor NotebookPackage {
         where !currentThumbs.contains(file.lastPathComponent) {
             try? fileManager.removeItem(at: file)
         }
-        guard manifest.extra[Self.rebuiltKey] == nil, !hasQuarantinedManifest() else { return }
+        guard manifest.extra[Self.rebuiltKey] == nil, !hasQuarantinedManifest(),
+              (try? NotebookHistory(root: root, id: id).keepPages()) == true else { return }
 
         let manifestDate = manifestURL.contentModificationDate ?? .distantPast
         var keep = Set(manifest.pages.map(\.id.uuidString))
@@ -515,7 +566,7 @@ actor NotebookPackage {
     }
 
     /// Every string anywhere in the manifest, so an asset named by a field this version can't read is still kept.
-    private static func strings(in value: JSONValue) -> Set<String> {
+    static func strings(in value: JSONValue) -> Set<String> {
         switch value {
         case .string(let string): [string]
         case .array(let values): values.reduce(into: []) { $0.formUnion(strings(in: $1)) }

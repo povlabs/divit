@@ -117,7 +117,7 @@ final class LibraryStore {
     nonisolated(nonsending) static func assemble(_ id: UUID, in root: StorageRoot,
                                                  _ build: (NotebookPackage) async throws -> NotebookManifest) async throws -> NotebookManifest {
         let fileManager = FileManager.default
-        let staging = StorageRoot(url: root.staging(id))
+        let staging = StorageRoot(url: root.staging(id), keepsHistory: false)
         defer { try? fileManager.removeItem(at: staging.url) }
         try fileManager.createDirectory(at: staging.library, withIntermediateDirectories: true)
         let package = NotebookPackage(root: staging, id: id)
@@ -291,9 +291,10 @@ final class LibraryStore {
         let newID = UUID()
         let source = root.package(sourceID)
         let copy = try await assemble(newID) { package in
-            let destination = package.url
+            let destination = package.url, removedPages = package.removedPagesURL
             try await Task.detached(priority: .userInitiated) {
                 try FileManager.default.copyItem(at: source, to: destination)
+                try? FileManager.default.removeItem(at: removedPages)
                 try CardFiles.renew(in: destination)
             }.value
             return try await package.updateManifest { manifest in
@@ -377,7 +378,7 @@ final class LibraryStore {
     }
 
     /// Permanently removes notebooks from the library. Only offered for notebooks already in Recently Deleted.
-    /// Each package is renamed into `Deleting/` (one cheap move on the main thread) and removed in the background;
+    /// Each package is renamed into `Deleting/` with its history (two cheap moves on the main thread) and removed in the background;
     /// anything left there is swept at the next launch. `expiring` is this device's Recently Deleted running out.
     func deletePermanently(_ records: [NotebookRecord], expiring: Bool = false) {
         guard noteExpiry(of: records, expiring: expiring) else { return }
@@ -965,6 +966,9 @@ extension LibraryStore {
     func finishWritingNotebooks() async {
         for write in Array(manifestWrites.values) { await write.value }
     }
+
+    /// The same, for one notebook.
+    func finishWriting(_ id: UUID) async { await manifestWrites[id]?.value }
 
     /// Saves what is open, then writes the whole library into one file. Refused while an open notebook can't be saved.
     func makeBackup(progress: @escaping LibraryBackup.Report = { _ in }) async throws -> URL {
