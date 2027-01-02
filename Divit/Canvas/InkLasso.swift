@@ -207,12 +207,21 @@ enum InkClipboard {
     static func placed(_ ink: PKDrawing, at center: CGPoint, onPageOf size: CGSize) -> [PKStroke] {
         let bounds = ink.bounds
         guard !bounds.isNull else { return [] }
+        return copies(of: ink, moved: move(bounds, to: center, onPageOf: size))
+    }
+
+    /// The move that takes the middle of `bounds` to `center`, or as near as keeps it on a page of `size` where it fits.
+    static func move(_ bounds: CGRect, to center: CGPoint, onPageOf size: CGSize) -> CGAffineTransform {
         func shift(_ middle: CGFloat, _ length: CGFloat, _ target: CGFloat, _ room: CGFloat) -> CGFloat {
             length >= room ? room / 2 - middle : min(max(target, length / 2), room - length / 2) - middle
         }
-        let move = CGAffineTransform(translationX: shift(bounds.midX, bounds.width, center.x, size.width),
-                                     y: shift(bounds.midY, bounds.height, center.y, size.height))
-        return ink.strokes.map { PKStroke(ink: $0.ink, path: $0.path, transform: $0.transform.concatenating(move), mask: $0.mask, randomSeed: $0.randomSeed) }
+        return CGAffineTransform(translationX: shift(bounds.midX, bounds.width, center.x, size.width),
+                                 y: shift(bounds.midY, bounds.height, center.y, size.height))
+    }
+
+    /// The ink as new strokes of its own, moved.
+    static func copies(of ink: PKDrawing, moved move: CGAffineTransform) -> [PKStroke] {
+        ink.strokes.map { PKStroke(ink: $0.ink, path: $0.path, transform: $0.transform.concatenating(move), mask: $0.mask, randomSeed: $0.randomSeed) }
     }
 }
 

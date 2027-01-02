@@ -202,9 +202,9 @@ extension PageLasso {
     }
 }
 
-private extension PageItem {
+extension PageItem {
     /// As large and as far turned as an even change leaves it, about its own middle.
-    func reshaped(by change: CGAffineTransform) -> PageItem {
+    fileprivate func reshaped(by change: CGAffineTransform) -> PageItem {
         // Turning leaves a factor a hair off 1, which must not lay text out again.
         var copy = abs(change.factor - 1) > 1e-9 ? grown(by: change.factor) : self
         if abs(change.angle) > 1e-9 { copy.rotation = remainder(rotation + change.angle, 2 * .pi) }
