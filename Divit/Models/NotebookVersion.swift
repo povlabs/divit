@@ -35,7 +35,7 @@ enum HistoryError: LocalizedError, Equatable {
     case locked
     /// There is no such notebook, version or deleted page.
     case missing
-    /// The notebook is opening or recording, or a sync has it in hand.
+    /// The notebook is opening, closing or recording, or has a change still to be saved.
     case busy
     /// The notebook was saved by a newer version of Divit.
     case readOnly

@@ -142,7 +142,7 @@ struct NotebookHistory: Sendable {
 
             try makeDirectories()
             for (hash, file) in ink { try keep(file, at: inkURL(hash)) }
-            for file in try packageAssets(namedIn: content) { try keep(file, at: assetURL(file.lastPathComponent)) }
+            for file in try Self.assets(in: package.assetsDirectory, namedIn: content) { try keep(file, at: assetURL(file.lastPathComponent)) }
             if !Self.exists(manifestURL(hash)) { try data.write(to: manifestURL(hash), options: .atomic) }
             #if DEBUG
             SaveInterruption.reached(.beforeVersionRecord, package: package.url)
@@ -153,10 +153,10 @@ struct NotebookHistory: Sendable {
         }
     }
 
-    private func packageAssets(namedIn content: JSONValue) throws -> [URL] {
-        guard Self.exists(package.assetsDirectory) else { return [] }
+    private static func assets(in directory: URL, namedIn content: JSONValue) throws -> [URL] {
+        guard exists(directory) else { return [] }
         let names = NotebookPackage.strings(in: content)
-        return try FileManager.default.contentsOfDirectory(at: package.assetsDirectory, includingPropertiesForKeys: nil)
+        return try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
             .filter { names.contains($0.lastPathComponent) || names.contains("assets/\($0.lastPathComponent)") }
     }
 
@@ -184,6 +184,64 @@ struct NotebookHistory: Sendable {
         excluded.isExcludedFromBackup = true
         var history = root.history
         try? history.setResourceValues(excluded)
+    }
+
+    // MARK: Restoring
+
+    /// Puts a version in the notebook's place and returns its manifest as written. The notebook is put together beside
+    /// the library, what is here is saved as a version, and only then is it swapped in whole, so stopping anywhere
+    /// leaves it as it was. Filing, flashcards and recordings still being made stay as they are now. The notebook has
+    /// to be in hand (`DocumentRegistry.takeOpen`), with nothing else writing to it.
+    @concurrent
+    func restore(_ contents: VersionContents, at now: Date) async throws -> NotebookManifest {
+        guard Self.exists(package.manifestURL) else { throw HistoryError.missing }
+        guard let replaced = try current() else { throw HistoryError.readOnly }
+        let fileManager = FileManager.default
+        let staging = StorageRoot(url: root.staging(id), keepsHistory: false), staged = NotebookPackage(root: staging, id: id)
+        defer { try? fileManager.removeItem(at: staging.url) }
+        try fileManager.createDirectory(at: staging.library, withIntermediateDirectories: true)
+        // Starting from what is here keeps the flashcards, and files this build can't read.
+        try fileManager.copyItem(at: package.url, to: staged.url)
+
+        var manifest = contents.manifest
+        manifest.library = replaced.library
+        manifest.unfinishedRecordings = replaced.unfinishedRecordings
+        // Later than what it replaces even by a clock that runs behind, or a sync would undo the restore. Two dates a
+        // sync takes for the same can be 2 ms apart.
+        manifest.modifiedAt = max(now, replaced.modifiedAt.addingTimeInterval(0.01))
+        manifest = try await fill(staged, from: contents, as: manifest)
+        await staged.collectGarbage(keeping: manifest)
+
+        try requireVersion(for: .restore, at: now)
+        #if DEBUG
+        SaveInterruption.reached(.beforeRestoreSwap, package: package.url)
+        #endif
+        _ = try fileManager.replaceItemAt(package.url, withItemAt: staged.url)
+        return manifest
+    }
+
+    /// Gives a package being put together beside the library the files of a version, and `manifest`, which is the
+    /// version's own but for its ID, title, dates and filing. Returns the manifest as written.
+    @concurrent
+    func fill(_ staged: NotebookPackage, from contents: VersionContents, as manifest: NotebookManifest) async throws -> NotebookManifest {
+        let fileManager = FileManager.default
+        for directory in [staged.inkDirectory, staged.assetsDirectory] {
+            try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+        }
+        for page in manifest.pages {
+            let ink = staged.inkURL(page.id)
+            if Self.exists(ink) { try fileManager.removeItem(at: ink) }
+            if let hash = page.inkHash { try fileManager.copyItem(at: inkURL(hash), to: ink) }
+        }
+        for file in try Self.assets(in: assetsDirectory, namedIn: contents.manifest.versionContent) {
+            let asset = staged.assetURL(file.lastPathComponent)
+            if !Self.exists(asset) { try fileManager.copyItem(at: file, to: asset) }
+        }
+        let written = try await staged.writeManifest(manifest)
+        for recording in written.recordings {
+            if let transcript = recording.transcriptFile { try await staged.restoreTranscriptText(recording.id, from: transcript) }
+        }
+        return written
     }
 
     private static func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) }

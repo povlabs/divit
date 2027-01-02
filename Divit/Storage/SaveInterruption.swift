@@ -13,6 +13,8 @@ enum SaveInterruption {
         case beforeManifest = "before-manifest"
         case afterManifestBackup = "after-manifest-backup"
         case afterManifest = "after-manifest"
+        /// A restored notebook is put together beside the library and not yet swapped in.
+        case beforeRestoreSwap = "before-restore-swap"
     }
 
     private struct State {
