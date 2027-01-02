@@ -164,6 +164,8 @@ enum SettingsKey {
     static let ratingLastDayUsed = "ratingLastDayUsed"
     static let ratingAskedVersion = "ratingAskedVersion"
     static let ratingAskedAt = "ratingAskedAt"
+    /// What `AutomaticBackup` keeps: the chosen folder, its backups, and how the last ones went.
+    static let automaticBackup = "automaticBackup"
 }
 
 extension UserDefaults {

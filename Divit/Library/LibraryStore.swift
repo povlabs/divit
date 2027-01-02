@@ -974,7 +974,8 @@ extension LibraryStore {
 
     /// Saves what is open, then writes the whole library into one file. Refused while an open notebook can't be saved.
     /// Locked notebooks go in readable, or with `sealingLocked` encrypted with the backup password, which must be set.
-    func makeBackup(sealingLocked: Bool = false, progress: @escaping LibraryBackup.Report = { _ in }) async throws -> URL {
+    func makeBackup(sealingLocked: Bool = false, priority: TaskPriority = .userInitiated,
+                    progress: @escaping LibraryBackup.Report = { _ in }) async throws -> URL {
         var unsaved: [String] = []
         for document in DocumentRegistry.shared.openDocuments where !(await document.flush()) { unsaved.append(document.title) }
         guard unsaved.isEmpty else { throw LibraryBackup.Failure.unsaved(unsaved) }
@@ -987,7 +988,7 @@ extension LibraryStore {
             sealing = BackupSeal.Request(locked: Set(locked.map(\.id)), password: backupPassword.password())
         }
         let root = root, journal = dailyJournal?.id, holdsLocked = hasLockedNotebooks, request = sealing
-        let url = try await Task.detached(priority: .userInitiated) {
+        let url = try await Task.detached(priority: priority) {
             try LibraryBackup.create(root: root, journal: journal, sealing: request, progress: progress)
         }.value
         if !sealingLocked, holdsLocked || hasLockedNotebooks { backupsHoldingLocked.insert(url) }

@@ -18,12 +18,14 @@ final class AppModel {
     let sync: SyncCenter
     let spotlight: SpotlightIndexer
     let trash: TrashPurge
+    let automaticBackup: AutomaticBackup
     private let shortcutParameters = ShortcutParameters()
     private(set) var phase: Phase = .starting
     /// Set by a shortcut; the front window's library takes it and carries it out.
     var pendingAction: AppAction?
     @ObservationIgnored private let indexWasRecovered: Bool
     @ObservationIgnored private var started = false
+    @ObservationIgnored private var firstSyncTried = false
     @ObservationIgnored private let signposter = OSSignposter(category: "app")
 
     init(root: StorageRoot = LaunchOptions.storageRoot) {
@@ -38,6 +40,7 @@ final class AppModel {
         sync = SyncCenter(root: root)
         spotlight = SpotlightIndexer(container: container)
         trash = TrashPurge(library: library, sync: sync)
+        automaticBackup = AutomaticBackup(library: library)
         library.onPermanentlyDeleted = { [activity, flashcards] in
             activity.forget(notebooks: $0)
             flashcards.forget(notebooks: $0)
@@ -145,12 +148,21 @@ final class AppModel {
             await trash.launchSyncTried()
             // A notebook reopened before its newer version could be brought in catches up now.
             await sync.catchUp(open: .shared)
+            firstSyncTried = true
+            backUpIfDue()
         }
         Task.detached(priority: .background) {
             CoverCache.shared.sweepDisk()
             ExportFolder.sweep(madeBefore: launched)
         }
         signposter.endInterval("Launch", interval)
+    }
+
+    /// The daily backup's check: at launch, on coming to the front and at midnight. Before the library is ready and its
+    /// first sync has been tried it does nothing, since the launch checks once they are.
+    func backUpIfDue() {
+        guard firstSyncTried else { return }
+        Task(priority: .utility) { await automaticBackup.backUpIfDue() }
     }
 
     func flushOpenDocuments() {
@@ -215,13 +227,13 @@ enum LaunchOptions {
 extension UIApplication {
     /// Runs `work` with background time asked for it, given back when the work ends or iPadOS calls time.
     @discardableResult
-    func withBackgroundTime(_ name: String, _ work: @escaping @MainActor () async -> Void) -> Task<Void, Never> {
+    func withBackgroundTime(_ name: String, priority: TaskPriority? = nil, _ work: @escaping @MainActor () async -> Void) -> Task<Void, Never> {
         var task = UIBackgroundTaskIdentifier.invalid
         task = beginBackgroundTask(withName: name) {
             UIApplication.shared.endBackgroundTask(task)
             task = .invalid
         }
-        return Task {
+        return Task(priority: priority) {
             await work()
             if task != .invalid { endBackgroundTask(task) }
         }
