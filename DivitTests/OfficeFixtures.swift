@@ -9,6 +9,14 @@ enum OfficeFixtures {
         case google
     }
 
+    /// Where the list of types gives the main part's.
+    enum Typing {
+        /// For the part itself, as Office does.
+        case byName
+        /// For every part with its extension, as programs made with Microsoft's Open XML SDK can do.
+        case byExtension
+    }
+
     struct Slide {
         var text: String
         var isHidden = false
@@ -25,17 +33,17 @@ enum OfficeFixtures {
         try zip(wordParts(body: body), packing: packing)
     }
 
-    static func wordParts(body: String) -> [(name: String, data: Data)] {
-        basicParts(main: "word/document.xml", type: "wordprocessingml.document", contents: """
+    static func wordParts(body: String, typing: Typing = .byName) -> [(name: String, data: Data)] {
+        basicParts(main: "word/document.xml", type: "wordprocessingml.document", typing: typing, contents: """
             <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>\(body)</w:body></w:document>
             """)
     }
 
     /// The slides' parts are numbered from last to first, as nothing promises that their names follow their order.
-    static func powerPoint(_ slides: [Slide], packing: Packing = .usual) throws -> Data {
+    static func powerPoint(_ slides: [Slide], packing: Packing = .usual, typing: Typing = .byName) throws -> Data {
         let numbers = slides.indices.map { slides.count - $0 }
         let list = numbers.map { "<p:sldId id=\"\(255 + $0)\" r:id=\"rId\($0)\"/>" }.joined()
-        var parts = basicParts(main: "ppt/presentation.xml", type: "presentationml.presentation", contents: """
+        var parts = basicParts(main: "ppt/presentation.xml", type: "presentationml.presentation", typing: typing, contents: """
             <p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" \
             xmlns:r="\(relationships)"><p:sldIdLst>\(list)</p:sldIdLst></p:presentation>
             """)
@@ -65,12 +73,15 @@ enum OfficeFixtures {
         Data("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n\(contents)".utf8)
     }
 
-    private static func basicParts(main: String, type: String, contents: String) -> [(name: String, data: Data)] {
-        [(name: "[Content_Types].xml", data: xml("""
+    private static func basicParts(main: String, type: String, typing: Typing = .byName, contents: String) -> [(name: String, data: Data)] {
+        let mainType = "application/vnd.openxmlformats-officedocument.\(type).main+xml"
+        let types = switch typing {
+        case .byName: "<Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/\(main)\" ContentType=\"\(mainType)\"/>"
+        case .byExtension: "<Default Extension=\"xml\" ContentType=\"\(mainType)\"/>"
+        }
+        return [(name: "[Content_Types].xml", data: xml("""
             <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\
-            <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\
-            <Default Extension="xml" ContentType="application/xml"/>\
-            <Override PartName="/\(main)" ContentType="application/vnd.openxmlformats-officedocument.\(type).main+xml"/></Types>
+            <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\(types)</Types>
             """)),
          (name: "_rels/.rels", data: relations([(id: "rId1", type: "officeDocument", target: main)])),
          (name: main, data: xml(contents))]

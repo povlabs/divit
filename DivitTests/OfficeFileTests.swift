@@ -61,6 +61,18 @@ final class OfficeFileTests: XCTestCase {
         }
     }
 
+    func testAMainPartWhoseTypeIsGivenForItsExtensionIsRead() throws {
+        let word = try OfficeFixtures.zip(OfficeFixtures.wordParts(body: "<w:p><w:r><w:t>Report</w:t></w:r></w:p>", typing: .byExtension))
+        let document = try OfficeFile.read(file("Report.docx", word))
+        XCTAssertEqual(document.kind, .word)
+        XCTAssertEqual(document.text, "Report")
+
+        let talk = try OfficeFile.read(file("Talk.pptx", OfficeFixtures.powerPoint([.init(text: "Opening"), .init(text: "Closing")], typing: .byExtension)))
+        XCTAssertEqual(talk.kind, .powerPoint)
+        XCTAssertEqual(talk.text, "Opening\nClosing")
+        XCTAssertEqual(talk.shownSlides, 2)
+    }
+
     // MARK: Refusing
 
     func testAFileCutShortOrOfPlainTextIsDamaged() throws {

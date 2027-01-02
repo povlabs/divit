@@ -75,36 +75,61 @@ private struct OfficePackage {
         return part
     }
 
-    /// A whole ZIP file without such a part is another kind of file, such as an Excel one.
+    /// The part the file starts from, and its kind. A whole ZIP file without one is another kind of file, as is one whose
+    /// main part is of another type, such as an Excel file's.
     func mainPart() throws -> (OfficeKind, String) {
         guard let types = try archive.part("[Content_Types].xml", limit: limit) else { throw OfficeImportError.unsupported }
-        var main: (OfficeKind, String)?
-        try OfficeXML.read(types, start: { name, attributes in
-            guard main == nil, name == "Override", let part = attributes["PartName"],
-                  let kind = attributes["ContentType"].flatMap({ Self.mainTypes[$0.lowercased()] }) else { return }
-            main = (kind, Self.path(part, from: ""))
-        })
-        guard let main else { throw OfficeImportError.unsupported }
-        return main
+        guard let main = try relationships(of: "").first(where: { $0.type.hasSuffix("/officeDocument") })?.target,
+              let kind = try Self.mainTypes[Self.contentType(of: main, in: types)] else { throw OfficeImportError.unsupported }
+        return (kind, main)
     }
 
     /// The slides in the order they are shown, hidden ones too.
     func slides(of main: String, _ contents: Data) throws -> [String] {
-        var ids: [String] = [], targets: [String: String] = [:]
+        var ids: [String] = []
         try OfficeXML.read(contents, start: { name, attributes in
             // A slide has an `id` of its own beside the `r:id` that names its part.
             guard name == "sldId", let id = attributes.first(where: { $0.key.hasSuffix(":id") })?.value else { return }
             ids.append(id)
         })
-        let folder = main.split(separator: "/").dropLast().map { $0 + "/" }.joined()
-        try OfficeXML.read(part("\(folder)_rels/\(main.dropFirst(folder.count)).rels"), start: { name, attributes in
-            guard name == "Relationship", let id = attributes["Id"], let target = attributes["Target"] else { return }
-            targets[id] = Self.path(target, from: folder)
-        })
+        let targets = Dictionary(try relationships(of: main).map { ($0.id, $0.target) }, uniquingKeysWith: { first, _ in first })
         return try ids.map { id in
             guard let target = targets[id] else { throw OfficeImportError.damaged }
             return target
         }
+    }
+
+    /// A part has the type given for its own name, or else the one for its extension. Either way is valid for the main
+    /// part: Office names it, and programs made with Microsoft's Open XML SDK can use the extension.
+    private static func contentType(of part: String, in types: Data) throws -> String {
+        let fileExtension = part.split(separator: ".").last.map { $0.lowercased() }
+        var own: String?, shared: String?
+        try OfficeXML.read(types, start: { name, attributes in
+            guard let type = attributes["ContentType"]?.lowercased() else { return }
+            if name == "Override", let named = attributes["PartName"], Self.path(named, from: "").lowercased() == part.lowercased() {
+                own = type
+            } else if name == "Default", attributes["Extension"]?.lowercased() == fileExtension {
+                shared = type
+            }
+        })
+        return own ?? shared ?? ""
+    }
+
+    private struct Relationship {
+        let id: String
+        let type: String
+        let target: String
+    }
+
+    /// The parts that one part names. The file as a whole, with no name, names its main part.
+    private func relationships(of part: String) throws -> [Relationship] {
+        let folder = part.split(separator: "/").dropLast().map { $0 + "/" }.joined()
+        var all: [Relationship] = []
+        try OfficeXML.read(self.part("\(folder)_rels/\(part.dropFirst(folder.count)).rels"), start: { name, attributes in
+            guard name == "Relationship", let id = attributes["Id"], let type = attributes["Type"], let target = attributes["Target"] else { return }
+            all.append(Relationship(id: id, type: type, target: Self.path(target, from: folder)))
+        })
+        return all
     }
 
     /// The name of a part in the archive. One that starts with a slash counts from the top, any other from `folder`.
