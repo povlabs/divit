@@ -97,20 +97,25 @@ actor HandwritingIndexer {
     private func isCurrent(_ page: NotebookPage, in package: NotebookPackage) async -> Bool {
         guard let text = await package.readText(page.id) else {
             return page.inkHash == nil && !page.hasPDFText && !page.hasPicture && page.typedText.isEmpty && page.placedPictures.isEmpty
+                && page.cellInk.isEmpty
         }
         return text.hasPrefix(Self.header(for: page))
     }
 
     /// Typed text joins the stamp only on pages that have some, so pages read before text boxes existed stay current.
     /// A scan or photo page is marked too, so one stamped before its picture was read is read again. So is a PDF page, for
-    /// those that are pictures of pages. Pictures placed on a page join it by their files and crops, only on pages that have some.
+    /// those that are pictures of pages. Pictures placed on a page join it by their files and crops, only on pages that have some,
+    /// and so does the ink in tables' cells, by its files and the cells' sizes.
     nonisolated static func header(for page: NotebookPage) -> String {
         stamp(for: page, mark: page.hasPicture ? "+img" : page.hasPDFText ? "+pdf" : "")
     }
 
     private nonisolated static func stamp(for page: NotebookPage, mark: String) -> String {
         let typed = page.typedText, pictures = Set(page.placedPictures.compactMap(\.readingKey)).sorted()
-        let mark = pictures.isEmpty ? mark : mark + "+pic" + hash(pictures.joined(separator: "\n"))
+        let cells = Set(page.cellInk.map(\.readingKey)).sorted()
+        var mark = mark
+        if !pictures.isEmpty { mark += "+pic" + hash(pictures.joined(separator: "\n")) }
+        if !cells.isEmpty { mark += "+cells" + hash(cells.joined(separator: "\n")) }
         guard !typed.isEmpty else { return "#ink:\(page.inkHash ?? "none")\(mark)\n" }
         return "#ink:\(page.inkHash ?? "none")+\(hash(typed))\(mark)\n"
     }
@@ -149,10 +154,12 @@ actor HandwritingIndexer {
         chunks += placed
         let typed = page.typedText
         if !typed.isEmpty { chunks.append(typed) }
-        if page.inkHash != nil, case .ink(let drawing, _) = await package.readInk(page.id), !drawing.strokes.isEmpty {
+        var ink = PKDrawing()
+        if page.inkHash != nil, case .ink(let drawing, _) = await package.readInk(page.id) { ink = drawing }
+        let piece = Whiteboard.whole(page, ink: ink), writing = piece.writing(with: ink, assets: package.assetsDirectory)
+        if !writing.strokes.isEmpty {
             guard !Task.isCancelled else { return }
-            let piece = Whiteboard.whole(page, ink: drawing)
-            let image = PageRenderer.image(of: piece, ink: drawing, assets: package.assetsDirectory, width: Whiteboard.readingWidth(for: piece), includeBackground: false)
+            let image = PageRenderer.image(of: piece, ink: writing, assets: package.assetsDirectory, width: Whiteboard.readingWidth(for: piece), includeBackground: false)
             guard !Task.isCancelled, let lines = await Self.recognizeTextInBackground(in: image) else { return }
             chunks += lines
         }

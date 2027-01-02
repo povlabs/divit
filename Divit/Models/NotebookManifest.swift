@@ -87,7 +87,9 @@ struct NotebookPage: Sendable, Hashable, Identifiable {
         } == true
         // Builds before voice notes left them out, and cached that under the same key.
         let voiced = extra["items"]?.arrayValue?.contains { $0["kind"]?.stringValue == "voice" } == true
-        let salt = (styled ? "|styled" : "") + (voiced ? "|voice" : "")
+        // The same goes for tables.
+        let tabled = extra["items"]?.arrayValue?.contains { $0["kind"]?.stringValue == "table" } == true
+        let salt = (styled ? "|styled" : "") + (voiced ? "|voice" : "") + (tabled ? "|table" : "")
         let hash = fnv1a("\(backgroundKey)|\(paperColorRaw)|\(Int(size.width))x\(Int(size.height))\(dayKey)\(itemsKey)\(salt)")
         return String(hash, radix: 16).prefix(8).description
     }

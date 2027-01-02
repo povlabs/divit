@@ -136,7 +136,7 @@ enum InkTimelapse {
         }
         let format = UIGraphicsImageRendererFormat(scale: 1, opaque: true)
         let paper = UIGraphicsImageRenderer(size: size, format: format).image { context in
-            PageRenderer.drawBackground(page, assets: assets, in: context.cgContext, size: size, links: links)
+            PageRenderer.drawBackground(page, assets: assets, in: context.cgContext, size: size, links: links, inkScale: 1, evenHighlights: even)
         }
         if let image = paper.cgImage { base.draw(image, in: whole) }
         var tape: CGImage?

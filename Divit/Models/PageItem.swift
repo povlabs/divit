@@ -303,8 +303,8 @@ struct PageItem: Sendable, Hashable, Identifiable {
         case tape(TapeColor)
         /// Plays when it is tapped.
         case voice(VoiceNote)
-        /// A table, a piece of handwriting, or something made by a newer version: kept as read and not drawn. The first
-        /// two are read through `table` and `ink`.
+        /// A table, a piece of handwriting, or something made by a newer version: kept as read. The first two are read
+        /// through `table` and `ink`. Of these only a table is drawn, and not yet on the editor's page.
         case unknown
     }
 
@@ -653,13 +653,23 @@ extension PageTable {
         return lines.count == entries.count ? lines : nil
     }
 
-    /// Writes the table over the one in `object`, whose unreadable cells stay.
+    /// Writes the table over the one in `object`, whose unreadable cells stay. A row or a column that was there and is
+    /// gone takes every cell that names it along, readable or not, so none stays behind with ink nobody can see.
     fileprivate func write(to object: inout [String: JSONValue]) {
+        let goneColumns = Self.ids(in: object["columns"]).subtracting(columns.map(\.id))
+        let goneRows = Self.ids(in: object["rows"]).subtracting(rows.map(\.id))
+        let unreadable = object["cells"]?.arrayValue?.filter { Cell(json: $0) == nil } ?? []
+        let entries: [JSONValue] = unreadable + cells.filter { !$0.isEmpty }.map(\.json)
         object["columns"] = .array(columns.map(\.json))
         object["rows"] = .array(rows.map(\.json))
-        let unreadable = object["cells"]?.arrayValue?.filter { Cell(json: $0) == nil } ?? []
-        object["cells"] = .array(unreadable + cells.filter { !$0.isEmpty }.map(\.json))
+        object["cells"] = .array(entries.filter { cell in
+            if let row = cell["row"]?.uuidValue, goneRows.contains(row) { return false }
+            if let column = cell["column"]?.uuidValue, goneColumns.contains(column) { return false }
+            return true
+        })
     }
+
+    private static func ids(in value: JSONValue?) -> Set<UUID> { Set((lines(value) ?? []).map(\.id)) }
 }
 
 extension PageTable.Line {
@@ -698,7 +708,7 @@ extension PageTable.Cell {
     }
 
     /// Nothing in it, not even a key from a newer version.
-    fileprivate var isEmpty: Bool {
+    var isEmpty: Bool {
         text.isEmpty && ink == nil && raw.keys.allSatisfy { ["row", "column", "text", "ink"].contains($0) }
     }
 }
@@ -744,6 +754,9 @@ extension PageItem {
             newValue.write(to: &raw)
         }
     }
+
+    /// Whether exports draw it: content this version knows, or a table it can read.
+    var isDrawn: Bool { content != .unknown || table != nil }
 
     /// Nil for any other kind, and for handwriting whose file or own size can't be read. Setting it follows the same rule as `table`.
     var ink: PageInk? {
@@ -810,11 +823,11 @@ extension NotebookPage {
 
     var hasItems: Bool { extra["items"] != nil }
 
-    /// Everything typed on the page or in its presenter notes, for search.
+    /// Everything typed on the page, in its tables' cells or in its presenter notes, for search.
     var typedText: String {
         let notes = notes
         guard hasItems else { return notes }
-        let boxes = items.compactMap { $0.text?.string.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let boxes = items.compactMap { ($0.text?.string ?? $0.table?.typedText)?.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         return (boxes + (notes.isEmpty ? [] : [notes])).joined(separator: "\n")
     }
 }

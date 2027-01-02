@@ -4,9 +4,9 @@ import UIKit
 enum PageItemRenderer {
     /// Without `links`, a link shows its own label or a plain "Page": enough for a thumbnail.
     /// Draws what lies under the ink, or with `overInk` the study tape and voice notes that lie over it, leaving out
-    /// tape that is lifted.
+    /// tape that is lifted. `ink` is how the ink in a table's cells is drawn.
     static func draw(_ items: [PageItem], pageSize: CGSize, assets: URL, in ctx: CGContext, size: CGSize, onDark: Bool = false, links: LinkTitles? = nil,
-                     overInk: Bool = false, lifted: Set<UUID> = []) {
+                     overInk: Bool = false, lifted: Set<UUID> = [], ink: InkVectors.Style = .init()) {
         guard !items.isEmpty, pageSize.width > 0 else { return }
         let scale = size.width / pageSize.width
         for item in items where item.isOverInk == overInk && !lifted.contains(item.id) {
@@ -37,7 +37,7 @@ enum PageItemRenderer {
             case .voice(let note):
                 VoiceNoteArt.draw(note, in: ctx, rect: rect)
             case .unknown:
-                break
+                if let table = item.table { TableArt.draw(table, in: ctx, rect: rect, assets: assets, ink: ink, onDark: onDark) }
             }
             ctx.restoreGState()
         }

@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 enum PageSVG {
     /// Pixels a point for ruling and imported PDF pages, as the PNG export draws them.
     static let paperScale: CGFloat = 2
-    /// Pixels a point for text boxes, stickers, links and tape, so words stay sharp when another app zooms in.
+    /// Pixels a point for text boxes, tables, stickers, links and tape, so words stay sharp when another app zooms in.
     static let itemScale: CGFloat = 3
     /// Photos go in at their own pixels, but no finer than this many a point.
     static let photoLimit: CGFloat = 3
@@ -25,12 +25,12 @@ enum PageSVG {
             + "height=\"\(height)\" viewBox=\"0 0 \(width) \(height)\">\n")
         out.add("<title>\(SVGText.escaped(title))</title>\n")
         paper(page, assets: assets, paper: options.paper, into: &out)
-        let items = page.hasItems ? page.items.filter { $0.content != .unknown } : []
-        let onDark = options.paper && page.isDark(night: false)
+        let items = page.hasItems ? page.items.filter(\.isDrawn) : []
+        let onDark = options.paper && page.isDark(night: false), style = NotebookExporter.inkStyle(for: page, options: options)
         var number = 0
-        group("items", items.filter { !$0.isOverInk }, number: &number, assets: assets, onDark: onDark, links: links, into: &out)
-        out.add(InkSVG.group(ink, from: page.inkRect, size: page.size, style: NotebookExporter.inkStyle(for: page, options: options)) + "\n")
-        group("tape", items.filter(\.isOverInk), number: &number, assets: assets, onDark: onDark, links: links, into: &out)
+        group("items", items.filter { !$0.isOverInk }, number: &number, assets: assets, onDark: onDark, ink: style, links: links, into: &out)
+        out.add(InkSVG.group(ink, from: page.inkRect, size: page.size, style: style) + "\n")
+        group("tape", items.filter(\.isOverInk), number: &number, assets: assets, onDark: onDark, ink: style, links: links, into: &out)
         out.add("</svg>\n")
         return out.data
     }
@@ -66,11 +66,12 @@ enum PageSVG {
     }
 
     /// Each item as an `<image>` of it alone, placed with its centre, size and turn; left out when nothing in it would show.
-    private static func group(_ id: String, _ items: [PageItem], number: inout Int, assets: URL, onDark: Bool, links: LinkTitles?, into out: inout Writer) {
+    private static func group(_ id: String, _ items: [PageItem], number: inout Int, assets: URL, onDark: Bool, ink: InkVectors.Style, links: LinkTitles?,
+                              into out: inout Writer) {
         var opened = false
         for item in items {
             autoreleasepool {
-                guard let picture = picture(of: item, assets: assets, onDark: onDark, links: links) else { return }
+                guard let picture = picture(of: item, assets: assets, onDark: onDark, ink: ink, links: links) else { return }
                 if !opened {
                     out.add("<g id=\"\(id)\">\n")
                     opened = true
@@ -80,7 +81,7 @@ enum PageSVG {
                 if let url { out.add("<a xlink:href=\"\(SVGText.escaped(url.absoluteString))\">") }
                 var transform = "translate(\(SVGText.number(item.center.x)) \(SVGText.number(item.center.y)))"
                 if item.rotation != 0 { transform += " rotate(\(SVGText.number(item.rotation * 180 / .pi)))" }
-                let w = item.size.width, h = item.size.height, words = item.text?.string
+                let w = item.size.width, h = item.size.height, words = item.text?.string ?? item.table?.typedText
                 out.image("id=\"item-\(number)\" x=\"\(SVGText.number(-w / 2))\" y=\"\(SVGText.number(-h / 2))\" width=\"\(SVGText.number(w))\" "
                     + "height=\"\(SVGText.number(h))\" transform=\"\(transform)\"", picture,
                           desc: words?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false ? words : nil, closing: url != nil ? "</a>" : "")
@@ -90,7 +91,7 @@ enum PageSVG {
     }
 
     /// A picture from its own file's pixels, cropped as it shows; anything else drawn upright on its own, as large as it is.
-    private static func picture(of item: PageItem, assets: URL, onDark: Bool, links: LinkTitles?) -> Picture? {
+    private static func picture(of item: PageItem, assets: URL, onDark: Bool, ink: InkVectors.Style, links: LinkTitles?) -> Picture? {
         if case .image(let file) = item.content {
             guard let image = PageItemRenderer.image(file, assets: assets, crop: item.crop) else { return nil }
             let pixels = CGSize(width: image.width, height: image.height)
@@ -109,7 +110,7 @@ enum PageSVG {
         let scale = min(itemScale, pixelLimit / max(item.size.width, item.size.height, 1))
         return Bitmap(item.size, scale: scale) { ctx in
             PageItemRenderer.draw([alone], pageSize: item.size, assets: assets, in: ctx, size: item.size, onDark: onDark, links: links,
-                                  overInk: item.isOverInk)
+                                  overInk: item.isOverInk, ink: ink)
         }.flatMap { $0.clear ? nil : $0.encoded(photo: false) }
     }
 

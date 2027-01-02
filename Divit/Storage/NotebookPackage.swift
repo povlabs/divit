@@ -458,13 +458,16 @@ actor NotebookPackage {
         return try writeAsset(drawing.dataRepresentation(), ext: "pkdrawing")
     }
 
-    /// Reads off the actor, as `readInk` does, but leaves a damaged file where it is. A name that leads out of
-    /// `assets/`, by its path or through a link, is missing.
-    nonisolated func readObjectInk(_ file: String) async -> ObjectInk {
+    /// Reads off the actor, as `readInk` does, but leaves a damaged file where it is.
+    nonisolated func readObjectInk(_ file: String) async -> ObjectInk { Self.objectInk(file, in: assetsDirectory) }
+
+    /// The same without waiting, for the renderers, which know only the `assets/` folder. A name that leads out of it, by
+    /// its path or through a link, is missing.
+    static func objectInk(_ file: String, in assets: URL) -> ObjectInk {
         guard !file.isEmpty, !file.hasPrefix("."), !file.contains("/") else { return .missing }
-        let url = assetURL(file)
+        let url = assets.appending(path: file)
         guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { return .missing }
-        guard let data = try? Data(contentsOf: url), let drawing = try? Self.decodeInk(data) else { return .unreadable }
+        guard let data = try? Data(contentsOf: url), let drawing = try? decodeInk(data) else { return .unreadable }
         return .ink(drawing)
     }
 

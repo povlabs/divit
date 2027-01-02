@@ -27,8 +27,9 @@ enum PageRenderer {
     /// The editor passes `items: false`: there, pictures and stickers are live views that can be moved.
     /// At `night` light paper is drawn dark, as the screen shows it in Dark Mode. What is exported leaves it out.
     /// Without `paper` a page has no colour or ruling of its own; an imported PDF page or a photo is still drawn.
+    /// `inkScale` is how finely ink in a table's cells goes in where it can't be drawn as shapes, in pixels a point.
     static func drawBackground(_ page: NotebookPage, assets: URL, in ctx: CGContext, size: CGSize, items: Bool = true, links: LinkTitles? = nil,
-                               night: Bool = false, paper: Bool = true) {
+                               night: Bool = false, paper: Bool = true, inkScale: CGFloat = 3, evenHighlights: Bool = EvenHighlights.isOn) {
         let night = page.turnsDark(night)
         if paper {
             ctx.setFillColor(paperColor(page.effectivePaperColor, night: night).cgColor)
@@ -38,7 +39,10 @@ enum PageRenderer {
             drawPaper(page, assets: assets, in: ctx, size: size, night: false)
         }
         if items, page.hasItems {
-            PageItemRenderer.draw(page.items, pageSize: page.size, assets: assets, in: ctx, size: size, onDark: paper && page.isDark(night: night), links: links)
+            let onDark = paper && page.isDark(night: night)
+            let ink = InkVectors.Style(appearance: paper ? page.inkAppearance(night: night) : .light, multipliesHighlighter: !onDark,
+                                       pictureScale: inkScale, evenHighlights: evenHighlights)
+            PageItemRenderer.draw(page.items, pageSize: page.size, assets: assets, in: ctx, size: size, onDark: onDark, links: links, ink: ink)
         }
     }
 
@@ -175,7 +179,8 @@ enum PageRenderer {
         let onDark = onPaper && page.isDark(night: night)
         let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
             if includeBackground {
-                drawBackground(page, assets: assets, in: context.cgContext, size: size, links: links, night: night, paper: paper)
+                drawBackground(page, assets: assets, in: context.cgContext, size: size, links: links, night: night, paper: paper,
+                               inkScale: scale, evenHighlights: evenHighlights)
             } else {
                 UIColor.white.setFill()
                 context.fill(CGRect(origin: .zero, size: size))
