@@ -407,6 +407,24 @@ SwiftData holds the index (`LibraryIndexSchemaV6`): notebook records, folders, a
 
 `LibraryBackup.create` writes `Library/`, `Stickers/` and `Papers/` into an LZ4-compressed Apple Archive (`.divitbackup`; backups made up to 1.0 build 9 used LZFSE and restore the same way) with a small `backup.json`, leaving out `thumbs/`. A restore only adds. A notebook the library lacks moves in under its own ID, an identical one is left alone apart from merging its flashcards, and one that differs moves in as "Title (from backup)" under a new ID, so nothing is ever replaced. Unpacking skips absolute paths, `..` and symbolic links. A backup from a newer version is refused, not half-read. Both report each notebook as they reach it (`LibraryBackup.Progress`: writing and checking, or unpacking, adding and reading), which Settings shows as ticks once there are several.
 
+A backup made with `sealingLocked` holds its locked notebooks encrypted (`BackupSeal`); the backup made in Settings doesn't ask for it and holds them readable. See [the decision](../.kalfa/decisions/0045-automatic-backups-seal-locked-notebooks.md).
+
+- **What is sealed.** A notebook that the index or its own file says is locked. Pending changes are written first, so a lock set a moment ago counts. Each goes in as `Sealed/<id>.aea`, an Apple Encrypted Archive of its package under the scrypt profile, and nothing else named after it goes in. The check of the finished file expects each notebook in its right place, sealed or readable.
+- **Version.** `backup.json` says version 2 when anything is sealed, so an older app refuses the file. Every other backup stays version 1.
+- **Password.** `KeychainBackupPassword` keeps it on this device only, readable after the first unlock. Apple's encryption refuses passwords under 20 bytes, so it is given the password's SHA-256 digest as text, after Unicode compatibility composition (NFKC). Changing that would make earlier backups unreadable. With a locked notebook and no password, no backup is made.
+- **Restoring.** Sealed notebooks are opened into the unpacked backup first and then restored like any other, still locked. A wrong password that was typed in stops the restore before anything is added. With none, or a saved one that doesn't fit, the rest is restored and the sealed ones are counted (`Summary.sealed`).
+
+### Automatic backup
+
+`AutomaticBackup` writes the same file, with locked notebooks sealed, into a folder the person chose. Nothing in the app turns it on yet ([#22](https://github.com/povlabs/divit/issues/22)).
+
+- **When.** `AppModel.backUpIfDue` checks at launch once the first sync has been tried, when the app comes to the front, and at midnight while it is open. A backup is due when it is on and none has succeeded this calendar day. After a failure the check leaves it for an hour. `backUpNow` works with it off too. Only one runs at a time, and a second request joins it.
+- **Folder.** Kept as a bookmark (`BackupFolder`), so it is found again after a move. One in the app's own container or App Group is refused, since it would go with the app. One that is gone or in the trash counts as lost, and is never made again.
+- **Writing.** The finished file is copied in under a hidden temporary name, compared with the original byte for byte, and then renamed to "Automatic Divit Backup …". It never takes a name in use.
+- **Clean-up rule.** After a new backup is in place and checked, the newest backup of each of the 7 latest days that have one is kept, and always the one just made. The rest are removed. Only files on this device's own list for that folder, with the same name and size as when they were made, are ever removed. So manual backups, another iPad's, renamed ones and anything else in the folder stay. Choosing another folder starts a new list.
+- **What is kept.** One setting, `automaticBackup`, holds the folder and its list, whether it is on, the time of the last good backup, and the last failure's time and reason. A later success doesn't erase the failure.
+- **Interrupted.** The setting says a backup is under way from before it starts until its outcome is saved. If that is still there at the next start, the failure is `interrupted`, and the next backup removes the temporary file by its exact name.
+
 ### iCloud sync
 
 The tests use a plain folder standing in for iCloud: `SyncTests` plays two devices against it, and `SyncUITests` launches the app twice with two storage roots and `-cloudFolder`. The main paths have also run on real iCloud with two iPads on one Apple Account; [DEVICE-CHECKS.md](DEVICE-CHECKS.md#icloud-sync) says which.

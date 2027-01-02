@@ -65,7 +65,7 @@ enum NotebookFile {
             case .unreadable: unreadable
             case .unverified: unverified
             case .unsaved(let titles): unsaved(titles)
-            case .needsPasscode, .noRoom, nil: error
+            case .needsPasscode, .noRoom, .needsBackupPassword, .wrongBackupPassword, nil: error
             }
         }
     }
@@ -78,6 +78,7 @@ extension LibraryBackup.Summary {
         unchanged += other.unchanged
         cardsMerged += other.cardsMerged
         unreadable += other.unreadable
+        sealed += other.sealed
         arrived += other.arrived
     }
 

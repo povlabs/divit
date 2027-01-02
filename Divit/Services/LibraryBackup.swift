@@ -14,13 +14,18 @@ extension UTType {
 
 /// The whole library as one file: every notebook package, the folders, the smart shelves, the writing history and
 /// your own stickers and paper, in an Apple Archive. Thumbnails are left out; they are made again when needed.
+/// Locked notebooks are as readable in it as any other, unless it is asked to seal them (`BackupSeal`).
 enum LibraryBackup {
     static let fileExtension = "divitbackup"
     /// Files providers can report a backup as generic data, including after it was saved by this app.
     /// Let it be selected; restore checks the archive and backup.json before adding anything to the library.
     static let importContentTypes: [UTType] = [.divitBackup, .owlLunaOriginalBackup, .legacyBackup, .appleArchive, .data]
     static let infoFile = "backup.json"
-    static let currentVersion = 1
+    /// The newest version this app restores. Only a backup with sealed notebooks is written as version 2, so an app that
+    /// can't open those refuses it instead of leaving them out.
+    static let currentVersion = 2
+    /// The fields each entry of an archive is written with.
+    static let fields = "TYP,PAT,DAT,MOD,MTM"
     /// What backup.json calls a file that holds chosen notebooks and nothing else of the library.
     static let notebooksKind = "notebooks"
 
@@ -40,6 +45,8 @@ enum LibraryBackup {
         /// Notebooks the library has with the same pages, which took cards, answers or deletions from the backup.
         var cardsMerged = 0
         var unreadable = 0
+        /// Locked notebooks left out because the backup password is missing, or the saved one doesn't fit.
+        var sealed = 0
         var folders = 0
         var stickers = 0
         var papers = 0
@@ -51,7 +58,7 @@ enum LibraryBackup {
 
         var isEmpty: Bool { added + copies + cardsMerged + folders + stickers + papers + smartShelves == 0 }
         /// Every notebook the backup held.
-        var notebooks: Int { added + copies + unchanged + cardsMerged + unreadable }
+        var notebooks: Int { added + copies + unchanged + cardsMerged + unreadable + sealed }
     }
 
     /// How far a backup or a restore has got, in notebooks. `total` is 0 until it is known.
@@ -66,6 +73,7 @@ enum LibraryBackup {
 
     enum Failure: LocalizedError, Equatable {
         case notABackup, newer, archive, needsPasscode, noRoom, unreadable, unverified, wholeLibrary
+        case needsBackupPassword, wrongBackupPassword
         /// The titles of open notebooks whose latest changes couldn't be saved.
         case unsaved([String])
 
@@ -83,6 +91,8 @@ enum LibraryBackup {
             case .unreadable: String(localized: "This backup couldn't be read. It may be damaged or not fully downloaded yet.")
             case .unverified: String(localized: "The finished backup didn't match your library when it was checked, so it wasn't kept. Try again.")
             case .wholeLibrary: String(localized: "This file is a backup of a whole library. Restore it in Settings › Backup.")
+            case .needsBackupPassword: String(localized: "This library has locked notebooks. To back them up, set a backup password first.")
+            case .wrongBackupPassword: String(localized: "This isn't the password the backup was made with. Nothing was restored.")
             case .unsaved(let titles):
                 String(localized: "Your latest changes to \(Self.quoted(titles)) couldn't be saved, so the backup would be missing them. Try again once they're saved.")
             }
@@ -108,11 +118,13 @@ enum LibraryBackup {
     }
 
     /// Writes a backup to a temporary file, reads it back, and returns it. Open notebooks should be saved first.
-    /// With `only`, the file holds those notebooks and nothing else of the library, under `name`.
-    static func create(root: StorageRoot, journal: UUID? = nil, only chosen: Set<UUID>? = nil, named name: String? = nil, now: Date = .now,
+    /// With `only`, the file holds those notebooks and nothing else of the library, under `name`. With `sealing`, locked
+    /// notebooks go in encrypted.
+    static func create(root: StorageRoot, journal: UUID? = nil, only chosen: Set<UUID>? = nil, sealing: BackupSeal.Request? = nil,
+                       named name: String? = nil, now: Date = .now,
                        progress: @escaping Report = { _ in }, through disk: (ArchiveByteStream) -> ArchiveByteStream? = { $0 }) throws -> URL {
         do {
-            return try write(root: root, journal: journal, only: chosen, named: name, now: now, progress: progress, through: disk)
+            return try write(root: root, journal: journal, only: chosen, sealing: sealing, named: name, now: now, progress: progress, through: disk)
         } catch is ArchiveError {
             throw Failure.archive
         } catch {
@@ -120,7 +132,7 @@ enum LibraryBackup {
         }
     }
 
-    private static func write(root: StorageRoot, journal: UUID?, only chosen: Set<UUID>?, named name: String?, now: Date,
+    private static func write(root: StorageRoot, journal: UUID?, only chosen: Set<UUID>?, sealing: BackupSeal.Request?, named name: String?, now: Date,
                               progress: @escaping Report, through disk: (ArchiveByteStream) -> ArchiveByteStream?) throws -> URL {
         let fileManager = FileManager.default
         return try ExportFolder.make(chosen == nil ? .backup : .export) { directory in
@@ -129,7 +141,9 @@ enum LibraryBackup {
             let ids = Set(root.packageIDs()).intersection(chosen ?? Set(root.packageIDs()))
             // A chosen notebook that has gone since is not left out unsaid.
             guard chosen.map({ !$0.isEmpty && ids == $0 }) ?? true else { throw Failure.archive }
-            var info: [String: JSONValue] = ["version": .number(Double(currentVersion)), "createdAt": ManifestCodec.encodeDate(now),
+            let seal = try sealing.flatMap { try BackupSeal($0, among: ids, in: root) }
+            let sealed = seal?.notebooks ?? [], readable = ids.subtracting(sealed)
+            var info: [String: JSONValue] = ["version": .number(seal == nil ? 1 : 2), "createdAt": ManifestCodec.encodeDate(now),
                                              "notebooks": .number(Double(ids.count))]
             if let journal { info["journal"] = .string(journal.uuidString) }
             if chosen != nil { info["kind"] = .string(notebooksKind) }
@@ -139,7 +153,7 @@ enum LibraryBackup {
             // Encoder first, file last. Any still open are closed on the way out.
             var streams: [() throws -> Void] = []
             defer { for close in streams { try? close() } }
-            guard let keys = ArchiveHeader.FieldKeySet("TYP,PAT,DAT,MOD,MTM"),
+            guard let keys = ArchiveHeader.FieldKeySet(fields),
                   let file = ArchiveByteStream.fileStream(path: FilePath(destination.path(percentEncoded: false)), mode: .writeOnly, options: [.create, .truncate],
                                                           permissions: FilePermissions(rawValue: 0o644)).flatMap(disk) else { throw Failure.archive }
             streams.insert(file.close, at: 0)
@@ -154,10 +168,11 @@ enum LibraryBackup {
             guard let encode = ArchiveStream.encodeStream(writingTo: compress, selectUsing: written) else { throw Failure.archive }
             streams.insert(encode.close, at: 0)
 
-            // Thumbnails are a cache, a half-deleted notebook isn't part of the library, and deleted pages stay on this device.
-            let filter: ArchiveHeader.EntryFilter = { message, path, _ in
-                guard message == .searchPruneDirectory || message == .searchExclude else { return .ok }
-                return ["thumbs", NotebookPackage.removedPagesFile].contains(path.lastComponent?.string) ? .skip : .ok
+            // Nothing named after a sealed notebook goes in readable, one left under an older app's name included.
+            let filter: ArchiveHeader.EntryFilter = { message, path, data in
+                if message == .searchPruneDirectory || message == .searchExclude, let name = path.components.dropFirst().first?.string,
+                   let id = UUID(uuidString: String(name.prefix(36))), sealed.contains(id) { return .skip }
+                return leavingOutCaches(message, path, data)
             }
             try encode.writeDirectoryContents(archiveFrom: FilePath(staging.path(percentEncoded: false)), keySet: keys)
             if chosen != nil {
@@ -166,7 +181,7 @@ enum LibraryBackup {
                 try fileManager.createDirectory(at: shell.appending(path: root.library.lastPathComponent), withIntermediateDirectories: true)
                 try encode.writeDirectoryContents(archiveFrom: FilePath(shell.path(percentEncoded: false)), keySet: keys)
                 try fileManager.removeItem(at: shell)
-                for id in ids.sorted(by: { $0.uuidString < $1.uuidString }) {
+                for id in readable.sorted(by: { $0.uuidString < $1.uuidString }) {
                     try encode.writeDirectoryContents(archiveFrom: FilePath(root.url.path(percentEncoded: false)),
                                                       path: FilePath("\(root.library.lastPathComponent)/\(root.package(id).lastPathComponent)"),
                                                       keySet: keys, selectUsing: filter)
@@ -177,12 +192,30 @@ enum LibraryBackup {
                                                       path: FilePath(folder.lastPathComponent), keySet: keys, selectUsing: filter)
                 }
             }
+            if let seal {
+                // One at a time, so the encrypted copies never take the room of them all.
+                let sealing = directory.appending(path: "sealing", directoryHint: .isDirectory)
+                for id in sealed.sorted(by: { $0.uuidString < $1.uuidString }) {
+                    let file = BackupSeal.file(id, in: sealing)
+                    try fileManager.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    try seal.seal(root.package(id), to: file)
+                    try encode.writeDirectoryContents(archiveFrom: FilePath(sealing.path(percentEncoded: false)), keySet: keys)
+                    try fileManager.removeItem(at: sealing)
+                }
+            }
             // The last compressed block is written as the streams close.
             while !streams.isEmpty { try streams.removeFirst()() }
             progress(Progress(step: .checking, done: ids.count, total: ids.count))
-            guard (try? notebooks(in: destination)) == ids else { throw Failure.unverified }
+            guard (try? notebooks(in: destination)) == Census.Notebooks(readable: readable, sealed: sealed) else { throw Failure.unverified }
             return destination
         }
+    }
+
+    /// Thumbnails are a cache, a half-deleted notebook isn't part of the library, and deleted pages stay on this device.
+    static func leavingOutCaches(_ message: ArchiveHeader.EntryMessage, _ path: FilePath,
+                                 _ data: ArchiveHeader.EntryFilterData?) -> ArchiveHeader.EntryMessageStatus {
+        guard message == .searchPruneDirectory || message == .searchExclude else { return .ok }
+        return ["thumbs", NotebookPackage.removedPagesFile].contains(path.lastComponent?.string) ? .skip : .ok
     }
 
     /// Opens a backup and hands `work` its decoder; the streams close after it, last opened first.
@@ -198,7 +231,7 @@ enum LibraryBackup {
     }
 
     /// The notebooks a finished backup holds, read through to its end.
-    private static func notebooks(in archive: URL) throws -> Set<UUID> {
+    private static func notebooks(in archive: URL) throws -> Census.Notebooks {
         try reading(archive, unopened: .unverified, undecodable: .unverified) { decode in
             let census = Census()
             guard let sink = ArchiveStream.customStream(instance: census) else { throw Failure.unverified }
@@ -211,14 +244,7 @@ enum LibraryBackup {
     private static func extract(_ archive: URL, to directory: URL, progress: @escaping Report) throws {
         try reading(archive, unopened: .unreadable, undecodable: .notABackup) { decode in
             let tally = NotebookTally(.unpacking, report: progress)
-            // A file that can't be written, on a full disk or otherwise, is only reported here, from another thread.
-            let failed = OSAllocatedUnfairLock<Int32?>(initialState: nil)
-            let inside: ArchiveHeader.EntryFilter = { message, path, _ in
-                if message == .extractFail {
-                    let code = errno
-                    failed.withLock { $0 = $0 ?? code }
-                    return .cancel
-                }
+            let finished = try unpack(decode, to: directory) { message, path in
                 // backup.json leads the archive, so the count is known almost at once.
                 if message == .extractEnd, path.string == infoFile {
                     let info = (try? Data(contentsOf: directory.appending(path: infoFile))).flatMap { try? JSONValue.parse($0) }
@@ -226,42 +252,61 @@ enum LibraryBackup {
                 } else if message == .extractBegin {
                     tally.passes(path)
                 }
-                // Nothing is written outside the folder the backup is unpacked into.
-                return path.isAbsolute || path.components.contains { $0.string == ".." } ? .skip : .ok
             }
-            guard let extract = ArchiveStream.extractStream(extractingTo: FilePath(directory.path(percentEncoded: false)), selectUsing: inside,
-                                                            flags: [.ignoreOperationNotPermitted]) else { throw CocoaError(.fileWriteUnknown) }
-            var finished = true
-            do { _ = try ArchiveStream.process(readingFrom: decode, writingTo: extract) } catch { finished = false }
-            do { try extract.close() } catch { finished = false }
-            if let code = failed.withLock({ $0 }) { throw code == ENOSPC ? Failure.noRoom : Failure.unreadable }
             // Every backup starts with the compressed stream's mark; one that does and then can't be read is damaged, or not all there.
             guard finished else {
                 let start = try? FileHandle(forReadingFrom: archive).read(upToCount: 3)
                 throw start == Data("pbz".utf8) ? Failure.unreadable : Failure.notABackup
             }
-            let links = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isSymbolicLinkKey])?
-                .compactMap { $0 as? URL }.filter { (try? $0.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true } ?? []
-            for link in links { try? FileManager.default.removeItem(at: link) }
         }
+    }
+
+    /// Unpacks an archive into `directory`, without any links it holds. Returns false when it couldn't be read to its end.
+    static func unpack(_ decode: ArchiveStream, to directory: URL,
+                       noting: @escaping (ArchiveHeader.EntryMessage, FilePath) -> Void = { _, _ in }) throws -> Bool {
+        // A file that can't be written, on a full disk or otherwise, is only reported here, from another thread.
+        let failed = OSAllocatedUnfairLock<Int32?>(initialState: nil)
+        let inside: ArchiveHeader.EntryFilter = { message, path, _ in
+            if message == .extractFail {
+                let code = errno
+                failed.withLock { $0 = $0 ?? code }
+                return .cancel
+            }
+            noting(message, path)
+            // Nothing is written outside the folder the archive is unpacked into.
+            return path.isAbsolute || path.components.contains { $0.string == ".." } ? .skip : .ok
+        }
+        guard let extract = ArchiveStream.extractStream(extractingTo: FilePath(directory.path(percentEncoded: false)), selectUsing: inside,
+                                                        flags: [.ignoreOperationNotPermitted]) else { throw CocoaError(.fileWriteUnknown) }
+        var finished = true
+        do { _ = try ArchiveStream.process(readingFrom: decode, writingTo: extract) } catch { finished = false }
+        do { try extract.close() } catch { finished = false }
+        if let code = failed.withLock({ $0 }) { throw code == ENOSPC ? Failure.noRoom : Failure.unreadable }
+        guard finished else { return false }
+        let links = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isSymbolicLinkKey])?
+            .compactMap { $0 as? URL }.filter { (try? $0.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true } ?? []
+        for link in links { try? FileManager.default.removeItem(at: link) }
+        return true
     }
 
     /// Adds what the backup holds to the library and never replaces anything: a notebook the library has in a different
     /// state comes back beside it as a copy. `indexed` are the folders the index has, which stand in for a folder list
-    /// here that can't be read. The caller refreshes the index afterwards.
-    static func restore(from archive: URL, into root: StorageRoot, keepsHistory: Bool = true, now: Date = .now, indexed: [FolderEntry] = [],
-                        source: Source = .settings, progress: @escaping Report = { _ in },
+    /// here that can't be read. Sealed notebooks are opened with `password` first, or counted when it is missing or only
+    /// saved and doesn't fit. The caller refreshes the index afterwards.
+    static func restore(from archive: URL, into root: StorageRoot, password: BackupSeal.Password? = nil, keepsHistory: Bool = true, now: Date = .now,
+                        indexed: [FolderEntry] = [], source: Source = .settings, progress: @escaping Report = { _ in },
                         beforeRewrite: @Sendable (NotebookPackage) async throws -> Void = { _ in }) async throws -> Summary {
         do {
-            return try await restoring(from: archive, into: root, keepsHistory: keepsHistory, now: now, indexed: indexed, source: source,
+            return try await restoring(from: archive, into: root, password: password, keepsHistory: keepsHistory, now: now, indexed: indexed, source: source,
                                        progress: progress, beforeRewrite: beforeRewrite)
         } catch {
             throw Failure.explaining(error)
         }
     }
 
-    private static func restoring(from archive: URL, into root: StorageRoot, keepsHistory: Bool, now: Date, indexed: [FolderEntry], source: Source,
-                                  progress: @escaping Report, beforeRewrite: @Sendable (NotebookPackage) async throws -> Void) async throws -> Summary {
+    private static func restoring(from archive: URL, into root: StorageRoot, password: BackupSeal.Password?, keepsHistory: Bool, now: Date,
+                                  indexed: [FolderEntry], source: Source, progress: @escaping Report,
+                                  beforeRewrite: @Sendable (NotebookPackage) async throws -> Void) async throws -> Summary {
         let fileManager = FileManager.default
         let directory = fileManager.temporaryDirectory.appending(path: "restore-\(UUID().uuidString)", directoryHint: .isDirectory)
         try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -274,6 +319,8 @@ enum LibraryBackup {
         // A file of notebooks is someone's chosen notebooks, not their library: none arrives as the journal.
         let isFile = info?["kind"]?.stringValue == notebooksKind
         if case .library = source, !isFile { throw Failure.wholeLibrary }
+        let backup = StorageRoot(url: directory)
+        let opened = try BackupSeal.open(in: backup, with: password)
         // A list that can't be read is taken as the index's: the backup's folders alone would have sync delete the rest everywhere.
         var folders: FolderFile
         do { folders = try FolderFile.load(root) ?? FolderFile() } catch { folders = FolderFile(folders: indexed) }
@@ -295,18 +342,26 @@ enum LibraryBackup {
                 state.setChangedAt(nil, for: .folder)
             }
         }
-        let backup = StorageRoot(url: directory)
         backup.adoptLegacyPackages()
-        var summary = Summary()
+        var summary = Summary(unreadable: opened.unreadable, sealed: opened.waiting)
         try fileManager.createDirectory(at: root.library, withIntermediateDirectories: true)
 
         var renamed: [UUID: UUID] = [:]
         let arrived = backup.packageIDs().sorted(by: { $0.uuidString < $1.uuidString })
         for (index, id) in arrived.enumerated() {
             progress(Progress(step: .adding, done: index, total: arrived.count))
-            guard let incoming = try? await NotebookPackage(root: backup, id: id).readManifest().manifest else {
+            guard var incoming = try? await NotebookPackage(root: backup, id: id).readManifest().manifest else {
                 summary.unreadable += 1
                 continue
+            }
+            // A notebook that was sealed comes back locked, even if only the index had the lock when it was backed up.
+            if opened.notebooks.contains(id), !incoming.library.isLocked {
+                do {
+                    incoming = try await NotebookPackage(root: backup, id: id).updateLibraryState { $0.isLocked = true }
+                } catch is PackageError {
+                    summary.unreadable += 1
+                    continue
+                }
             }
             let source = backup.package(id)
             let exists = fileManager.fileExists(atPath: root.package(id).path(percentEncoded: false))
@@ -456,14 +511,23 @@ extension LibraryBackup {
 
 /// Notes which notebooks a backup holds as it is read back, and lets everything else go by.
 private final class Census: ArchiveStreamProtocol {
-    private(set) var notebooks: Set<UUID> = []
+    struct Notebooks: Equatable {
+        var readable: Set<UUID> = []
+        var sealed: Set<UUID> = []
+    }
+
+    private(set) var notebooks = Notebooks()
 
     func writeHeader(_ header: ArchiveHeader) throws {
         guard case .string(_, let path) = header.field(forKey: ArchiveHeader.FieldKey("PAT")) else { return }
         let parts = FilePath(path).components
-        guard parts.first?.string == "Library", let package = parts.dropFirst().first, package.extension == StorageRoot.packageExtension,
+        guard let folder = parts.first?.string, let package = parts.dropFirst().first, let kind = package.extension,
               let id = UUID(uuidString: package.stem) else { return }
-        notebooks.insert(id)
+        switch (folder, kind) {
+        case ("Library", StorageRoot.packageExtension): notebooks.readable.insert(id)
+        case (BackupSeal.folder, BackupSeal.fileExtension): notebooks.sealed.insert(id)
+        default: break
+        }
     }
 
     func writeBlob(key: ArchiveHeader.FieldKey, from buffer: UnsafeRawBufferPointer) throws {}
@@ -495,8 +559,12 @@ private final class NotebookTally: Sendable {
     /// Called for every entry, and several times for a large file. Reports go out under the lock, so they arrive in order.
     func passes(_ path: FilePath) {
         var parts = path.components.makeIterator()
-        guard parts.next()?.string == "Library", let package = parts.next(), let kind = package.extension,
-              kind == StorageRoot.packageExtension || StorageRoot.legacyPackageExtensions.contains(kind) else { return }
+        guard let folder = parts.next()?.string, let package = parts.next(), let kind = package.extension else { return }
+        switch folder {
+        case "Library": guard kind == StorageRoot.packageExtension || StorageRoot.legacyPackageExtensions.contains(kind) else { return }
+        case BackupSeal.folder: guard kind == BackupSeal.fileExtension else { return }
+        default: return
+        }
         let name = package.string
         state.withLock { state in
             guard state.last != name else { return }
@@ -530,6 +598,7 @@ extension LibraryBackup.Summary {
         if papers > 0 { parts.append(String(localized: "\(papers) papers were added.")) }
         if smartShelves > 0 { parts.append(String(localized: "\(smartShelves) smart shelves were added.")) }
         if unreadable > 0 { parts.append(String(localized: "\(unreadable) notebooks in the backup couldn't be read and were left out.")) }
+        if sealed > 0 { parts.append(String(localized: "\(sealed) locked notebooks are still waiting for the backup password. Restore this backup again with it to add them.")) }
         return parts.isEmpty ? String(localized: "The backup had nothing in it.") : parts.asSentences
     }
 }

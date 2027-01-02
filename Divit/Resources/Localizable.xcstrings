@@ -303,6 +303,40 @@
         }
       }
     },
+    "Choose a folder for automatic backups first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle zuerst einen Ordner für automatische Backups."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige primero una carpeta para las copias de seguridad automáticas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez d’abord un dossier pour les sauvegardes automatiques."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先选择用于自动备份的文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先選擇用於自動備份的資料夾。"
+          }
+        }
+      }
+    },
     "Choose at least one type of page." : {
       "localizations" : {
         "de" : {
@@ -507,6 +541,74 @@
         }
       }
     },
+    "The backup folder can't be reached. It may have been deleted, or its storage isn't available. Try again later or choose another folder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Backup-Ordner ist nicht erreichbar. Vielleicht wurde er gelöscht oder sein Speicherort ist nicht verfügbar. Versuche es später noch einmal oder wähle einen anderen Ordner."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede acceder a la carpeta de las copias de seguridad. Puede que se haya eliminado o que su almacenamiento no esté disponible. Vuelve a intentarlo más tarde o elige otra carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier de sauvegarde est inaccessible. Il a peut-être été supprimé, ou son espace de stockage n’est pas disponible. Réessayez plus tard ou choisissez un autre dossier."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法访问备份文件夹。它可能已被删除，或其储存位置不可用。请稍后重试，或选择其他文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法取用備份資料夾。它可能已被刪除，或其儲存位置無法使用。請稍後再試，或選擇其他資料夾。"
+          }
+        }
+      }
+    },
+    "The backup was interrupted before it finished." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Backup wurde unterbrochen, bevor es fertig war."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia de seguridad se interrumpió antes de terminar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde a été interrompue avant la fin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份在完成之前中断了。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備份在完成之前中斷了。"
+          }
+        }
+      }
+    },
     "The planner ends before it starts." : {
       "localizations" : {
         "de" : {
@@ -537,6 +639,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手帳的結束日期早於開始日期。"
+          }
+        }
+      }
+    },
+    "There isn't enough free space for the backup. Free some up, then try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für das Backup ist nicht genug Speicherplatz frei. Gib etwas frei und versuche es dann noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay suficiente espacio libre para la copia de seguridad. Libera espacio y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a pas assez d’espace libre pour la sauvegarde. Libérez-en, puis réessayez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有足够的可用空间来进行备份。请释放一些空间，然后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可用空間不足，無法備份。請釋放一些空間，然後再試一次。"
+          }
+        }
+      }
+    },
+    "This folder belongs to Divit and would be deleted along with the app. Choose another one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner gehört zu Divit und würde zusammen mit der App gelöscht. Wähle einen anderen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta pertenece a Divit y se eliminaría junto con la app. Elige otra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier appartient à Divit et serait supprimé avec l’app. Choisissez-en un autre."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件夹属于 Divit，会随 App 一起被删除。请选择其他文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此資料夾屬於 Divit，會隨 App 一併刪除。請選擇其他資料夾。"
           }
         }
       }
@@ -5566,6 +5736,106 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld 本筆記本未同步"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld locked notebooks are still waiting for the backup password. Restore this backup again with it to add them." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gesperrtes Notizbuch wartet noch auf das Backup-Passwort. Stelle dieses Backup damit erneut wieder her, um es hinzuzufügen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld gesperrte Notizbücher warten noch auf das Backup-Passwort. Stelle dieses Backup damit erneut wieder her, um sie hinzuzufügen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld locked notebook is still waiting for the backup password. Restore this backup again with it to add it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld locked notebooks are still waiting for the backup password. Restore this backup again with it to add them."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cuaderno bloqueado sigue a la espera de la contraseña de la copia de seguridad. Vuelve a restaurar esta copia con ella para añadirlo."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cuadernos bloqueados siguen a la espera de la contraseña de la copia de seguridad. Vuelve a restaurar esta copia con ella para añadirlos."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld carnet verrouillé attend encore le mot de passe de la sauvegarde. Restaurez à nouveau cette sauvegarde avec celui-ci pour l’ajouter."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld carnets verrouillés attendent encore le mot de passe de la sauvegarde. Restaurez à nouveau cette sauvegarde avec celui-ci pour les ajouter."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "有 %lld 本已锁定的笔记本仍需备份密码。请使用该密码再次恢复此备份以添加它们。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "有 %lld 本已鎖定的筆記本仍需要備份密碼。請使用該密碼再次回復此備份，以加入這些筆記本。"
                 }
               }
             }
@@ -60381,6 +60651,74 @@
         }
       }
     },
+    "This isn't the password the backup was made with. Nothing was restored." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht das Passwort, mit dem dieses Backup erstellt wurde. Es wurde nichts wiederhergestellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta no es la contraseña con la que se creó la copia de seguridad. No se ha restaurado nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce n’est pas le mot de passe avec lequel la sauvegarde a été créée. Rien n’a été restauré."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这不是制作此备份时使用的密码。未恢复任何内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這不是製作此備份時使用的密碼。沒有回復任何內容。"
+          }
+        }
+      }
+    },
+    "This library has locked notebooks. To back them up, set a backup password first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Bibliothek enthält gesperrte Notizbücher. Um sie zu sichern, lege zuerst ein Backup-Passwort fest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta biblioteca tiene cuadernos bloqueados. Para incluirlos en una copia de seguridad, define primero una contraseña para las copias."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette bibliothèque contient des carnets verrouillés. Pour les sauvegarder, définissez d’abord un mot de passe de sauvegarde."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此资料库中有已锁定的笔记本。要备份它们，请先设置备份密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此書庫中有已鎖定的筆記本。若要備份這些筆記本，請先設定備份密碼。"
+          }
+        }
+      }
+    },
     "This library has locked notebooks. To back them up, set a login password for this Mac in System Settings first." : {
       "localizations" : {
         "de" : {
@@ -68573,6 +68911,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你最近的更改尚未儲存"
+          }
+        }
+      }
+    },
+    "Your latest changes couldn't be saved, so the backup would be missing them. Try again once they're saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine letzten Änderungen konnten nicht gespeichert werden und würden deshalb im Backup fehlen. Versuche es noch einmal, sobald sie gespeichert sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron guardar tus últimos cambios, así que faltarían en la copia de seguridad. Vuelve a intentarlo cuando se hayan guardado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos dernières modifications n’ont pas pu être enregistrées, elles manqueraient donc dans la sauvegarde. Réessayez une fois qu’elles le seront."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法保存你的最新更改，因此备份中会缺少这些更改。请在更改保存后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你最近的更改無法儲存，因此備份中會缺少這些更改。請在更改儲存後再試一次。"
           }
         }
       }
