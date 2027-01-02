@@ -117,7 +117,7 @@ final class LibraryStore {
     nonisolated(nonsending) static func assemble(_ id: UUID, in root: StorageRoot,
                                                  _ build: (NotebookPackage) async throws -> NotebookManifest) async throws -> NotebookManifest {
         let fileManager = FileManager.default
-        let staging = StorageRoot(url: root.staging(id))
+        let staging = StorageRoot(url: root.staging(id), keepsHistory: false)
         defer { try? fileManager.removeItem(at: staging.url) }
         try fileManager.createDirectory(at: staging.library, withIntermediateDirectories: true)
         let package = NotebookPackage(root: staging, id: id)
@@ -965,6 +965,9 @@ extension LibraryStore {
     func finishWritingNotebooks() async {
         for write in Array(manifestWrites.values) { await write.value }
     }
+
+    /// The same, for one notebook.
+    func finishWriting(_ id: UUID) async { await manifestWrites[id]?.value }
 
     /// Saves what is open, then writes the whole library into one file. Refused while an open notebook can't be saved.
     func makeBackup(progress: @escaping LibraryBackup.Report = { _ in }) async throws -> URL {

@@ -60,6 +60,8 @@ final class NotebookDocument {
     @ObservationIgnored var saveDelay: Duration = .seconds(1.2)
     /// However often edits push the debounce back, a pending save starts within this long.
     @ObservationIgnored var maxSaveLatency: Duration = .seconds(5)
+    /// The time earlier versions go by.
+    @ObservationIgnored var historyClock: @Sendable () -> Date = { .now }
 
     @ObservationIgnored private var inks: [UUID: Ink] = [:]
     @ObservationIgnored private var loading: [UUID: Load] = [:]
@@ -920,7 +922,7 @@ final class NotebookDocument {
         }
         var snapshot = manifest
         if let inkModifiedAt { snapshot.modifiedAt = max(snapshot.modifiedAt, inkModifiedAt) }
-        return PendingSave(snapshot: SaveSnapshot(manifest: snapshot, ink: dirtyInk), versions: versions,
+        return PendingSave(snapshot: SaveSnapshot(manifest: snapshot, ink: dirtyInk, takenAt: historyClock()), versions: versions,
                            manifestVersion: manifestVersion, inkModifiedAt: inkModifiedAt)
     }
 

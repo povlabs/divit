@@ -6,6 +6,8 @@ struct StorageRoot: Sendable, Hashable {
     private static let log = Logger(category: "storage")
 
     let url: URL
+    /// False where a notebook is only being put together: it has no earlier versions until it is in the library.
+    var keepsHistory = true
 
     var library: URL { url.appending(path: "Library", directoryHint: .isDirectory) }
     var foldersFile: URL { library.appending(path: "folders.json") }
@@ -15,6 +17,8 @@ struct StorageRoot: Sendable, Hashable {
     var deleting: URL { url.appending(path: "Deleting", directoryHint: .isDirectory) }
     /// Where a notebook coming in from the synced copy is assembled before it is swapped into the library.
     var arriving: URL { url.appending(path: "Arriving", directoryHint: .isDirectory) }
+    /// Notebooks' earlier versions, kept on this device only. See `NotebookHistory`.
+    var history: URL { url.appending(path: "History", directoryHint: .isDirectory) }
     var stickers: URL { url.appending(path: "Stickers", directoryHint: .isDirectory) }
     var papers: URL { url.appending(path: "Papers", directoryHint: .isDirectory) }
 

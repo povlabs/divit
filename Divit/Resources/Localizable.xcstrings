@@ -57243,6 +57243,40 @@
         }
       }
     },
+    "The notebook as it is now couldn't be kept as an earlier version, so nothing was changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der jetzige Stand des Notizbuchs konnte nicht als frühere Version aufbewahrt werden. Deshalb wurde nichts geändert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo conservar el estado actual del cuaderno como versión anterior, así que no se cambió nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’état actuel du carnet n’a pas pu être conservé comme version antérieure. Rien n’a donc été modifié."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将笔记本的当前状态保留为早期版本，因此未做任何更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法將筆記本目前的狀態保留為較早的版本，因此未做任何更改。"
+          }
+        }
+      }
+    },
     "The notebook can't take it" : {
       "localizations" : {
         "de" : {
@@ -60007,6 +60041,40 @@
         }
       }
     },
+    "This is no longer kept on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist auf diesem Gerät nicht mehr vorhanden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto ya no se conserva en este dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément n’est plus conservé sur cet appareil."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设备上已不再保留此内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此裝置上已不再保留此內容。"
+          }
+        }
+      }
+    },
     "This is the last page." : {
       "localizations" : {
         "de" : {
@@ -60499,6 +60567,40 @@
         }
       }
     },
+    "This notebook is in use right now. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Notizbuch wird gerade verwendet. Versuche es gleich noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este cuaderno se está usando ahora mismo. Inténtalo de nuevo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce carnet est en cours d’utilisation. Réessayez dans un instant."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此笔记本正在使用中。请稍后再试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此筆記本正在使用中。請稍後再試。"
+          }
+        }
+      }
+    },
     "This notebook is locked, so its pages aren't shown here." : {
       "localizations" : {
         "de" : {
@@ -60529,6 +60631,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這本筆記本已鎖定，因此不會在這裡顯示其頁面。"
+          }
+        }
+      }
+    },
+    "This notebook is locked. Unlock it first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Notizbuch ist gesperrt. Entsperre es zuerst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este cuaderno está bloqueado. Desbloquéalo primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce carnet est verrouillé. Déverrouillez-le d’abord."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此笔记本已锁定。请先解锁。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此筆記本已鎖定。請先解鎖。"
           }
         }
       }
