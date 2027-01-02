@@ -161,8 +161,8 @@ enum LibrarySync {
         count > deletesAtOnce || (count > 1 && count * 2 > library)
     }
 
-    /// How long a notebook is held back for a picture or voice note the synced copy names and is without. iCloud
-    /// brings such a file minutes after its notebook; one a device on 1.0.0 sent back without may be on no device at all.
+    /// How long a notebook is held back for a picture, voice note or object ink the synced copy names and is without. iCloud
+    /// brings such a file minutes after its notebook; one a device on an older version sent back without may be on no device at all.
     static let itemPatience: TimeInterval = 24 * 60 * 60
 
     /// Thrown when such a file is all that holds a notebook back, so the wait for it is counted.
@@ -263,10 +263,12 @@ enum LibrarySync {
         for id in keeping { state.forget(id) }
         sweepUploads(in: cloud, now: now)
         let here = Set(try root.listPackageIDs()), there = try packageIDs(in: cloud.library)
-        if !state.itemsChecked {
-            // Once: 1.0.0 could take a notebook before a picture's file had come, and kept no note of it.
+        if !state.itemsChecked || !state.inkChecked {
+            // Once for each: 1.0.0 could take a notebook before a picture's file had come, and a version that didn't know
+            // object ink before that had, and neither kept a note of it.
             state.itemless.formUnion(here.filter { !lostItemFiles(in: root.package($0)).isEmpty })
             state.itemsChecked = true
+            state.inkChecked = true
         }
         // Read after the packages are listed: it is written before an expired one goes.
         let expired = ExpiredTrash.read(root)
@@ -297,7 +299,7 @@ enum LibrarySync {
         // its cards there name. All of it is asked for now, so it comes down together, and those notebooks go last,
         // so a wait for them never holds up what this device sends.
         var needs: [UUID: [URL]] = [:]
-        // A picture or voice note a notebook was taken without is asked for once iCloud lists it, and never waited for.
+        // A picture, voice note or object ink a notebook was taken without is asked for once iCloud lists it, and never waited for.
         var late: [URL] = []
         var moving = here.subtracting(there).subtracting(held)
         for id in there.subtracting(held) {
@@ -315,7 +317,7 @@ enum LibrarySync {
             }
         }
         if !needs.isEmpty || !late.isEmpty { _ = await access.fetch(needs.values.flatMap { $0 } + late, .zero) }
-        // Notebooks both sides hold alike when the pass is done, whose pictures and recordings can then leave the device.
+        // Notebooks both sides hold alike when the pass is done, whose assets can then leave the device.
         var alike: [UUID] = []
         var done = 0
         progress(SyncProgress(done: 0, total: moving.count))
@@ -403,7 +405,7 @@ enum LibrarySync {
                             let remoteIsNewer = remote.modifiedAt > local.modifiedAt
                             if lacksItems(id, root: root, cloud: cloud) {
                                 // Waited for before a copy is made. After that the synced copy's version can come in without
-                                // it. This device's, when it is the newer, is never sent over a version whose picture may
+                                // it. This device's, when it is the newer, is never sent over a version whose file may
                                 // still come, so the two go on waiting.
                                 guard !state.waitsForItems(of: id, at: now), remoteIsNewer else { throw LacksItems() }
                             }
@@ -534,9 +536,9 @@ enum LibrarySync {
         return report
     }
 
-    /// Takes the synced copy's pictures, PDFs, recordings and transcripts off the device, for notebooks a pass that
+    /// Takes the synced copy's pictures, PDFs, recordings, transcripts and object ink off the device, for notebooks a pass that
     /// worked left in step, once iCloud has them. A pass never reads them again: each is named once and never written
-    /// again, so one of the same name here is the same file. Ink, manifests, cards and text stay, as every later push
+    /// again, so one of the same name here is the same file. Page ink, manifests, cards and text stay, as every later push
     /// compares them with what is here. `spared` are files a notebook here was taken without: one that has come down
     /// stays for the next pass to take.
     private static func evictAssets(of ids: [UUID], in cloud: CloudFolder, access: CloudAccess, sparing spared: [UUID: Set<String>] = [:]) {
@@ -626,7 +628,7 @@ enum LibrarySync {
     }
 
     /// Whether `destination` already holds what `source` does. Two files on the device are the same when their sizes
-    /// and hashes are. A picture, PDF, recording, transcript or clipping is named once and never written again, so one
+    /// and hashes are. A picture, PDF, recording, transcript, object ink or clipping is named once and never written again, so one
     /// of the same name is the same file even when either is only in iCloud. Ink not on the device is the same when
     /// what `destination` holds is what `hash`, from the source's manifest, says. The manifests decide everything, so
     /// they are always copied.
@@ -742,7 +744,7 @@ enum LibrarySync {
     private static func push(_ id: UUID, from root: StorageRoot, to cloud: CloudFolder) throws {
         let fileManager = FileManager.default, target = cloud.package(id)
         guard !fileManager.fileExists(atPath: target.path(percentEncoded: false)) else {
-            // A picture or voice note the notebook names isn't taken from the synced copy because this device is without it.
+            // A picture, voice note or object ink the notebook names isn't taken from the synced copy because this device is without it.
             let lost = lostItemFiles(in: root.package(id))
             return try coordinated(writing: target) { try mirror(root.package(id), to: $0, keeping: lost.contains) }
         }
@@ -758,7 +760,7 @@ enum LibrarySync {
 
     /// The notebook is assembled beside the library and swapped in whole, so a pull that stops halfway changes nothing.
     /// `library` is how it should be filed once here, when that isn't how the synced copy files it. Returns whether
-    /// it came without a picture or voice note it names. What is here is saved as an earlier version first, or stays.
+    /// it came without a picture, voice note or object ink it names. What is here is saved as an earlier version first, or stays.
     private static func pull(_ id: UUID, from cloud: CloudFolder, into root: StorageRoot, filedAs library: LibraryState? = nil, waitingForItems: Bool, at now: Date) throws -> Bool {
         let fileManager = FileManager.default
         let staging = root.staging(id)
@@ -801,9 +803,10 @@ enum LibrarySync {
         return lacking
     }
 
-    /// The pictures and voice notes a package's manifest names, as paths in it. A name that leads out of `assets/` is none of them.
+    /// The pictures, voice notes and object ink a package's manifest names, as paths in it. A name that leads out of
+    /// `assets/` is none of them.
     private static func itemFiles(ofPackage package: URL) -> Set<String> {
-        let names = readManifest(ofPackage: package)?.pages.flatMap { $0.items.flatMap(\.files) } ?? []
+        let names = readManifest(ofPackage: package)?.pages.flatMap(\.objectFiles) ?? []
         return Set(names.filter { !$0.isEmpty && !$0.hasPrefix(".") && !$0.contains("/") }.map { "assets/\($0)" })
     }
 
@@ -820,14 +823,14 @@ enum LibrarySync {
             || fileManager.fileExists(atPath: CloudFiles.placeholder(of: url).path(percentEncoded: false))
     }
 
-    /// A picture or voice note the synced copy names and is without is waited for like any file still coming down,
+    /// A picture, voice note or object ink the synced copy names and is without is waited for like any file still coming down,
     /// though not for good: once `waiting` is over, the notebook is taken without it. `lost` are those this device
     /// was without before. Returns whether the notebook is without any.
     private static func awaitItems(of id: UUID, in staged: URL, lost: Set<String>, waiting: Bool) throws -> Bool {
         let without = lostItemFiles(in: staged), missing = without.subtracting(lost)
         guard !missing.isEmpty else { return !without.isEmpty }
         guard !waiting else { throw LacksItems() }
-        log.notice("\(id) is taken without \(missing.count) pictures or voice notes, which a pass takes if they come")
+        log.notice("\(id) is taken without \(missing.count) pictures, voice notes or object ink files, which a pass takes if they come")
         return true
     }
 
@@ -1057,7 +1060,7 @@ enum LibrarySync {
     }
 
     /// Whether a package holds each page's ink as its manifest hashes it, and its backgrounds and recordings: iCloud
-    /// may bring the manifest down first. Its pictures and voice notes are for `awaitItems`.
+    /// may bring the manifest down first. Its pictures, voice notes and object ink are for `awaitItems`.
     private static func isWhole(_ package: URL) -> Bool {
         func exists(_ relative: String) -> Bool { has(relative, in: package) }
         guard let manifest = readManifest(ofPackage: package) else { return true }
@@ -1076,7 +1079,7 @@ enum LibrarySync {
     /// The older version in a conflict is kept here as a notebook of its own, which the next pass uploads like any new
     /// one. It is assembled beside the library and moved in whole, so a copy is never left half-made. Returns its ID.
     /// A notebook locked on either side has a locked copy. The synced copy's version is only copied with every
-    /// picture and voice note it names.
+    /// picture, voice note and object ink file it names.
     private static func keepCopy(of id: UUID, fromSyncedCopy: Bool, locked: Bool, root: StorageRoot, cloud: CloudFolder) throws -> UUID {
         let fileManager = FileManager.default
         let copy = UUID()

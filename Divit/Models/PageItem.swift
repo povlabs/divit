@@ -303,7 +303,8 @@ struct PageItem: Sendable, Hashable, Identifiable {
         case tape(TapeColor)
         /// Plays when it is tapped.
         case voice(VoiceNote)
-        /// Made by a newer version; kept as read and not drawn.
+        /// A table, a piece of handwriting, or something made by a newer version: kept as read and not drawn. The first
+        /// two are read through `table` and `ink`.
         case unknown
     }
 
@@ -359,8 +360,8 @@ struct PageItem: Sendable, Hashable, Identifiable {
     /// Study tape and voice notes lie over the ink, where a tap reaches them; everything else lies under it.
     var isOverInk: Bool { tape != nil || voice != nil }
 
-    /// The files in `assets/` the item can't be shown or played without.
-    var files: [String] { [assetFile, voice?.file].compactMap { $0 } }
+    /// The files in `assets/` the item can't be shown or played without, the ink of a table that can't be read among them.
+    var files: [String] { [assetFile, voice?.file].compactMap { $0 } + (content == .unknown ? Self.inkFiles(namedIn: raw) : []) }
 
     /// The sticker of your own this picture was placed from, so placing it again reuses the same file.
     var source: String? {
@@ -581,7 +582,217 @@ struct PageItem: Sendable, Hashable, Identifiable {
     }
 }
 
+/// A grid of cells with typed words and ink. Cells go by the IDs of their row and column, so moving one of those touches no cell.
+struct PageTable: Sendable, Hashable {
+    /// A row or a column, `length` being its height or its width.
+    struct Line: Sendable, Hashable, Identifiable {
+        var id: UUID
+        var length: CGFloat
+        /// The entry as read, unknown keys included.
+        var raw: [String: JSONValue] = [:]
+
+        init(id: UUID = UUID(), length: CGFloat) {
+            self.id = id
+            self.length = length
+        }
+    }
+
+    struct Cell: Sendable, Hashable {
+        var row: UUID
+        var column: UUID
+        var text: String
+        /// A file in `assets/`, measured from the cell's top left corner in the table's own points.
+        var ink: String?
+        /// The entry as read, unknown keys included.
+        var raw: [String: JSONValue] = [:]
+
+        init(row: UUID, column: UUID, text: String = "", ink: String? = nil) {
+            self.row = row
+            self.column = column
+            self.text = text
+            self.ink = ink
+        }
+    }
+
+    /// From the left.
+    var columns: [Line]
+    /// From the top.
+    var rows: [Line]
+    /// Only the cells that hold something.
+    var cells: [Cell]
+
+    init(columns: [Line], rows: [Line], cells: [Cell] = []) {
+        self.columns = columns
+        self.rows = rows
+        self.cells = cells
+    }
+
+    /// In the table's own points.
+    var size: CGSize {
+        CGSize(width: columns.reduce(0) { $0 + $1.length }, height: rows.reduce(0) { $0 + $1.length })
+    }
+}
+
+extension PageTable {
+    /// Nil when a row or a column can't be read: what is left would be written back as the whole table. A cell that
+    /// can't be read is only left out.
+    fileprivate init?(object: [String: JSONValue]) {
+        guard let columns = Self.lines(object["columns"]), let rows = Self.lines(object["rows"]),
+              let cells = (object["cells"] ?? .array([])).arrayValue else { return nil }
+        self.init(columns: columns, rows: rows, cells: cells.compactMap(Cell.init(json:)))
+    }
+
+    private static func lines(_ value: JSONValue?) -> [Line]? {
+        guard let entries = value?.arrayValue else { return nil }
+        let lines = entries.compactMap(Line.init(json:))
+        return lines.count == entries.count ? lines : nil
+    }
+
+    /// Writes the table over the one in `object`, whose unreadable cells stay.
+    fileprivate func write(to object: inout [String: JSONValue]) {
+        object["columns"] = .array(columns.map(\.json))
+        object["rows"] = .array(rows.map(\.json))
+        let unreadable = object["cells"]?.arrayValue?.filter { Cell(json: $0) == nil } ?? []
+        object["cells"] = .array(unreadable + cells.filter { !$0.isEmpty }.map(\.json))
+    }
+}
+
+extension PageTable.Line {
+    init?(json: JSONValue) {
+        guard let object = json.objectValue, let id = object["id"]?.uuidValue,
+              let length = object["length"]?.doubleValue, length.isFinite, length >= 0 else { return nil }
+        self.init(id: id, length: length)
+        raw = object
+    }
+
+    var json: JSONValue {
+        var object = raw
+        object.set("id", to: id, reading: \.uuidValue, writing: JSONValue.uuid)
+        object.set("length", to: Double(length), reading: \.doubleValue, writing: JSONValue.number)
+        return .object(object)
+    }
+}
+
+extension PageTable.Cell {
+    init?(json: JSONValue) {
+        guard let object = json.objectValue, let row = object["row"]?.uuidValue, let column = object["column"]?.uuidValue,
+              let text = (object["text"] ?? .string("")).stringValue else { return nil }
+        let ink = object["ink"]?.inkName
+        guard ink != nil || object["ink"] == nil else { return nil }
+        self.init(row: row, column: column, text: text, ink: ink)
+        raw = object
+    }
+
+    var json: JSONValue {
+        var object = raw
+        object.set("row", to: row, reading: \.uuidValue, writing: JSONValue.uuid)
+        object.set("column", to: column, reading: \.uuidValue, writing: JSONValue.uuid)
+        object.set("text", to: text.isEmpty ? nil : text, reading: \.stringValue, writing: JSONValue.string)
+        object.set("ink", to: ink, reading: \.stringValue, writing: JSONValue.string)
+        return .object(object)
+    }
+
+    /// Nothing in it, not even a key from a newer version.
+    fileprivate var isEmpty: Bool {
+        text.isEmpty && ink == nil && raw.keys.allSatisfy { ["row", "column", "text", "ink"].contains($0) }
+    }
+}
+
+/// Handwriting placed on a page as an object, with its ink in a file of its own.
+struct PageInk: Sendable, Hashable {
+    /// In `assets/`.
+    var file: String
+    /// The size of its own space, in its own points. The item's size is how large that stands on the page.
+    var size: CGSize
+
+    init(file: String, size: CGSize) {
+        self.file = file
+        self.size = size
+    }
+}
+
+extension PageItem {
+    /// Older builds keep this, `group` and `layer` as unknown keys.
+    var isLocked: Bool {
+        get { raw["locked"]?.boolValue ?? false }
+        set { raw.setFlag("locked", to: newValue) }
+    }
+
+    /// Shared by the objects of one group on a page.
+    var group: UUID? {
+        get { raw["group"]?.uuidValue }
+        set { raw.set("group", to: newValue, reading: \.uuidValue, writing: JSONValue.uuid) }
+    }
+
+    /// The `PageLayer` the object is on. Nil, or one the page doesn't have, is the base layer.
+    var layer: UUID? {
+        get { raw["layer"]?.uuidValue }
+        set { raw.set("layer", to: newValue, reading: \.uuidValue, writing: JSONValue.uuid) }
+    }
+
+    /// Nil for any other kind, and for a table that can't be read. Setting it changes a table that can be read and
+    /// nothing else, so one kept as it was is never written over.
+    var table: PageTable? {
+        get { isKind("table") ? PageTable(object: raw) : nil }
+        set {
+            guard let newValue, table != nil else { return }
+            newValue.write(to: &raw)
+        }
+    }
+
+    /// Nil for any other kind, and for handwriting whose file or own size can't be read. Setting it follows the same rule as `table`.
+    var ink: PageInk? {
+        get {
+            guard isKind("ink"), let file = raw["ink"]?.inkName, let size = raw["inkSize"]?.objectValue.flatMap(ManifestCodec.decodeSize) else { return nil }
+            return PageInk(file: file, size: size)
+        }
+        set {
+            guard let newValue, ink != nil else { return }
+            write(newValue)
+        }
+    }
+
+    init(id: UUID = UUID(), table: PageTable, center: CGPoint, size: CGSize, rotation: CGFloat = 0) {
+        self.init(id: id, content: .unknown, center: center, size: size, rotation: rotation)
+        raw["kind"] = .string("table")
+        table.write(to: &raw)
+    }
+
+    init(id: UUID = UUID(), ink: PageInk, center: CGPoint, size: CGSize, rotation: CGFloat = 0) {
+        self.init(id: id, content: .unknown, center: center, size: size, rotation: rotation)
+        raw["kind"] = .string("ink")
+        write(ink)
+    }
+
+    private func isKind(_ kind: String) -> Bool { content == .unknown && raw["kind"]?.stringValue == kind }
+
+    private mutating func write(_ ink: PageInk) {
+        raw["ink"] = .string(ink.file)
+        var size = raw["inkSize"]?.objectValue ?? [:]
+        size["width"] = .number(Double(ink.size.width))
+        size["height"] = .number(Double(ink.size.height))
+        raw["inkSize"] = .object(size)
+    }
+
+    /// The ink a table or a piece of handwriting names, whether or not the rest of it can be read.
+    fileprivate static func inkFiles(namedIn object: [String: JSONValue]) -> [String] {
+        switch object["kind"]?.stringValue {
+        case "table": object["cells"]?.arrayValue?.compactMap { $0["ink"]?.inkName } ?? []
+        case "ink": object["ink"]?.inkName.map { [$0] } ?? []
+        default: []
+        }
+    }
+}
+
 extension NotebookPage {
+    /// Every file in `assets/` its objects and layers name: pictures, voice notes and object ink, that of a layer or a
+    /// cell that can't otherwise be read included.
+    var objectFiles: [String] {
+        let items = extra["items"]?.arrayValue ?? []
+        return items.flatMap { PageItem(json: $0)?.files ?? PageItem.inkFiles(namedIn: $0.objectValue ?? [:]) }
+            + layerEntries.compactMap { $0["ink"]?.inkName }
+    }
+
     /// Back to front. Entries this version can't read stay in the manifest untouched, behind the rest.
     var items: [PageItem] {
         get { extra["items"]?.arrayValue?.compactMap(PageItem.init(json:)) ?? [] }

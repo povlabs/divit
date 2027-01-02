@@ -119,6 +119,102 @@ extension NotebookPage {
     }
 }
 
+/// One layer of a page's ink and objects. Objects name theirs (`PageItem.layer`); ink is kept in one file per layer.
+struct PageLayer: Sendable, Hashable, Identifiable {
+    var id: UUID
+    var name: String
+    var isHidden: Bool
+    var isLocked: Bool
+    /// Its ink is the page's own ink file.
+    var isBase: Bool
+    /// A file in `assets/`. Nil when the layer has no ink of its own.
+    var ink: String?
+    /// The entry as read, unknown keys included.
+    var raw: [String: JSONValue] = [:]
+
+    init(id: UUID = UUID(), name: String = "", isHidden: Bool = false, isLocked: Bool = false, isBase: Bool = false, ink: String? = nil) {
+        self.id = id
+        self.name = name
+        self.isHidden = isHidden
+        self.isLocked = isLocked
+        self.isBase = isBase
+        self.ink = ink
+    }
+}
+
+extension PageLayer {
+    /// Nil too when its ink isn't a file name: read as a layer with no ink, it would be written over.
+    init?(json: JSONValue) {
+        guard let object = json.objectValue, let id = object["id"]?.uuidValue else { return nil }
+        let ink = object["ink"]?.inkName
+        guard ink != nil || object["ink"] == nil else { return nil }
+        self.init(id: id, name: object["name"]?.stringValue ?? "", isHidden: object["hidden"]?.boolValue ?? false,
+                  isLocked: object["locked"]?.boolValue ?? false, isBase: object["base"]?.boolValue ?? false, ink: ink)
+        raw = object
+    }
+
+    var json: JSONValue {
+        var object = raw
+        object.set("id", to: id, reading: \.uuidValue, writing: JSONValue.uuid)
+        object.set("name", to: name.isEmpty ? nil : name, reading: \.stringValue, writing: JSONValue.string)
+        object.setFlag("hidden", to: isHidden)
+        object.setFlag("locked", to: isLocked)
+        object.setFlag("base", to: isBase)
+        object.set("ink", to: ink, reading: \.stringValue, writing: JSONValue.string)
+        return .object(object)
+    }
+}
+
+extension NotebookPage {
+    /// Back to front. Empty when the page has none. Older builds keep them as an unknown key. An entry this version
+    /// can't read stays in the manifest as it was, after the nearest layer before it that is still there.
+    var layers: [PageLayer] {
+        get { layerEntries.compactMap(PageLayer.init(json:)) }
+        set {
+            let staying = Set(newValue.map(\.id))
+            var unreadable: [UUID?: [JSONValue]] = [:], anchor: UUID?
+            for entry in layerEntries {
+                if let layer = PageLayer(json: entry) {
+                    if staying.contains(layer.id) { anchor = layer.id }
+                } else {
+                    unreadable[anchor, default: []].append(entry)
+                }
+            }
+            var entries = unreadable[nil] ?? []
+            for layer in newValue {
+                entries.append(layer.json)
+                entries += unreadable.removeValue(forKey: layer.id) ?? []
+            }
+            extra["layers"] = entries.isEmpty ? nil : .array(entries)
+        }
+    }
+
+    /// The layers as they are in the manifest. Anything but a list counts as one entry that can't be read.
+    var layerEntries: [JSONValue] { extra["layers"].map { $0.arrayValue ?? [$0] } ?? [] }
+}
+
+extension JSONValue {
+    static func uuid(_ id: UUID) -> JSONValue { .string(id.uuidString) }
+
+    /// The name of a file with ink. Nil for anything that can't be one.
+    var inkName: String? { stringValue.flatMap { $0.isEmpty ? nil : $0 } }
+}
+
+extension [String: JSONValue] {
+    /// Sets a key, or takes it out for nil. One that already reads as `value` is left as it was written, so a value from
+    /// a newer version that this one can't read stays until it is changed here.
+    mutating func set<Part: Equatable>(_ key: String, to value: Part?, reading: (JSONValue) -> Part?, writing: (Part) -> JSONValue) {
+        guard self[key].flatMap(reading) != value else { return }
+        self[key] = value.map(writing)
+    }
+
+    /// The same for a key that is true or left out.
+    mutating func setFlag(_ key: String, to isOn: Bool) {
+        guard (self[key]?.boolValue ?? false) != isOn else { return }
+        self[key] = isOn ? .bool(true) : nil
+    }
+}
+
 struct PageDefaults: Sendable, Hashable {
     var templateRaw: String
     var paperColorRaw: String

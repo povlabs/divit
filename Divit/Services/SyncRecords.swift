@@ -54,12 +54,14 @@ struct SyncState: Sendable, Equatable {
     var notebooks: [UUID: Date] = [:]
     /// Each notebook's Recently Deleted stamp at that time, which tells a restore made elsewhere since from none.
     var trashStamps: [UUID: Date] = [:]
-    /// Since when each notebook has been held back by a picture or voice note the synced copy names and is without.
+    /// Since when each notebook has been held back by a picture, voice note or object ink the synced copy names and is without.
     var itemWaits: [UUID: Date] = [:]
     /// Notebooks this device holds without such a file, which every pass looks for in the synced copy.
     var itemless: Set<UUID> = []
     /// Whether this device's notebooks were looked through for them once: 1.0.0 could lose one and keep no note of it.
     var itemsChecked = false
+    /// Whether they were looked through once for object ink too: versions that didn't know it kept no note of it either.
+    var inkChecked = false
     var folders: Set<UUID> = []
     /// Which folder list `folders` was agreed with. Nil from before lists were named, or with no list yet.
     var folderList: String?
@@ -80,7 +82,7 @@ struct SyncState: Sendable, Equatable {
     /// Nothing is agreed any more, so the next pass only adds: what is missing on either side is copied, never deleted.
     /// What this device's notebooks are without is still looked for.
     mutating func startAgain() {
-        self = SyncState(itemless: itemless, itemsChecked: itemsChecked, account: account)
+        self = SyncState(itemless: itemless, itemsChecked: itemsChecked, inkChecked: inkChecked, account: account)
     }
 
     mutating func agree(on id: UUID, _ notebook: (modifiedAt: Date, library: LibraryState)) {
@@ -127,6 +129,7 @@ struct SyncState: Sendable, Equatable {
         }
         state.itemless = Set(json["itemless"]?.arrayValue?.compactMap { $0.uuidValue } ?? [])
         state.itemsChecked = json["itemsChecked"]?.boolValue ?? false
+        state.inkChecked = json["inkChecked"]?.boolValue ?? false
         state.folders = Set(json["folders"]?.arrayValue?.compactMap { $0.uuidValue } ?? [])
         state.folderList = json["folderList"]?.stringValue
         state.smartShelves = Set(json["smartShelves"]?.arrayValue?.compactMap { $0.uuidValue } ?? [])
@@ -151,6 +154,7 @@ struct SyncState: Sendable, Equatable {
         }
         if !itemless.isEmpty { values["itemless"] = .array(itemless.map(\.uuidString).sorted().map(JSONValue.string)) }
         if itemsChecked { values["itemsChecked"] = .bool(true) }
+        if inkChecked { values["inkChecked"] = .bool(true) }
         if let folderList { values["folderList"] = .string(folderList) }
         if !smartShelves.isEmpty { values["smartShelves"] = .array(smartShelves.map(\.uuidString).sorted().map(JSONValue.string)) }
         if let shelfList { values["shelfList"] = .string(shelfList) }

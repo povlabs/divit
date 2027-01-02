@@ -24,6 +24,14 @@ enum InkLoad: Sendable {
     case cancelled
 }
 
+/// The ink of a layer, a table cell or a piece of handwriting, as its file in `assets/` gives it. Ink that is named
+/// and can't be had is told apart from an empty drawing, so it is never taken for no writing and saved over.
+enum ObjectInk: Sendable {
+    case ink(PKDrawing)
+    case missing
+    case unreadable
+}
+
 struct ManifestLoad: Sendable {
     var manifest: NotebookManifest
     var warnings: [String] = []
@@ -439,6 +447,25 @@ actor NotebookPackage {
         let name = "\(UUID().uuidString).\(ext)"
         try data.write(to: assetURL(name), options: .atomic)
         return name
+    }
+
+    // MARK: Object ink
+
+    /// A new file in `assets/`, named at random. Nil, and no file, for an empty drawing. A file is never written again:
+    /// sync takes two of one name for the same. It can't be in `ink/`, where a file no page has is taken for a lost page.
+    func writeObjectInk(_ drawing: PKDrawing) throws -> String? {
+        guard !drawing.strokes.isEmpty else { return nil }
+        return try writeAsset(drawing.dataRepresentation(), ext: "pkdrawing")
+    }
+
+    /// Reads off the actor, as `readInk` does, but leaves a damaged file where it is. A name that leads out of
+    /// `assets/`, by its path or through a link, is missing.
+    nonisolated func readObjectInk(_ file: String) async -> ObjectInk {
+        guard !file.isEmpty, !file.hasPrefix("."), !file.contains("/") else { return .missing }
+        let url = assetURL(file)
+        guard (try? url.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { return .missing }
+        guard let data = try? Data(contentsOf: url), let drawing = try? Self.decodeInk(data) else { return .unreadable }
+        return .ink(drawing)
     }
 
     // MARK: Transcripts
