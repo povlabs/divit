@@ -96,16 +96,6 @@ A placed picture is stored once in `assets/` and read for search like ink. The p
 
 User stickers live in `Stickers/` beside the library. Custom papers live in `Papers/`, one file each named `<name> <id>`, so the folder alone lists them and a rename is a move (`PaperShelf`). Placing either copies the file into the notebook's assets (`NotebookDocument.keepCopy` for papers), so a notebook stays self-contained and deleting the original leaves its pages whole.
 
-## Page templates
-
-A page saved as a template is one `<uuid>.divittemplate` file in `Templates/` (`PageTemplate`, `TemplateShelf`): a JSON object with a version, a name, the paper, the page size and, if the person kept it, the ink. Nothing else on the page is copied: no text boxes, pictures, stickers, links, tape, voice notes, presenter notes, tags or dates. Paper from a PDF or a picture is carried inside the file, so the file has no paths in it, and a page of a long PDF brings only itself (`PaperShelf.sheet`). Marks another app left on that page count as paper. Whiteboards are refused, as they have no page size.
-
-Reading checks the version first, then the paper, the size and the ink, and throws `damaged` or `newer`. A pattern or colour this build doesn't know counts as newer. The list leaves out a file it can't read, and nothing overwrites it.
-
-A page made from a template has its own copy of the paper and the ink (`EditorSession.addPage(after:saved:)`), so changing or deleting the template leaves it whole. The copy is marked with the template's ID, as custom paper is. A template can change and keep its ID, so the notebook uses an earlier copy again only when the contents match too. `PaperChoice.list` is the order for choosing paper: templates, custom papers, then the built-in ones. No screen uses templates yet, and backup and iCloud sync leave `Templates/` out.
-
-A template is shared in the same format (`TemplateFile`): one file named after it in an `export-` folder, without the ID it has on the sender's iPad. Opening a file checks it as above and gives a `PendingTemplate` to preview, and nothing is added until `PendingTemplate.add(to:)`. The pending template gets a new ID when it is opened, so it never replaces one already there, and adding it twice adds it once.
-
 ## Text boxes and links
 
 `TextBox` and `PageLink` are entries in the same `items` list, so they behave like pictures. `TextBox.height(width:)` and `TextBox.draw` share one attributed string (`typeset`), so a box wraps the same in the editor, a thumbnail and a PDF, where it stays real text. Typing happens in a `UITextView` over the box, scaled to the baked zoom so it wraps where the page does.
@@ -357,7 +347,7 @@ cards.json                    flashcards, when each is next due, and which were 
 cards/                        clippings shown on flashcards (PNG)
 ```
 
-`Library/` also holds `folders.json`, `smart-shelves.json` and `activity.json`. Beside it in Application Support are the SwiftData index (`LibraryIndex.store`), `Stickers/`, `Papers/`, `Templates/`, `Arriving/`, `Deleting/`, `sync-state.json` and `device-id`.
+`Library/` also holds `folders.json`, `smart-shelves.json` and `activity.json`. Beside it in Application Support are the SwiftData index (`LibraryIndex.store`), `Stickers/`, `Papers/`, `Arriving/`, `Deleting/`, `sync-state.json` and `device-id`.
 
 ### Writing
 
